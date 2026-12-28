@@ -45,9 +45,16 @@ OPPOSITE = [("increased", "decreased"), ("increase", "decrease"), ("higher", "lo
 MOST = 1.0                                           # dollars. No new call is sent above this
 
 
+def quarter(d):
+    """2026-09-30 -> Q2 FY27. The Indian year ends in March. Without it the judge said that a page does not show which quarter it is about."""
+    year, month = int(d["period_end"][:4]), int(d["period_end"][5:7])
+    name = f"FY{(year + (month > 3)) % 100}"
+    return name if d["kind"] == "annual_report" else f"Q{(month - 4) % 12 // 3 + 1} {name}"
+
+
 def header(name, page):
     d = DOCUMENTS.get(name) or {}
-    return f"{d.get('company', '')}, {d.get('kind', name).replace('_', ' ')}" + (f", period ended {d['period_end']}" if d.get("period_end") else "") + (f", published {d['published']}" if d.get("published") else "") + f", page {page}"
+    return f"{d.get('company', '')}, {d.get('kind', name).replace('_', ' ')}" + (f", {quarter(d)}, period ended {d['period_end']}" if d.get("period_end") else "") + (f", published {d['published']}" if d.get("published") else "") + f", page {page}"
 
 
 def answers():

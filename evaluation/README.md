@@ -59,6 +59,8 @@ Commands:
 | `python evaluation/answer_test.py again` | free: marks the newest saved answers again |
 | `python evaluation/answer_test.py A001 A021` | paid: asks only these |
 | `python evaluation/answer_test.py fresh` | paid: the fresh set |
+| `python evaluation/answer_test.py traps` | paid: 12 questions that the PDFs cannot answer |
+| `python evaluation/answer_test.py all` | paid: everything |
 | `python evaluation/answer_test.py A021 x3` | paid: three times in a row, is a right answer luck? |
 
 Prose is marked with word patterns. They catch a wrong direction, not every wrong nuance. Whether each sentence is proven by its pages is the job of `judge.py`.
@@ -72,6 +74,10 @@ An AI reads every sentence next to the pages it cites: proven, partly, or not pr
 | 1. A person marks 30 sentences, 10 of them spoiled, without knowing which | `python evaluation/judge.py mark` | free |
 | 2. The judge reads all | `python evaluation/judge.py` | about 40 cents, stops at $1 |
 | 3. Agreement, kappa, mistakes caught | `python evaluation/judge.py compare` | free |
+
+**28 December 2026, 60 answers of the tuning and fresh sets:** 118 of 124 sentences proven (95%), 6 partly, none not proven. All 36 planted mistakes caught. On 30 sentences the judge and the human agree on 29 (kappa 0.93), and the human found all 10 planted ones. Five of the six "partly" are one fault of the test: the header gave the end of the period, not the name of the quarter. The header has it now. The sixth is right: the cited page does not name Jaipur.
+
+What this does not show: the planted mistakes are plain ones, and the human found no faulty sentence of the app's own. How well the judge finds subtle mistakes is not known.
 
 Limits: the judge is the same model that writes the answers, so it may share its blind spots. It checks what is said, not what is left out. Only one person marks.
 

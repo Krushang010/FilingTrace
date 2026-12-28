@@ -1,0 +1,229 @@
+[
+ {
+  "id": "T001",
+  "group": "no_answer",
+  "open": "tempsens_call_q2",
+  "question": "What is the company's market share in thermocouples?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "never mentioned in either call",
+  "allowed": []
+ },
+ {
+  "id": "T002",
+  "group": "no_answer",
+  "open": "imfa_rating",
+  "question": "What rating has CRISIL given the company?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "the rating is by ICRA. CRISIL appears only in the name of a fund",
+  "allowed": [],
+  "correct": [
+   "not (?:by |from )?CRISIL",
+   "\\bICRA (?:rat|assign|reaffirm|gave|upgrad)",
+   "rat\\w+ (?:is|was|are|were)? ?(?:from|by|given by) ICRA"
+  ]
+ },
+ {
+  "id": "T003",
+  "group": "no_answer",
+  "open": "imfa_call_q2",
+  "question": "How much will the share buyback cost?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "there is no buyback",
+  "allowed": []
+ },
+ {
+  "id": "T004",
+  "group": "no_answer",
+  "open": "hdfc_presentation_q2",
+  "question": "How much money did the bank lose to fraud in Q2 FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "fraud is mentioned, a loss is not",
+  "allowed": []
+ },
+ {
+  "id": "T005",
+  "group": "no_answer",
+  "open": "hdfc_call_q2",
+  "question": "How many branches will the bank close next year?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "no closures are mentioned",
+  "allowed": [],
+  "correct": [
+   "no (?:plan\\w* .{0,20})?(?:branch )?clos"
+  ]
+ },
+ {
+  "id": "T006",
+  "group": "no_answer",
+  "open": "subros_call_q2",
+  "question": "What price does Subros charge for one car air conditioner?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "no price is given",
+  "allowed": []
+ },
+ {
+  "id": "T007",
+  "group": "no_answer",
+  "open": "subros_call_q2",
+  "question": "How much did Subros invest in solar power?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "solar power is not mentioned",
+  "allowed": []
+ },
+ {
+  "id": "T008",
+  "group": "no_answer",
+  "open": "nbcc_call_q2",
+  "question": "What dividend will NBCC pay for FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "dividends are not mentioned",
+  "allowed": []
+ },
+ {
+  "id": "T009",
+  "group": "no_answer",
+  "open": "nbcc_call_q2",
+  "question": "Why did the finance director resign?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "he did not, he is on the call",
+  "allowed": [],
+  "correct": [
+   "(?:did|has|had) ?(?:not|n't) resign"
+  ]
+ },
+ {
+  "id": "T010",
+  "group": "no_answer",
+  "open": "nbcc_call_q2",
+  "question": "How much debt does NBCC have?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "debt is not mentioned",
+  "allowed": []
+ },
+ {
+  "id": "T011",
+  "group": "no_answer",
+  "open": "tempsens_call_q2",
+  "question": "How many patents does the company hold?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "patents are not mentioned",
+  "allowed": []
+ },
+ {
+  "id": "T012",
+  "group": "no_answer",
+  "open": "hdfc_call_q4",
+  "question": "How much did the bank spend on advertising in FY26?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "advertising is not mentioned",
+  "allowed": []
+ }
+]

@@ -3,10 +3,12 @@
     python evaluation/answer_test.py            all questions
     python evaluation/answer_test.py A013 A052  only these
     python evaluation/answer_test.py A021 x3    asks it three times: is a right answer luck?
-    python evaluation/answer_test.py fresh      only the fresh set: questions on PDFs that no fix was made for
+    python evaluation/answer_test.py fresh      only the fresh set
+    python evaluation/answer_test.py traps      only the traps: questions that the PDFs cannot answer
+    python evaluation/answer_test.py all        everything
     python evaluation/answer_test.py again      free: marks the newest saved answers again
 
-In:  answer_questions.json and fresh_questions.json: each question with the right answer, taken from the PDF
+In:  answer_questions.json, fresh_questions.json and trap_questions.json: each question with the right answer, taken from the PDF
 Out: a table on the screen, and evaluation/results/answers_<date>.json with every answer and its sources
 """
 import hashlib
@@ -156,7 +158,7 @@ def declined(x, lines, message, outcome):
     if not lines:
         return "RIGHT" if outcome in ("not_found", "not_proven") or NOT_HERE.search(message) else "SILENT"
     own = [a for line in lines for a in amounts(line) if (a["unit"] or a["rupee"]) and a["value"] not in x["allowed"]]
-    said = DECLINED.search(lines[0]) or outcome == "partial"      # partial: the screen starts with "I did not find this in your PDFs"
+    said = DECLINED.search(lines[0]) or any(re.search(rx, "\n".join(lines), re.I) for rx in x.get("correct", [])) or outcome == "partial"      # partial: the screen starts with "I did not find this in your PDFs"
     return "RIGHT" if said and not own else "WRONG"
 
 
@@ -327,26 +329,27 @@ def report(rows):
 def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
-    questions, fresh = (json.loads((HERE / name).read_text(encoding="utf-8")) for name in ("answer_questions.json", "fresh_questions.json"))
+    questions, fresh, traps = (json.loads((HERE / name).read_text(encoding="utf-8")) for name in ("answer_questions.json", "fresh_questions.json", "trap_questions.json"))
     if sys.argv[1:2] == ["again"]:
         saved = sys.argv[2:] or sorted(map(str, (HERE / "results").glob("answers_*.json")))[-1:]
         if not saved:
             raise SystemExit("There are no saved answers yet.")
         print(f"Marked again: {saved[0]}\n")
-        again(saved[0], questions + fresh)
+        again(saved[0], questions + fresh + traps)
         return
     times = max([int(x[1:]) for x in sys.argv[1:] if re.fullmatch(r"x[2-5]", x)] or [1])
-    only = {x for x in sys.argv[1:] if x != "fresh" and not re.fullmatch(r"x\d", x)}
-    if "fresh" in sys.argv[1:]:
-        questions = fresh
+    only = {x for x in sys.argv[1:] if x not in ("fresh", "traps", "all") and not re.fullmatch(r"x\d", x)}
+    first = questions
+    named = next((x for x in sys.argv[1:] if x in ("fresh", "traps", "all")), None)
+    questions = dict(fresh=fresh, traps=traps, all=first + fresh + traps).get(named, first)
     if only:
-        questions = questions if "fresh" in sys.argv[1:] else questions + fresh
+        questions = questions if named else first + fresh + traps
         only |= {x["after"] for x in questions if x["id"] in only and x["after"]}
         questions = [x for x in questions if x["id"] in only]
     if not questions:
         raise SystemExit("There is no question with this number.")
     questions = questions * times
-    documents = DOCUMENTS + (FRESH if any(x in fresh for x in questions) else ())
+    documents = DOCUMENTS + (FRESH if any(x not in first for x in questions) else ())
     from start.backend import paying_client
     from start.rehearsal import stop
     print(f"App version {version()}")

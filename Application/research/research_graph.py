@@ -69,6 +69,11 @@ LATEST = """
 The question asks when, or whether something has happened. Things move on, so an older document can be out of date. The first claim
 gives what the newest document says about it, even if that document says it in other words or only in passing. If an older
 document expected another date, say that in a second claim. Never give only the older one."""
+MISSED = """
+
+A first draft used only the older document. Passage {ids} is from a newer one and speaks about the same thing. Read it again, also where
+the wording is different ("the first batch of 70 MW from X by the end of this month" answers "when does the first power from X arrive").
+If it answers the question, that is the first claim. If it truly says nothing about it, answer as before."""
 WHEN = re.compile(r"\b(?:when|by when|how soon|how long until|yet|still|already|status|timeline|on track|delayed|started?|begun)\b|^\W*(?:has|have|will|is|are)\b", re.I)      # a plan: the newest word counts
 FIGURE = re.compile(r"^\W*(?:and |so )?(?:what(?:'s| was| were| is| are)|how (?:much|many|fast|large|big|high|low|strong))\b", re.I)      # a result: the open document counts
 COUNT = """
@@ -407,7 +412,29 @@ class ResearchAgent:
             return dict(draft=dict(claims=[], missing=[s["question"]], look_for=[], figures=[]), waiting=[], trace=["write"])
         raw = self.desk.ask(prompt, payload, "answer_generation", lambda d: isinstance(d.get("claims"), list), effort=ask_model.EFFORT)
         draft = self.tidy(raw, s["evidence"])
+        missed = self.newer_unused(s["question"], s["evidence"], draft["claims"])
+        if draft["claims"] and missed:               # the rule in the prompt is not always followed, so code looks and asks once more
+            raw = self.desk.ask(prompt + MISSED.replace("{ids}", ", ".join(e["id"] for e in missed)), payload, "answer_generation", lambda d: isinstance(d.get("claims"), list), effort=ask_model.EFFORT)
+            again = self.tidy(raw, s["evidence"])
+            draft = again if again["claims"] else draft
         return dict(draft=draft, waiting=[dict(c, n=n) for n, c in enumerate(draft["claims"])], trace=["write"])
+
+    def newer_unused(self, question, evidence, claims):
+        """A question about time, and every claim rests on older documents, although a newer one uses two of the question's own words in one place."""
+        if self.how.get("named") or not WHEN.search(question) or not self.sources or any(x.since is None for x in self.sources):
+            return []
+        since, words = max(x.since for x in self.sources), topic(question)
+        cited, hits = {i for c in claims for i in c["citations"]}, []
+        for e in evidence:
+            x = e["source"]
+            if x.day and x.day > since and not any(x is y for y in self.sources):
+                if e["id"] in cited:
+                    return []
+                found = [w for w in words if x.has(e["piece"], w)]
+                if len(found) > 1 and x.rare(found):
+                    hits.append((len(found), e))
+        most = max((n for n, _ in hits), default=0)
+        return [e for n, e in hits if n == most][:2]
 
     def tidy(self, raw, evidence):
         ids, claims = {e["id"]: e for e in evidence}, []

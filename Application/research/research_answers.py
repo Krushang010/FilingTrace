@@ -251,6 +251,8 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
     r.update(desk.account(), cache={}, answered_by="langgraph", call_steps=desk.steps(), differences=gaps, integration_diagnostics=about,
              evidence_packages={e["evidence_id"]: cites.package[e["evidence_id"]] for e in r["evidence"]}, number_notes=said_by(claims, r["evidence"], cites.package, books) + list(dict.fromkeys(dates if claims else [])))
     r["answer_packages"] = list(dict.fromkeys(r["evidence_packages"].values())) or [x.package for x in worker.sources]
+    for e in worker.newer_unused(state.get("question") or question, state["evidence"], state["proven"])[:1] if claims else []:
+        r["number_notes"].append(f"A newer document also speaks about this: {e['source'].label}, page {e['source'].pieces[e['piece']]['metadata'].get('page')}. Please check it, things may have changed.")
     if worker.how.get("count") and claims:
         r["number_notes"].append("The order is my judgement. Management did not rank these.")
         r["ranked"] = True
