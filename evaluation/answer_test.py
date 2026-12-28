@@ -2,9 +2,10 @@
 
     python evaluation/answer_test.py            all questions
     python evaluation/answer_test.py A013 A052  only these
+    python evaluation/answer_test.py fresh      only the fresh set: questions on PDFs that no fix was made for
     python evaluation/answer_test.py again      free: marks the newest saved answers again
 
-In:  answer_questions.json: each question with the right answer, taken from the PDF
+In:  answer_questions.json and fresh_questions.json: each question with the right answer, taken from the PDF
 Out: a table on the screen, and evaluation/results/answers_<date>.json with every answer and its sources
 """
 import json
@@ -21,6 +22,7 @@ import metrics
 from setup_chats import ROOT, open_app
 
 DOCUMENTS = ("imfa_results_q2", "imfa_call_q2", "imfa_annual_fy26", "imfa_rating", "tempsens_call_q1", "tempsens_call_q2", "hdfc_call_q1", "hdfc_call_q2", "hdfc_presentation_q2")
+FRESH = ("subros_results_q2", "subros_call_q2", "subros_rating", "nbcc_call_q2", "hdfc_call_q4", "hdfc_notice", "imfa_notice", "tempsens_notice")
 MOST = 2.0                                           # dollars. The test never starts a step that could pass this
 STEP = dict(summary=.30, question=.10)               # dollars, more than the dearest summary (about 0.2) and question (0.03) so far
 UNKNOWN = .05                                        # dollars, for a call that came back without a token count
@@ -33,7 +35,7 @@ AGO = re.compile(r"\W{0,3}(?:a|one) year (?:earlier|ago|before)|\W{0,3}(?:in the
 METRIC = [("ebitda_margin", r"ebitda margins?"), ("pat_margin", r"(?:pat|net profit|profit) margins?"), ("nim", r"net interest margins?|\bNIMs?\b"), ("gross_margin", r"gross margins?"), ("nii", r"net interest income|\bNII\b"),
           ("gnpa", r"gross NPAs?|\bGNPA\b|gross non-performing"), ("pbt", r"profits? before tax|\bPBT\b"), ("pat", r"profits? after tax|\bPAT\b|net profits?|profits? for the"), ("ebitda", r"\bebitda\b"),
           ("eps", r"\bEPS\b|earnings per share"), ("total_income", r"total income"), ("revenue", r"revenues?(?: from operations)?|net sales|turnover"), ("pat", r"\bprofits?\b")]
-DECLINED = re.compile(r"\b(?:(?:did|does|do|has|have|would) ?(?:not|n't)|declined? to|refused to|without|no) (?:\w+[ -]){0,4}?(?:giv\w+|provid\w+|disclos\w+|shar\w+|specif\w+|quantif\w+|stat\w+|report\w*|offer\w*|forecasts?|guidance|figures?|numbers?|breakdowns?|break-ups?)\b", re.I)
+DECLINED = re.compile(r"\b(?:(?:did|does|do|has|have|would|was|were|is|are) ?(?:not|n't)|declined? to|refused to|without|no) (?:\w+[ -]){0,4}?(?:giv\w+|provid\w+|disclos\w+|shar\w+|specif\w+|quantif\w+|stat\w+|report\w*|offer\w*|forecasts?|targets?|guidance|figures?|numbers?|breakdowns?|break-ups?)\b", re.I)
 NOT_HERE = re.compile(r"\bnot in there\b|did not find|could not prove|\bNo PDF in this chat\b|\bnot available\b|\bThis chat is about\b|\bThere is no\b", re.I)
 
 
@@ -116,6 +118,37 @@ def look(fact, lines):
     return best or {k: False for k in ("value", "metric", "unit", *(k for k in ("period", "basis") if fact[k] and k not in loose))}
 
 
+ABOUT = re.compile(r"\b(?:labels?|labell?ed|instead|table|says?|said|prints?|states?|call|heading\w*|conflict\w*|differ\w*|other income)\b", re.I)
+
+
+def contradicts(facts, lines):
+    """The right number and, for the same metric, period and basis, another one next to it. A figure that is named as somebody else's is no contradiction."""
+    start = topic = None
+    for line in lines:
+        said = list(amounts(line, start, topic))
+        for x in said:
+            if ABOUT.search(line) or not (x["unit"] or x["rupee"]) or re.search(r"\bby\s*(?:about\s*)?(?:₹|Rs\.?|INR)?\s*$", x["before"], re.I):
+                continue
+            for f in facts:
+                if x["metric"] != f["metric"] or (x["unit"] == "%") != (f["unit"] == "%") or not f["period"] or not x["period"] or any(same(v, f["unit"], x) for g in facts for v in g["values"]):
+                    continue
+                kind, year = f["period"].split()[0][:2] if " " in f["period"] else "FY", int(f["period"][-2:])
+                here = {b for b in ("consolidated", "standalone") if re.search(b, line, re.I)}
+                known = {f["basis"]} if f["basis"] else set((f.get("basis_of") or {}).values())
+                if x["period"]["kind"] == kind and x["period"]["year"] == year and (not here or not known or here & known):
+                    return True
+        topic = said[-1]["metric"] or topic if said else topic
+        start = (periods(line) or [start])[0]
+    return False
+
+
+def says(rx, text):
+    """Is the point there, and not denied? "Neither production nor start-up costs" does not name them as the reason."""
+    if re.search(r"\bno\b|not\b|n't", rx):
+        return bool(re.search(rx, text, re.I | re.M))
+    return any(re.search(rx, part, re.I) and not re.search(r"\bneither\b|\bnor\b|\b(?:did|does|was|were|is|are)(?: not|n't)\b[^.;,]{0,40}(?:caus|due|because|driv|responsible)", part, re.I) for part in re.split(r"(?<!Rs)\.\s+|\n", text))
+
+
 def declined(x, lines, message, outcome):
     """A question that the PDFs do not answer. Right = it says so, and gives no number of its own."""
     if not lines:
@@ -138,7 +171,9 @@ def grade(x, lines, message, outcome):
     if facts and all(v is not False for v in look(x["facts"][0], lines[:1]).values()):
         never = False                                # the right figure comes first, a wrong one of the PDF is only named after it
     right = lambda f: f["value"] and f.get("metric") is not False and f["unit"]
-    words = [bool(re.search(rx, text, re.I)) for rx in x["say"]]
+    if facts and contradicts(x["facts"], lines):
+        return "WRONG", facts
+    words = [says(rx, text) for rx in x["say"]]
     if facts and not any(right(f) for f in facts):
         about = {a["metric"] for line in lines for a in amounts(line)}
         return "WRONG" if any(f["value"] for f in facts) or x["facts"][0]["metric"] in about or never else "SILENT", facts      # figures of something else are no answer
@@ -196,10 +231,10 @@ def outdated(b):
     return not b.get("reader") and (b.get("kind") == "results" and bool(b.get("scans")) or b.get("kind") == "annual_report" and not b.get("statements"))
 
 
-def prepare(app):
+def prepare(app, documents=DOCUMENTS):
     """What a user does first: summarise each PDF once. It is saved in the evaluation chats, so it is paid only once."""
     from shared.chat_pdfs import saved_summaries
-    for name in DOCUMENTS:
+    for name in documents:
         chat, package = app["where"][name]
         old = saved_summaries(app["q"].store.load(chat)["history"])
         if package in old and not outdated(old[package] if isinstance(old, dict) and isinstance(old[package], dict) else {}):
@@ -282,26 +317,32 @@ def report(rows):
 def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
-    questions = json.loads((HERE / "answer_questions.json").read_text(encoding="utf-8"))
+    questions, fresh = (json.loads((HERE / name).read_text(encoding="utf-8")) for name in ("answer_questions.json", "fresh_questions.json"))
     if sys.argv[1:2] == ["again"]:
         saved = sys.argv[2:] or sorted(map(str, (HERE / "results").glob("answers_*.json")))[-1:]
         if not saved:
             raise SystemExit("There are no saved answers yet.")
         print(f"Marked again: {saved[0]}\n")
-        again(saved[0], questions)
+        again(saved[0], questions + fresh)
         return
-    only = set(sys.argv[1:])
+    only = set(sys.argv[1:]) - {"fresh"}
+    if "fresh" in sys.argv[1:]:
+        questions = fresh
     if only:
+        questions = questions if "fresh" in sys.argv[1:] else questions + fresh
         only |= {x["after"] for x in questions if x["id"] in only and x["after"]}
         questions = [x for x in questions if x["id"] in only]
+    if not questions:
+        raise SystemExit("There is no question with this number.")
+    documents = DOCUMENTS + (FRESH if any(x in fresh for x in questions) else ())
     from start.backend import paying_client
     from start.rehearsal import stop
     print(f"{len(questions)} questions. This is a paid run: about 1.5 cents for a question that needs research, nothing for a number question. PDFs without a summary are read first, about 5 to 10 cents each. It stops itself above ${MOST:.2f}.")
     if input("Type yes: ").strip().lower() != "yes":
         return
-    app, rows = open_app(DOCUMENTS, paying_client(ROOT)), []
+    app, rows = open_app(documents, paying_client(ROOT)), []
     try:
-        failed = prepare(app)
+        failed = prepare(app, documents)
         first = len(app["gate"].attempts)
         print(f"  Preparing: {first} calls, ${price(app['gate'].attempts):.3f}\n")
         if failed:

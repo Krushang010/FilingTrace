@@ -246,5 +246,37 @@
   "period_end": "2026-09-30",
   "published": "2026-11-04",
   "sha256": "b84e5abff1ac824625e0ede73942a42991a6d717177d32d1d2afe8f96a5afeff"
+ },
+ "subros_results_q2": {
+  "set": "tuning",
+  "company": "Subros Limited",
+  "kind": "quarterly_results",
+  "period_end": "2026-09-30",
+  "published": "2026-11-03",
+  "sha256": "35c6031b118c8ec1a77900cb273d43055076f9fb723792102b5adb112b8b450a"
+ },
+ "subros_call_q2": {
+  "set": "tuning",
+  "company": "Subros Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-11-04",
+  "sha256": "ea792e90f8927650c2198bebb1e58a47fffb26180d4d020adccc605ab2201478"
+ },
+ "subros_rating": {
+  "set": "tuning",
+  "company": "Subros Limited",
+  "kind": "rating_update",
+  "period_end": null,
+  "published": "2026-11-03",
+  "sha256": "bcbc8521910e89e02ac4418b88cdfed37b1ac82c159cae0c123544fb713ec45c"
+ },
+ "nbcc_call_q2": {
+  "set": "tuning",
+  "company": "NBCC (India) Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-11-06",
+  "sha256": "6cbfb0d928471a492922f408041ffd4af3790f75de5a5624e743758095128516"
  }
 }

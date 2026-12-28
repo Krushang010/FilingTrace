@@ -206,10 +206,22 @@ def holder(question, source):
     return (ranked[0][0], ranked[0][1][0]) if ranked and (len(ranked) == 1 or len(ranked[0][1]) > len(ranked[1][1])) else None      # two names equally often: do not guess
 
 
+def why_it(question, frame):
+    """"Why did it go up?" right after a figure: "it" is that figure. Code fills in its name and quarter, so no planner call and no guess is needed."""
+    m = re.fullmatch(r"\W*(?:and |but |so )?why (did|has|have|is|was) (?:it|that|this) (.{2,40}?)\W*", question, re.I)
+    if not m or not frame or len(frame.get("metrics") or []) != 1 or not frame.get("periods") or len({p[0] for p in frame["periods"]}) != 1 or not re.search(engine.GROWTH + r"|\bgo\b|\bgone\b|\bimprove", m[2], re.I):
+        return ""
+    if not all(p[1] for p in frame["periods"]):
+        return ""
+    kind, year = max(frame["periods"], key=lambda p: p[1])          # "Q2 FY27 against Q2 FY26": the newer one went up
+    return f"Why {m[1].lower()} {frame.get('basis') + ' ' if frame.get('basis') else ''}{engine.small(frame['metrics'][0])} {m[2]} in {engine.label((kind, year))}?"
+
+
 def interpret(question, history, chat, books, company, pkg, snapshot, desk, frame, found):
     """A clear question costs nothing here. An unclear one goes to the app's planner, which may also name another engine."""
     bare = lambda x: " ".join(engine.tidy(THIS_ONE.sub(" ", per_call_question(x)[1].replace("in this call", " "))).split()) or x
     known = set().union(*(w for x in books for w in x.words))
+    question = why_it(question, frame) or question
     if "plan_q12" not in live.planner_home or is_clear(question, company, known, history):
         source = next(x for x in books if x.package == pkg)
         who = holder(question, source)

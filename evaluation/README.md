@@ -11,7 +11,7 @@ How do we know that FilingTrace works? This folder measures it. `Application/exa
 
 | Set | Companies |
 |---|---|
-| Tuning | Subros, Tata Power, Indian Metals & Ferro Alloys, Tempsens, HDFC Bank |
+| Tuning | Subros, NBCC, Indian Metals & Ferro Alloys, Tempsens, HDFC Bank |
 | Locked | Sun Pharma, IOL Chemicals, VRL Logistics, Sambhv Steel, Senores Pharma |
 
 ## What is measured
@@ -50,15 +50,30 @@ An AI judge scores faithfulness. A person checks a sample of its verdicts, and t
 | SILENT | No answer to what was asked, although the PDF has it |
 | WRONG | Another number, or the right digits for another metric, period, unit or basis, or a number where the PDFs give none |
 
-Three commands:
+Four commands:
 
 | Command | Cost |
 |---|---|
 | `python evaluation/check.py` | free: good and bad answers on purpose, is the examiner right? |
 | `python evaluation/answer_test.py again` | free: marks the newest saved answers again |
 | `python evaluation/answer_test.py A001 A021` | paid: asks only these |
+| `python evaluation/answer_test.py fresh` | paid: the fresh set |
 
 Prose is marked with word patterns. They catch a wrong direction, not every wrong nuance. Faithfulness needs a judge that is checked against a human: next.
+
+## Fresh set
+
+The app was repaired with the 60 questions in view, so its score on them is flattering. `fresh_questions.json` holds 41 questions on 8 PDFs that no fix was made for: Subros (results, call, rating), NBCC (call), HDFC Bank (Q4 call, notice) and two notices. **Only its first run counts as unseen.** After we fix something because of it, it is tuning data like the rest.
+
+## Results on the tuning set, 28 December 2026
+
+| 60 questions | Before | After |
+|---|---|---|
+| Right | 49 (82%, range 70 to 89%) | 57 (95%, range 86 to 98%) |
+| Cost per question | $0.0120 | $0.0094 |
+| p50 / p95 | 10.8 s / 25.9 s | 8.9 s / 25.2 s |
+
+The rows were marked with the same rules and the same key. These are the questions the fixes were made for, so this shows progress, not quality on new companies.
 
 ## Changes to the answer key after the first run, 28 December 2026
 
@@ -74,3 +89,18 @@ The key was read against the PDFs again, for every question that was not RIGHT a
 | all numbers | metric and period on all 33, basis on 18, more pages that prove the answer | sign, metric and period were not checked before |
 
 Same saved answers: 45 of 60 with the first rules, 49 of 60 with these.
+
+## Changes after the full run, 28 December 2026, evening
+
+An outside review gave the examiner seven wrong answers on purpose, and all seven were marked RIGHT. Now none is, and `check.py` holds such cases.
+
+| Change | Reason |
+|---|---|
+| Two different figures for the same metric, period and basis are WRONG | the right number next to a wrong one is no right answer |
+| A needed point does not count inside "neither ... nor" or "was not caused by" | a denial is not the point |
+| A016, A019, A041 | swapped groups and a wrong direction are WRONG |
+| A021 needs the month | "by the end of the month" does not tell the reader which month. RIGHT became PART |
+| A043 "was not providing a breakdown" is a refusal | WRONG became RIGHT |
+| A055 | "rise" and "increase" count too |
+
+57 of 60 before and after: one up, one down.

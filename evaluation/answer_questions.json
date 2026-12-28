@@ -584,9 +584,13 @@
   ],
   "facts": [],
   "say": [
-   "2,?187|860[^.]*1,?327"
+   "2,?187|860",
+   "2,?187|1,?327"
   ],
-  "never": [],
+  "never": [
+   "860 permanent workers",
+   "1,?327 permanent employees"
+  ],
   "pages": {
    "imfa_annual_fy26": [
     29,
@@ -656,9 +660,11 @@
   ],
   "facts": [],
   "say": [
-   "36\\.82"
+   "36\\.82 ?(?:%|per)"
   ],
-  "never": [],
+  "never": [
+   "decreas|declin|\\bfell\\b|\\bcut\\b|reduc"
+  ],
   "pages": {
    "imfa_annual_fy26": [
     29
@@ -703,7 +709,7 @@
   ],
   "facts": [],
   "say": [
-   "November|end of (?:this|the) month"
+   "November"
   ],
   "never": [],
   "pages": {
@@ -713,7 +719,7 @@
   },
   "after": null,
   "refuse": false,
-  "why": "the annual report says July 2026, the newer call says the end of November"
+  "why": "the annual report says July 2026, the newer call says the end of November. \"End of the month\" alone does not tell the reader which month"
  },
  {
   "id": "A022",
@@ -1244,7 +1250,10 @@
    "74|recover",
    "grew|growth|grown"
   ],
-  "never": [],
+  "never": [
+   "(?:grew|rose|up)(?: by)? (?:about )?8\\.8",
+   "74 ?(?:%|per)"
+  ],
   "pages": {
    "tempsens_call_q1": [
     5
@@ -1677,7 +1686,7 @@
   ],
   "facts": [],
   "say": [
-   "upward|improve|positive"
+   "upward|improve|positive|\\brise\\b|increase"
   ],
   "never": [
    "margins? (?:will|to) (?:fall|decline|worsen)"

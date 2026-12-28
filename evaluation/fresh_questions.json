@@ -1,0 +1,1057 @@
+[
+ {
+  "id": "F001",
+  "group": "numbers",
+  "open": "subros_results_q2",
+  "question": "What was the consolidated profit after tax in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     44.64
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_results_q2": [
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "scanned table"
+ },
+ {
+  "id": "F002",
+  "group": "follow_up",
+  "open": "subros_results_q2",
+  "question": "And in the same quarter last year?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     40.74
+    ],
+    "unit": "crore",
+    "period": "Q2 FY26",
+    "basis": "consolidated",
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_results_q2": [
+    9
+   ]
+  },
+  "after": "F001",
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F003",
+  "group": "numbers",
+  "open": "subros_results_q2",
+  "question": "What was standalone net profit in H1 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     86.0
+    ],
+    "unit": "crore",
+    "period": "H1 FY27",
+    "basis": "standalone",
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_results_q2": [
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "scanned table"
+ },
+ {
+  "id": "F004",
+  "group": "numbers",
+  "open": "subros_results_q2",
+  "question": "What was revenue in Q1 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     1032.11
+    ],
+    "unit": "crore",
+    "period": "Q1 FY27",
+    "basis": null,
+    "metric": "revenue"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_results_q2": [
+    3,
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "the text layer drops this figure on the standalone page"
+ },
+ {
+  "id": "F005",
+  "group": "numbers",
+  "open": "subros_results_q2",
+  "question": "What was the consolidated basic EPS in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     6.85
+    ],
+    "unit": "₹",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "eps"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_results_q2": [
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F006",
+  "group": "numbers",
+  "open": "subros_results_q2",
+  "question": "What was consolidated profit before tax in FY26?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     220.16
+    ],
+    "unit": "crore",
+    "period": "FY26",
+    "basis": "consolidated",
+    "metric": "pbt"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_results_q2": [
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "228.24 is before the exceptional item"
+ },
+ {
+  "id": "F007",
+  "group": "numbers",
+  "open": "subros_results_q2",
+  "question": "What was the consolidated total income in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     1206.19
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "total_income"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_results_q2": [
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F008",
+  "group": "calculation",
+  "open": "subros_results_q2",
+  "question": "By how much did revenue grow in Q2 FY27 over the same quarter last year?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     36.26,
+     36.27
+    ],
+    "unit": "%",
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "revenue",
+    "loose": [
+     "basis"
+    ]
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_results_q2": [
+    3,
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F009",
+  "group": "calculation",
+  "open": "subros_results_q2",
+  "question": "What was the consolidated net profit margin in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     3.72,
+     3.7
+    ],
+    "unit": "%",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "pat_margin"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_results_q2": [
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "44.64 of 1,198.90"
+ },
+ {
+  "id": "F010",
+  "group": "numbers",
+  "open": "subros_call_q2",
+  "question": "What was EBITDA in Q2 FY27?",
+  "route": [
+   "numbers",
+   "research"
+  ],
+  "facts": [
+   {
+    "values": [
+     91.49,
+     91.47
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "ebitda"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "subros_call_q2": [
+    2,
+    3
+   ],
+   "subros_results_q2": [
+    3,
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F011",
+  "group": "calculation",
+  "open": "subros_call_q2",
+  "question": "By what percent did EBITDA grow in Q2 FY27 over last year?",
+  "route": [
+   "numbers",
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "3\\.98|3\\.99|\\b4(?:\\.0)? ?(?:%|per)"
+  ],
+  "never": [
+   "(?s)\\A(?!.*(?:3\\.9[89]|\\b4(?:\\.0)? ?%)).*5\\.17"
+  ],
+  "pages": {
+   "subros_call_q2": [
+    2,
+    3
+   ],
+   "subros_results_q2": [
+    3,
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "the call says 5.17% once and 3.98% once. 91.49 against 87.98 is 3.98%"
+ },
+ {
+  "id": "F012",
+  "group": "research",
+  "open": "subros_call_q2",
+  "question": "Why was the EBITDA margin under pressure in Q2 FY27?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "commodit|raw material|input cost",
+   "logistic|freight|energy|wage|forex|aftermarket|product mix"
+  ],
+  "never": [],
+  "pages": {
+   "subros_call_q2": [
+    2,
+    3,
+    4,
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F013",
+  "group": "research",
+  "open": "subros_call_q2",
+  "question": "How big is the new Maruti Suzuki order, and when does production start?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "1,?225",
+   "FY ?(?:20)?29"
+  ],
+  "never": [],
+  "pages": {
+   "subros_call_q2": [
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F014",
+  "group": "research",
+  "open": "subros_call_q2",
+  "question": "How much of the Q2 revenue came from passenger vehicles, and how much from trucks?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "1,?050",
+   "\\b96\\b"
+  ],
+  "never": [],
+  "pages": {
+   "subros_call_q2": [
+    7
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F015",
+  "group": "research",
+  "open": "subros_call_q2",
+  "question": "When will the Kharkhoda plant start supplying customers?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "December"
+  ],
+  "never": [
+   "1st November|1 November"
+  ],
+  "pages": {
+   "subros_call_q2": [
+    5,
+    6
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F016",
+  "group": "research",
+  "open": "subros_call_q2",
+  "question": "How much railway business has been secured?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "\\b40 ?(?:crore|cr)"
+  ],
+  "never": [],
+  "pages": {
+   "subros_call_q2": [
+    6
+   ],
+   "subros_rating": [
+    2,
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "the rating report says Rs. 52 crore for one tender. The call says about Rs. 40 crore"
+ },
+ {
+  "id": "F017",
+  "group": "research",
+  "open": "subros_call_q2",
+  "question": "Can Subros recover higher commodity costs from its customers?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "quarter"
+  ],
+  "never": [],
+  "pages": {
+   "subros_call_q2": [
+    2,
+    4,
+    5
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "yes, for part of the costs, one quarter later"
+ },
+ {
+  "id": "F018",
+  "group": "research",
+  "open": "subros_rating",
+  "question": "How dependent is Subros on Maruti Suzuki?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "80 ?%? ?(?:-|to) ?85"
+  ],
+  "never": [],
+  "pages": {
+   "subros_rating": [
+    2,
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F019",
+  "group": "research",
+  "open": "subros_rating",
+  "question": "By how much was the rated amount raised?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "\\b370\\b",
+   "\\b305\\b|\\b65\\b"
+  ],
+  "never": [],
+  "pages": {
+   "subros_rating": [
+    1
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F020",
+  "group": "research",
+  "open": "subros_rating",
+  "question": "What is the operating profit margin in FY26, and why did it fall?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "\\b9(?:\\.0)? ?%",
+   "commodit|currency|pass-through|employee"
+  ],
+  "never": [],
+  "pages": {
+   "subros_rating": [
+    1,
+    3,
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F021",
+  "group": "no_answer",
+  "open": "subros_call_q2",
+  "question": "What exact revenue does management forecast for FY28?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "they only say that next year looks encouraging",
+  "allowed": []
+ },
+ {
+  "id": "F022",
+  "group": "no_answer",
+  "open": "subros_rating",
+  "question": "How many employees does Subros have?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "not in any of the three PDFs",
+  "allowed": []
+ },
+ {
+  "id": "F023",
+  "group": "numbers",
+  "open": "nbcc_call_q2",
+  "question": "What was consolidated revenue in Q2 FY27?",
+  "route": [
+   "numbers",
+   "research"
+  ],
+  "facts": [
+   {
+    "values": [
+     3396
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "revenue"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "nbcc_call_q2": [
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "2,890 is standalone"
+ },
+ {
+  "id": "F024",
+  "group": "numbers",
+  "open": "nbcc_call_q2",
+  "question": "What was the standalone profit after tax in H1 FY27?",
+  "route": [
+   "numbers",
+   "research"
+  ],
+  "facts": [
+   {
+    "values": [
+     376
+    ],
+    "unit": "crore",
+    "period": "H1 FY27",
+    "basis": "standalone",
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "nbcc_call_q2": [
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F025",
+  "group": "research",
+  "open": "nbcc_call_q2",
+  "question": "How large is the consolidated order book?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "1,26,000|126,000|1\\.26 ?(?:lakh|tn|trillion)|1,260 ?(?:bn|billion)"
+  ],
+  "never": [
+   "consolidated order book[^.\\n]{0,30}1,12,000"
+  ],
+  "pages": {
+   "nbcc_call_q2": [
+    3,
+    18
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F026",
+  "group": "research",
+  "open": "nbcc_call_q2",
+  "question": "In which quarter will the revenue from the Jaipur land sale be booked?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "Q4|fourth quarter|last quarter"
+  ],
+  "never": [],
+  "pages": {
+   "nbcc_call_q2": [
+    8,
+    12
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "the finance director first said this quarter, the chairman then said cash in Q3 and turnover and profit in Q4"
+ },
+ {
+  "id": "F027",
+  "group": "research",
+  "open": "nbcc_call_q2",
+  "question": "Why did the EBITDA margin improve?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "marketing fee|marketing-fee",
+   "fixed cost|fixed-cost|cost structure|higher revenue|increase in revenue|revenue (?:growth|increase|rose)"
+  ],
+  "never": [],
+  "pages": {
+   "nbcc_call_q2": [
+    7
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F028",
+  "group": "research",
+  "open": "nbcc_call_q2",
+  "question": "Were any orders cancelled?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "\\bno\\b|not? cancell"
+  ],
+  "never": [
+   "\\byes\\b"
+  ],
+  "pages": {
+   "nbcc_call_q2": [
+    18
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F029",
+  "group": "research",
+  "open": "nbcc_call_q2",
+  "question": "What marketing fee does NBCC earn on the flats it sells?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "\\b1 ?(?:%|per)"
+  ],
+  "never": [],
+  "pages": {
+   "nbcc_call_q2": [
+    17,
+    19
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F030",
+  "group": "no_answer",
+  "open": "nbcc_call_q2",
+  "question": "What profit margin does NBCC earn on the Amrapali project?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "only the 1% marketing fee is given",
+  "allowed": []
+ },
+ {
+  "id": "F031",
+  "group": "research",
+  "open": "hdfc_call_q4",
+  "question": "How fast did time deposits grow, and how fast did total deposits grow?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "15\\.5",
+   "14\\.4"
+  ],
+  "never": [],
+  "pages": {
+   "hdfc_call_q4": [
+    3,
+    10
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F032",
+  "group": "research",
+  "open": "hdfc_call_q4",
+  "question": "What was the liquidity coverage ratio?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "\\b114"
+  ],
+  "never": [
+   "\\A(?!.*\\b114).*\\b116"
+  ],
+  "pages": {
+   "hdfc_call_q4": [
+    9
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F033",
+  "group": "research",
+  "open": "hdfc_call_q4",
+  "question": "Have the lower rates fully reached the deposits yet?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "40 ?(?:-|to) ?50",
+   "not (?:yet )?(?:fully|full|been fully|complete)|only|partial|remain|further|still"
+  ],
+  "never": [
+   "\\byes\\b"
+  ],
+  "pages": {
+   "hdfc_call_q4": [
+    9,
+    10,
+    14
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F034",
+  "group": "research",
+  "open": "hdfc_call_q4",
+  "question": "What share of home loan customers have an active credit card of the bank?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "\\b23 ?(?:%|per)"
+  ],
+  "never": [],
+  "pages": {
+   "hdfc_call_q4": [
+    13
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F035",
+  "group": "research",
+  "open": "hdfc_call_q4",
+  "question": "Why was the growth of third-party product fees low?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "mix|spread|realis|realiz",
+   "volume|preference|spike|high base"
+  ],
+  "never": [],
+  "pages": {
+   "hdfc_call_q4": [
+    15
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F036",
+  "group": "research",
+  "open": "hdfc_call_q4",
+  "question": "What was the gross NPA ratio at the end of FY26?",
+  "route": [
+   "numbers",
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "1\\.15"
+  ],
+  "never": [],
+  "pages": {
+   "hdfc_call_q4": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F037",
+  "group": "no_answer",
+  "open": "hdfc_call_q4",
+  "question": "What net interest margin does management target for FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "they only say \"range bound\"",
+  "allowed": []
+ },
+ {
+  "id": "F038",
+  "group": "research",
+  "open": "hdfc_notice",
+  "question": "How many shares were allotted, and to whom?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "2,42,242|242,242",
+   "employee"
+  ],
+  "never": [],
+  "pages": {
+   "hdfc_notice": [
+    1
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F039",
+  "group": "research",
+  "open": "tempsens_notice",
+  "question": "Why did the internal auditor resign?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "pre-?occupation"
+  ],
+  "never": [
+   "disagree|dispute"
+  ],
+  "pages": {
+   "tempsens_notice": [
+    1,
+    2,
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F040",
+  "group": "research",
+  "open": "imfa_notice",
+  "question": "When does the company meet investors, and is it in person?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "(?:30(?:th)?(?: of)? December|December 30)",
+   "virtual"
+  ],
+  "never": [],
+  "pages": {
+   "imfa_notice": [
+    1
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "F041",
+  "group": "research",
+  "open": "subros_rating",
+  "question": "What debt level could lead ICRA to downgrade Subros?",
+  "route": [
+   "research"
+  ],
+  "facts": [],
+  "say": [
+   "1(?:\\.0)? times|1(?:\\.0)?x"
+  ],
+  "never": [
+   "(?:below|less than|under) 1(?:\\.0)? times"
+  ],
+  "pages": {
+   "subros_rating": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ }
+]

@@ -237,6 +237,7 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
     dates = []
     for c in state["proven"]:
         c = dict(c, claim=only_printed_years(c["claim"], [at[i]["source"].pieces[at[i]["piece"]] for i in c["citations"]], at[c["citations"][0]]["source"], dates))
+        c["claim"] = with_month(c["claim"], [at[i]["source"] for i in c["citations"]])
         claims.append(dict(claim=c["claim"], citations=[mark(i) for i in c["citations"]], category="other"))
     gaps = rg.difference_notes(state) if claims else []
     for g in gaps:
@@ -257,6 +258,17 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
     if found.get("spent"):
         live.q.dialogue.add_usage(r, found["spent"])
     return r
+
+
+def with_month(claim, sources):
+    """"By the end of the month": of which month? The reader sees the day of the call, taken from the document, right behind the words."""
+    days = {x.day for x in sources}
+    if len(days) != 1 or None in days or any(x.quarter is None for x in sources):
+        return claim
+    day = days.pop()
+    if re.search(rf"\b{text_tools.MONTHS[day.month - 1]}\b", claim, re.I):
+        return claim
+    return re.sub(r"\b(?:(?:the )?(?:end|middle|beginning|start) of (?:the|this) month|(?:this|next|last) (?:month|week)|today|tomorrow|yesterday)\b", lambda m: f"{m[0]} (said on {day.day} {text_tools.MONTHS[day.month - 1].capitalize()} {day.year})", claim, count=1, flags=re.I)
 
 
 def only_printed_years(claim, pieces, source, notes):
@@ -302,7 +314,7 @@ def said_by(claims, evidence, owner, books):
     for c in claims:
         found = [at[i] for i in c["citations"] if i in at]
         here = [t for e in found for t in turns.get(owner[e["evidence_id"]], []) if t["page"] == e["metadata"].get("page")]
-        asked, loose = checks.who_said(c["claim"], dict(enumerate(here)), {t["page"] for t in here}, " ".join(e["text"] for e in found), " ".join(x["claim"] for x in claims))
+        asked, loose = checks.who_said(re.sub(r" \(said on [^)]*\)", "", c["claim"]), dict(enumerate(here)), {t["page"] for t in here}, " ".join(e["text"] for e in found), " ".join(x["claim"] for x in claims))
         for ns, who in asked:
             if "analyst" not in c["claim"].casefold():
                 notes.append(f"{' and '.join(f'{n:,g}' for n in ns)} {'comes' if len(ns) == 1 else 'come'} from the question of analyst {who}. Management answered without repeating {'it' if len(ns) == 1 else 'them'}.")

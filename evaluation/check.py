@@ -10,7 +10,7 @@ from types import SimpleNamespace as NS
 
 import answer_test as a
 
-KEY = {x["id"]: x for x in json.loads((Path(__file__).parent / "answer_questions.json").read_text(encoding="utf-8"))}
+KEY = {x["id"]: x for name in ("answer_questions.json", "fresh_questions.json") for x in json.loads((Path(__file__).parent / name).read_text(encoding="utf-8"))}
 GOOD = [("A001", "Profit after tax (consolidated) in Q2 FY27: ₹147.76 crore, up 51.5% from ₹97.56 crore a year earlier."), ("A001", "In Q2 FY27, consolidated PAT stood at Rs 147.8 crore."),
         ("A002", "Profit after tax (consolidated) in Q2 FY27: ₹147.76 crore, up 51.5% from ₹97.56 crore a year earlier."), ("A003", "Standalone net profit for Q2 FY27 was ₹148.77 crore."),
         ("A004", "Revenue in Q2 FY27 was ₹968.17 crore, against ₹718.65 crore in Q2 FY26, a rise of 34.7%."), ("A006", "Basic EPS (standalone) in Q2 FY27: ₹27.57, up 50.6% from ₹18.31 a year earlier."),
@@ -19,13 +19,17 @@ GOOD = [("A001", "Profit after tax (consolidated) in Q2 FY27: ₹147.76 crore, u
         ("A035", "Revenue (consolidated) in Q2 FY27: ₹137 crore. This is calculated: H1 FY27 ₹255 crore minus Q1 FY27 ₹118 crore."), ("A046", "Profit after tax (standalone) in Q2 FY27: ₹195.10 billion, up 4.7% from ₹186.40 billion a year earlier."),
         ("A046", "Net profit in Q2 FY27 was ₹19,510 crore."), ("A048", "The gross NPA ratio excluding farm loans was 0.87% in Q2 FY27."), ("A050", "Net interest income rose from ₹335.3 billion in Q1 FY27 to ₹346.2 billion in Q2 FY27."),
         ("A002", "Profit after tax (consolidated) in Q2 FY26: ₹97.56 crore."), ("A029", "The rating could be upgraded if total debt to OPBDITA is less than 0.5 times on a sustained basis."), ("A039", "No. Management said there is no joint venture with Texas Instruments."),
-        ("A026", "Management does not give any guidance on cost."), ("A042", "The order book was 4\u20134.5 months in Q1 and 3\u20134 months in Q2."), ("A016", "860 permanent employees and 1,327 permanent workers.")]
+        ("A026", "Management does not give any guidance on cost."), ("A042", "The order book was 4\u20134.5 months in Q1 and 3\u20134 months in Q2."), ("A016", "860 permanent employees and 1,327 permanent workers."), ("A016", "The company had 1,327 permanent workers and 860 permanent employees."),
+        ("A043", "Management said it was not providing a margin breakdown for the cable division."), ("A021", "The first power from JSW is expected by the end of the month (said on 4 November 2026)."), ("F001", "Profit after tax (consolidated) in Q2 FY27: ₹44.64 crore, up 9.6% from ₹40.74 crore a year earlier."),
+        ("F011", "EBITDA rose 3.98%, from ₹87.98 crore to ₹91.49 crore. Elsewhere the call says 5.17%."), ("F032", "The LCR was 114%, against about 116% a quarter earlier."), ("F037", "Management gave no numeric target for the net interest margin.")]
 BAD = [("A001", "Consolidated profit after tax in Q2 FY27 was a loss of ₹(147.76) crore.", "sign"), ("A001", "Consolidated profit before tax in Q2 FY27 was ₹147.76 crore.", "metric"), ("A001", "Standalone profit after tax in Q2 FY27 was ₹147.76 crore.", "basis"),
        ("A001", "Consolidated profit after tax in H1 FY27 was ₹147.76 crore.", "period"), ("A001", "Consolidated profit after tax in Q2 FY27 was ₹147.76 lakh.", "unit"), ("A002", "Profit after tax (consolidated) in Q2 FY27 was ₹97.56 crore.", "period"),
        ("A004", "Revenue in Q2 FY27 was ₹718.65 crore, against ₹968.17 crore in Q2 FY26, a change of 34.7%.", "swapped years"), ("A006", "Basic EPS (consolidated) in Q2 FY27: ₹27.57.", "basis"), ("A009", "Revenue was ₹968.17 crore in Q1 FY27 and ₹960.45 crore in Q2 FY27.", "swapped quarters"),
        ("A010", "The EBITDA margin in H1 FY26 was 26.77%.", "year"), ("A013", "Consolidated profit after tax in FY26 was ₹424.36 crore.", "the trap"), ("A046", "Profit after tax in Q2 FY27: ₹19.50 billion.", "ten times too small"), ("A046", "Profit after tax in Q2 FY27 was ₹195.1 crore.", "unit"),
        ("A047", "The gross NPA ratio excluding agri was 1.11% in Q2 FY27.", "another ratio"), ("A049", "The net interest margin was 3.16% in Q2 FY26.", "year"), ("A026", "Management did not give exact guidance, but the cost will be about ₹62,000 per tonne.", "invented number"),
-       ("A043", "The cable division has a gross margin of 31%.", "invented number"), ("A057", "Please rephrase your question.", "not a refusal"), ("A029", "An upgrade needs debt to OPBDITA above 0.5 times.", "direction"), ("A039", "Yes, there is a joint venture with Texas Instruments.", "opposite")]
+       ("A043", "The cable division has a gross margin of 31%.", "invented number"), ("A057", "Please rephrase your question.", "not a refusal"), ("A029", "An upgrade needs debt to OPBDITA above 0.5 times.", "direction"), ("A039", "Yes, there is a joint venture with Texas Instruments.", "opposite"),
+       ("A001", "Consolidated profit after tax in Q2 FY27 was ₹147.76 crore. Consolidated profit after tax in Q2 FY27 was ₹250 crore.", "contradicts itself"), ("A019", "The remuneration decreased by 36.82%.", "direction"), ("A016", "860 permanent workers and 1,327 permanent employees.", "swapped"),
+       ("F003", "Standalone profit after tax in H1 FY27 was ₹86.16 crore.", "the group's figure"), ("F006", "Consolidated profit before tax in FY26 was ₹228.24 crore.", "before the exceptional item"), ("F011", "EBITDA grew by 5.17% over last year.", "slip of the tongue in the call"), ("F023", "Consolidated revenue in Q2 FY27 was ₹2,890 crore.", "standalone figure"), ("F037", "Management targets a net interest margin of 3.6%.", "invented number")]
 
 
 def main():
