@@ -9,6 +9,7 @@
 !/.env.example
 !/app/
 !/Application/
+!/evaluation/
 
 # inside the two code folders: only code
 /app/**
@@ -18,5 +19,11 @@
 !/Application/**/
 !/Application/**/*.py
 !/Application/How_a_question_is_answered.png
+
+/evaluation/**
+!/evaluation/**/
+!/evaluation/**/*.py
+!/evaluation/**/*.json
+!/evaluation/**/*.md
 
 **/__pycache__/

@@ -1,0 +1,250 @@
+{
+ "imfa_call_q2": {
+  "set": "tuning",
+  "company": "Indian Metals & Ferro Alloys Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-11-04",
+  "sha256": "981b942bac23e05bdf2420b4343d68d815cbda92508bae1992be424deb6609f0"
+ },
+ "imfa_results_q2": {
+  "set": "tuning",
+  "company": "Indian Metals & Ferro Alloys Limited",
+  "kind": "quarterly_results",
+  "period_end": "2026-09-30",
+  "published": "2026-11-04",
+  "sha256": "e4f7728cda413da3d6859838910250325a548dc6948ae22b7d453d4f9fabb407"
+ },
+ "imfa_annual_fy26": {
+  "set": "tuning",
+  "company": "Indian Metals & Ferro Alloys Limited",
+  "kind": "annual_report",
+  "period_end": "2026-03-31",
+  "published": null,
+  "sha256": "76e403539924a9e0a4620853fc032d14ae44b821ce820ef42809be00427ed18d"
+ },
+ "imfa_rating": {
+  "set": "tuning",
+  "company": "Indian Metals & Ferro Alloys Limited",
+  "kind": "rating_update",
+  "period_end": null,
+  "published": "2026-12-22",
+  "sha256": "8e784f65e75019cbd8c85ee63487b1071bf8f7149276290a2e305ace067fa3cc"
+ },
+ "imfa_notice": {
+  "set": "tuning",
+  "company": "Indian Metals & Ferro Alloys Limited",
+  "kind": "other",
+  "period_end": null,
+  "published": "2026-12-24",
+  "sha256": "9662499919b9068b38465aa17723bc550d44ace000e6abb0d04812661c11ad88"
+ },
+ "tempsens_call_q1": {
+  "set": "tuning",
+  "company": "Tempsens Instruments (India) Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-06-30",
+  "published": "2026-09-22",
+  "sha256": "80090d31e1099294d83e80da20a8da1f0a873e4f39bde4f55c65d1f8b05bec7d"
+ },
+ "tempsens_call_q2": {
+  "set": "tuning",
+  "company": "Tempsens Instruments (India) Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-10-31",
+  "sha256": "f385b6afb4f5eb6b003a17ef856e627d42ca097c2671e6771430a92bdbf16b24"
+ },
+ "tempsens_notice": {
+  "set": "tuning",
+  "company": "Tempsens Instruments (India) Limited",
+  "kind": "other",
+  "period_end": null,
+  "published": null,
+  "sha256": "667b2280f5f9ced77bf12d66c36236f3d640d95ab7ec578476ffaaac7c0ba97b"
+ },
+ "hdfc_annual_fy26": {
+  "set": "tuning",
+  "company": "HDFC Bank Limited",
+  "kind": "annual_report",
+  "period_end": "2026-03-31",
+  "published": "2026-07-10",
+  "sha256": "92de3c75b6fc05afe8731e97705c9d3534cc192e677af02f4b325e3d82eafca6"
+ },
+ "hdfc_presentation_q2": {
+  "set": "tuning",
+  "company": "HDFC Bank Limited",
+  "kind": "investor_presentation",
+  "period_end": "2026-09-30",
+  "published": "2026-10-17",
+  "sha256": "bf5034a3346e06aef0cdd9cbc944437b04247cf0d4b4ed105d3a88a93ef48b21"
+ },
+ "hdfc_call_q4": {
+  "set": "tuning",
+  "company": "HDFC Bank Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-03-31",
+  "published": "2026-04-24",
+  "sha256": "46164033635150fc2d5b0cfe635362e9146cc676330ac3f4b31b4752773bca0c"
+ },
+ "hdfc_call_q1": {
+  "set": "tuning",
+  "company": "HDFC Bank Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-06-30",
+  "published": "2026-07-24",
+  "sha256": "d6c19e7d4f74456f7e842284db091fd3fcf98eb1dac35820379d1a8c57c26db0"
+ },
+ "hdfc_call_q2": {
+  "set": "tuning",
+  "company": "HDFC Bank Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-10-17",
+  "sha256": "07c34082f55e8a5cc9785f4e06e2ac9a14b0d4962f40e00739a88514623fc3a2"
+ },
+ "hdfc_notice": {
+  "set": "tuning",
+  "company": "HDFC Bank Limited",
+  "kind": "other",
+  "period_end": null,
+  "published": "2026-12-24",
+  "sha256": "31e1bc54086f4507d111bbe529fc673508e0445a12d76a3235b2375d4be9411d"
+ },
+ "vrl_annual_fy26": {
+  "set": "locked",
+  "company": "VRL Logistics Limited",
+  "kind": "annual_report",
+  "period_end": "2026-03-31",
+  "published": null,
+  "sha256": "90b39b181f287600065ad3f00944b0e9629c039564841c14b924ba17e2cbacba"
+ },
+ "vrl_presentation_q2": {
+  "set": "locked",
+  "company": "VRL Logistics Limited",
+  "kind": "investor_presentation",
+  "period_end": "2026-09-30",
+  "published": null,
+  "sha256": "ef2314b25594c98b2527b8d2c688e177f1f6b49481668768856b97c6f1e19914"
+ },
+ "vrl_call_q2": {
+  "set": "locked",
+  "company": "VRL Logistics Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": null,
+  "sha256": "6d8778154735fee59ba220db0ab5d76a5f0007a006278df5d7b930a5db8fe724"
+ },
+ "sambhv_call_q2": {
+  "set": "locked",
+  "company": "Sambhv Steel Tubes Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-10-30",
+  "sha256": "316077d82268d5495933ea845f7cd28c23260a9b8a91e0ee3fe390e07d35f891"
+ },
+ "senores_presentation_q2": {
+  "set": "locked",
+  "company": "Senores Pharmaceuticals Limited",
+  "kind": "investor_presentation",
+  "period_end": "2026-09-30",
+  "published": "2026-10-29",
+  "sha256": "48aa8b3307f57bf1f2ce4029ea0033d7ef15e99501abe54e32e5a6d437b2f349"
+ },
+ "iol_annual_fy26": {
+  "set": "locked",
+  "company": "IOL Chemicals and Pharmaceuticals Limited",
+  "kind": "annual_report",
+  "period_end": "2026-03-31",
+  "published": "2026-08-07",
+  "sha256": "278e9af7b58e77c3d5745f40d1854efa13357297f3994583b948ea8a74d3a936"
+ },
+ "iol_press_release": {
+  "set": "locked",
+  "company": "IOL Chemicals and Pharmaceuticals Limited",
+  "kind": "other",
+  "period_end": null,
+  "published": "2026-12-28",
+  "sha256": "735087bac2de95a1485103b79ae1197a9c2df118b255b232c7fb70b0c0c3e0cc"
+ },
+ "iol_rating": {
+  "set": "locked",
+  "company": "IOL Chemicals and Pharmaceuticals Limited",
+  "kind": "rating_update",
+  "period_end": null,
+  "published": "2026-07-06",
+  "sha256": "0ae07b522201e3df1c3862da62f03d96c634f953b41c1ea80755344d016a8a7c"
+ },
+ "iol_call_q1": {
+  "set": "locked",
+  "company": "IOL Chemicals and Pharmaceuticals Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-06-30",
+  "published": "2026-08-20",
+  "sha256": "8d9f60bf8304148d6b58de2349fc17da4c2e648a73e1e85234332b985b06f0ae"
+ },
+ "iol_business_call": {
+  "set": "locked",
+  "company": "IOL Chemicals and Pharmaceuticals Limited",
+  "kind": "earnings_transcript",
+  "period_end": null,
+  "published": "2026-09-17",
+  "sha256": "c0cb9cb48f561d6b21a68fdb63fcd4838d3c8e52d9f58703b45264d211ee4698"
+ },
+ "iol_presentation_q2": {
+  "set": "locked",
+  "company": "IOL Chemicals and Pharmaceuticals Limited",
+  "kind": "investor_presentation",
+  "period_end": "2026-09-30",
+  "published": "2026-10-31",
+  "sha256": "7c6b799bc97e2e2436f1ef46d031c785c8a05848ce3de5a7e89945b047533055"
+ },
+ "iol_call_q2": {
+  "set": "locked",
+  "company": "IOL Chemicals and Pharmaceuticals Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-11-05",
+  "sha256": "b25cfe88bf5d82a75663f15b4b81b6823c444f49176e78cb38d4750482c3b6ee"
+ },
+ "sun_annual_fy26": {
+  "set": "locked",
+  "company": "Sun Pharmaceutical Industries Limited",
+  "kind": "annual_report",
+  "period_end": "2026-03-31",
+  "published": "2026-07-06",
+  "sha256": "86edd0b8062c90066a407f4c59263a054090695d0a4cdfe65de8aaf14e785571"
+ },
+ "sun_rating_dec": {
+  "set": "locked",
+  "company": "Sun Pharmaceutical Industries Limited",
+  "kind": "rating_update",
+  "period_end": null,
+  "published": "2026-12-18",
+  "sha256": "ffccc6b42c179c414b658aa7d00f8319aa37dec1b8ec9a71e36cdb4c0e017911"
+ },
+ "sun_rating_oct": {
+  "set": "locked",
+  "company": "Sun Pharmaceutical Industries Limited",
+  "kind": "rating_update",
+  "period_end": null,
+  "published": "2026-10-13",
+  "sha256": "5349f04087a51a5d6e1ef290f586f108d76dadc138b38784ec0dbd6d21a8c931"
+ },
+ "sun_presentation": {
+  "set": "locked",
+  "company": "Sun Pharmaceutical Industries Limited",
+  "kind": "investor_presentation",
+  "period_end": null,
+  "published": "2026-11-26",
+  "sha256": "69d65d33462e8d621c2155e7791f00d5a47aabba22f01075a5b1fa604d0de178"
+ },
+ "sun_call_q2": {
+  "set": "locked",
+  "company": "Sun Pharmaceutical Industries Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-11-04",
+  "sha256": "b84e5abff1ac824625e0ede73942a42991a6d717177d32d1d2afe8f96a5afeff"
+ }
+}

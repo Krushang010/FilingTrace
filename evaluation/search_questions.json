@@ -1,0 +1,790 @@
+[
+ {
+  "id": "S001",
+  "document": "imfa_call_q2",
+  "kind": "direct",
+  "question": "When is the second furnace at KNR-1 expected to start?",
+  "needs": [
+   [
+    {
+     "page": 4,
+     "words": "hot metal tapping around the 15th of November"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S002",
+  "document": "imfa_call_q2",
+  "kind": "direct",
+  "question": "What did the board approve and how much will it cost?",
+  "needs": [
+   [
+    {
+     "page": 4,
+     "words": "INR375 crores"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S003",
+  "document": "imfa_call_q2",
+  "kind": "reworded",
+  "question": "Has the company won any mineral block in the government auctions?",
+  "needs": [
+   [
+    {
+     "page": 5,
+     "words": "we have not been successful in terms of a breakthrough"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S004",
+  "document": "imfa_call_q2",
+  "kind": "direct",
+  "question": "What is the production guidance for this year and next year?",
+  "needs": [
+   [
+    {
+     "page": 5,
+     "words": "380,000 tons for FY 27"
+    },
+    {
+     "page": 12,
+     "words": "Volume guidance for FY27 continues to be 380,000 tons"
+    }
+   ],
+   [
+    {
+     "page": 5,
+     "words": "475,000"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S005",
+  "document": "imfa_call_q2",
+  "kind": "reworded",
+  "question": "Why was less ore mined this quarter?",
+  "needs": [
+   [
+    {
+     "page": 7,
+     "words": "during the monsoon season"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S006",
+  "document": "imfa_call_q2",
+  "kind": "reworded",
+  "question": "How will they split sales between India and other countries when capacity doubles?",
+  "needs": [
+   [
+    {
+     "page": 8,
+     "words": "about 300,000 tons of exports"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S007",
+  "document": "imfa_call_q2",
+  "kind": "reason",
+  "question": "Why did cost per tonne go up compared with the previous quarter?",
+  "needs": [
+   [
+    {
+     "page": 9,
+     "words": "met coke prices have moved up a little bit"
+    },
+    {
+     "page": 11,
+     "words": "slight increase in met coke prices"
+    }
+   ],
+   [
+    {
+     "page": 9,
+     "words": "one-off costs relating to startup"
+    },
+    {
+     "page": 11,
+     "words": "certain startup costs"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S008",
+  "document": "imfa_call_q2",
+  "kind": "reworded",
+  "question": "Are they paying for green power that they do not receive yet?",
+  "needs": [
+   [
+    {
+     "page": 9,
+     "words": "without actually utilizing it"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S009",
+  "document": "imfa_call_q2",
+  "kind": "direct",
+  "question": "How much higher will EBITDA per ton be at Kalinganagar?",
+  "needs": [
+   [
+    {
+     "page": 10,
+     "words": "INR1500 to INR2000 a ton higher"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S010",
+  "document": "imfa_call_q2",
+  "kind": "reworded",
+  "question": "Why does a ferro chrome company own helicopters, and what happens to them?",
+  "needs": [
+   [
+    {
+     "page": 10,
+     "words": "moving those assets to a 100% subsidiary"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S011",
+  "document": "imfa_call_q2",
+  "kind": "direct",
+  "question": "How much is exported to China now and what is the plan?",
+  "needs": [
+   [
+    {
+     "page": 10,
+     "words": "120 odd thousand tons per annum"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S012",
+  "document": "imfa_call_q2",
+  "kind": "hinglish",
+  "question": "iss quarter per ton EBITDA kitna raha?",
+  "needs": [
+   [
+    {
+     "page": 11,
+     "words": "per ton EBITDA of about INR28,000"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S013",
+  "document": "imfa_call_q2",
+  "kind": "reason",
+  "question": "Will South Africa restarting its smelters hurt prices?",
+  "needs": [
+   [
+    {
+     "page": 6,
+     "words": "reduction of ferro chrome capacity elsewhere, primarily in China"
+    },
+    {
+     "page": 4,
+     "words": "output of ferro chrome from China will reduce"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S014",
+  "document": "imfa_call_q2",
+  "kind": "direct",
+  "question": "When will the partly built furnace at KNR-2 be commissioned?",
+  "needs": [
+   [
+    {
+     "page": 5,
+     "words": "commissioning that by July 2027"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S015",
+  "document": "imfa_rating",
+  "kind": "direct",
+  "question": "What would lead to a rating upgrade?",
+  "needs": [
+   [
+    {
+     "page": 4,
+     "words": "less than 0.5 times on a sustained basis"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S016",
+  "document": "imfa_rating",
+  "kind": "direct",
+  "question": "What can trigger a downgrade?",
+  "needs": [
+   [
+    {
+     "page": 4,
+     "words": "more than 1.25 times on a sustained basis"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S017",
+  "document": "imfa_rating",
+  "kind": "direct",
+  "question": "How much capex is still to be spent and over how many years?",
+  "needs": [
+   [
+    {
+     "page": 2,
+     "words": "1,500 crore over the next four years"
+    },
+    {
+     "page": 3,
+     "words": "1,500 crore expected to be incurred over the next four years"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S018",
+  "document": "imfa_rating",
+  "kind": "reworded",
+  "question": "How long can the company keep digging its own mines?",
+  "needs": [
+   [
+    {
+     "page": 2,
+     "words": "valid till 2049 and 2055"
+    },
+    {
+     "page": 3,
+     "words": "valid till 2049 and 2055"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S019",
+  "document": "imfa_rating",
+  "kind": "direct",
+  "question": "Which companies supply the renewable power and for how long?",
+  "needs": [
+   [
+    {
+     "page": 2,
+     "words": "70 MW for 25 years"
+    },
+    {
+     "page": 3,
+     "words": "70 MW for 25 years"
+    }
+   ],
+   [
+    {
+     "page": 2,
+     "words": "65 MW for 29 years"
+    },
+    {
+     "page": 3,
+     "words": "65 MW for 29 years"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S020",
+  "document": "imfa_rating",
+  "kind": "direct",
+  "question": "How much cash and liquid investment does the company have?",
+  "needs": [
+   [
+    {
+     "page": 2,
+     "words": "589 crore"
+    },
+    {
+     "page": 3,
+     "words": "554 crore"
+    },
+    {
+     "page": 4,
+     "words": "554 crore"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S021",
+  "document": "imfa_rating",
+  "kind": "direct",
+  "question": "Which rated facility was increased?",
+  "needs": [
+   [
+    {
+     "page": 1,
+     "words": "1,040.00 1,340.00"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S022",
+  "document": "imfa_rating",
+  "kind": "reworded",
+  "question": "Did the rating agency look at the whole group or only the company?",
+  "needs": [
+   [
+    {
+     "page": 4,
+     "words": "considered the standalone financials of IMFA"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S023",
+  "document": "imfa_rating",
+  "kind": "reason",
+  "question": "Why may margins come down after the first half?",
+  "needs": [
+   [
+    {
+     "page": 1,
+     "words": "correction in ferrochrome realisations and an increase in metallurgical coke and power costs"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S024",
+  "document": "imfa_rating",
+  "kind": "reworded",
+  "question": "What happened to the coal block money?",
+  "needs": [
+   [
+    {
+     "page": 2,
+     "words": "recovered its entire capital invested in Utkal-C coal block"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S025",
+  "document": "tempsens_call_q2",
+  "kind": "direct",
+  "question": "How was the IPO money used?",
+  "needs": [
+   [
+    {
+     "page": 3,
+     "words": "used 55 crores of it to repay debt"
+    },
+    {
+     "page": 5,
+     "words": "INR55 crores against the debt repayment"
+    }
+   ],
+   [
+    {
+     "page": 6,
+     "words": "INR14.1 crores for general corporate purpose"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S026",
+  "document": "tempsens_call_q2",
+  "kind": "direct",
+  "question": "How much did exports grow without the newly added companies?",
+  "needs": [
+   [
+    {
+     "page": 5,
+     "words": "Organic export growth is about 45%"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S027",
+  "document": "tempsens_call_q2",
+  "kind": "reason",
+  "question": "Why did gross margin fall this quarter?",
+  "needs": [
+   [
+    {
+     "page": 12,
+     "words": "entities have a lower cross margin"
+    }
+   ],
+   [
+    {
+     "page": 12,
+     "words": "the big defense order"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S028",
+  "document": "tempsens_call_q2",
+  "kind": "direct",
+  "question": "What is the peak revenue potential of the five projects together?",
+  "needs": [
+   [
+    {
+     "page": 5,
+     "words": "peak revenue potential of about INR500 crores"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S029",
+  "document": "tempsens_call_q2",
+  "kind": "reworded",
+  "question": "Is there a joint venture with Texas Instruments?",
+  "needs": [
+   [
+    {
+     "page": 11,
+     "words": "no JV with Texas Instruments"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S030",
+  "document": "tempsens_call_q2",
+  "kind": "direct",
+  "question": "How full are the factories today?",
+  "needs": [
+   [
+    {
+     "page": 10,
+     "words": "close to about 80%"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S031",
+  "document": "tempsens_call_q2",
+  "kind": "reworded",
+  "question": "How many months of orders are in hand?",
+  "needs": [
+   [
+    {
+     "page": 10,
+     "words": "approximately 3 to 4 month"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S032",
+  "document": "tempsens_call_q2",
+  "kind": "direct",
+  "question": "What was the one-time item in the tax line?",
+  "needs": [
+   [
+    {
+     "page": 5,
+     "words": "deferred tax credit of INR1.3 crores"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S033",
+  "document": "tempsens_call_q2",
+  "kind": "reworded",
+  "question": "Which new product cleans truck exhaust and when could it bring money?",
+  "needs": [
+   [
+    {
+     "page": 9,
+     "words": "take about a year to materialize"
+    },
+    {
+     "page": 11,
+     "words": "AdBlue heaters that we are working with a European company"
+    },
+    {
+     "page": 4,
+     "words": "supply of AdBlue heaters for commercial vehicles"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S034",
+  "document": "tempsens_call_q2",
+  "kind": "direct",
+  "question": "When will the new cable plant be ready?",
+  "needs": [
+   [
+    {
+     "page": 5,
+     "words": "track for completing in Q2 of FY28"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S035",
+  "document": "tempsens_call_q2",
+  "kind": "hinglish",
+  "question": "employee cost itna kyu badha?",
+  "needs": [
+   [
+    {
+     "page": 5,
+     "words": "building teams for new capacity"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S036",
+  "document": "tempsens_call_q2",
+  "kind": "direct",
+  "question": "How large is the market for mid-voltage heaters?",
+  "needs": [
+   [
+    {
+     "page": 10,
+     "words": "US$800 million TAM"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S037",
+  "document": "hdfc_call_q2",
+  "kind": "direct",
+  "question": "What was the net interest margin and has it reached the bottom?",
+  "needs": [
+   [
+    {
+     "page": 8,
+     "words": "margins are down to 3.32"
+    }
+   ],
+   [
+    {
+     "page": 10,
+     "words": "I think that it is at the bottom"
+    },
+    {
+     "page": 10,
+     "words": "trajectory will be upward from the next quarter"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S038",
+  "document": "hdfc_call_q2",
+  "kind": "direct",
+  "question": "What was the gross NPA ratio?",
+  "needs": [
+   [
+    {
+     "page": 4,
+     "words": "GNPA at 1.11%"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S039",
+  "document": "hdfc_call_q2",
+  "kind": "reason",
+  "question": "Why did the cost of funds stay flat instead of falling?",
+  "needs": [
+   [
+    {
+     "page": 8,
+     "words": "because of the mix of the FCNR deposits that came in"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S040",
+  "document": "hdfc_call_q2",
+  "kind": "direct",
+  "question": "How much of the loan book is on floating rates?",
+  "needs": [
+   [
+    {
+     "page": 10,
+     "words": "approximately 70% of the total book"
+    },
+    {
+     "page": 10,
+     "words": "70% of the loans which are floating"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S041",
+  "document": "hdfc_call_q2",
+  "kind": "reworded",
+  "question": "Did the poor rains hurt farm loans?",
+  "needs": [
+   [
+    {
+     "page": 7,
+     "words": "gross NPA on agri has remained largely constant"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S042",
+  "document": "hdfc_call_q2",
+  "kind": "reworded",
+  "question": "Who is the new boss of the bank and what will he do first?",
+  "needs": [
+   [
+    {
+     "page": 5,
+     "words": "trust placed in me as MD and CEO"
+    },
+    {
+     "page": 5,
+     "words": "I welcome Anup at this juncture"
+    }
+   ],
+   [
+    {
+     "page": 6,
+     "words": "In the near term, I will engage with regulators"
+    },
+    {
+     "page": 7,
+     "words": "in the near term, I'll engage with the regulators"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S043",
+  "document": "hdfc_call_q2",
+  "kind": "direct",
+  "question": "How much was lent under the government credit guarantee scheme?",
+  "needs": [
+   [
+    {
+     "page": 4,
+     "words": "ECLGS disbursals of Rs 41,000 crores"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S044",
+  "document": "hdfc_call_q2",
+  "kind": "direct",
+  "question": "How fast did business banking grow and why?",
+  "needs": [
+   [
+    {
+     "page": 9,
+     "words": "grown very handsomely at 28%"
+    }
+   ],
+   [
+    {
+     "page": 9,
+     "words": "benefit of the ECLGS 5.0"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S045",
+  "document": "hdfc_call_q2",
+  "kind": "direct",
+  "question": "Compare retail disbursements in Q1 and Q2",
+  "needs": [
+   [
+    {
+     "page": 3,
+     "words": "crossed Rs 90,000 crores"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S046",
+  "document": "hdfc_call_q2",
+  "kind": "reworded",
+  "question": "Will the bank dump low-yield loans like PNB did?",
+  "needs": [
+   [
+    {
+     "page": 11,
+     "words": "you don't walk away"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S047",
+  "document": "hdfc_call_q2",
+  "kind": "hinglish",
+  "question": "deposit growth kitni thi aur usme FCNR ka kitna hissa tha?",
+  "needs": [
+   [
+    {
+     "page": 3,
+     "words": "4 percentage point lift from special FCNR"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S048",
+  "document": "hdfc_call_q2",
+  "kind": "reworded",
+  "question": "What has the bank launched to protect customers from online fraud?",
+  "needs": [
+   [
+    {
+     "page": 4,
+     "words": "tools like Kavach and Secure Lock"
+    }
+   ]
+  ]
+ }
+]

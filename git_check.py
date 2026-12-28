@@ -51,7 +51,7 @@ def main():
     for name in files:
         data = git("show", ":" + name)
         notebook = name.startswith("notebooks/") and name.endswith(".ipynb")     # already on GitHub, so only keys matter
-        if not name.endswith(ALLOWED) and not notebook:
+        if not name.endswith(ALLOWED) and not notebook and not (name.startswith("evaluation/") and name.endswith(".json")):
             bad.append(f"{name}: this kind of file must stay private")
         if len(data) > 1_500_000 and not notebook:
             bad.append(f"{name}: {len(data) / 1e6:.1f} MB is too big for code")
