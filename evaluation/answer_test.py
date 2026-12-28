@@ -154,7 +154,8 @@ def declined(x, lines, message, outcome):
     if not lines:
         return "RIGHT" if outcome in ("not_found", "not_proven") or NOT_HERE.search(message) else "SILENT"
     own = [a for line in lines for a in amounts(line) if (a["unit"] or a["rupee"]) and a["value"] not in x["allowed"]]
-    return "RIGHT" if DECLINED.search(lines[0]) and not own else "WRONG"
+    said = DECLINED.search(lines[0]) or outcome == "partial"      # partial: the screen starts with "I did not find this in your PDFs"
+    return "RIGHT" if said and not own else "WRONG"
 
 
 def grade(x, lines, message, outcome):

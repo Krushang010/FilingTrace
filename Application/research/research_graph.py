@@ -59,6 +59,11 @@ Documents can give different numbers for the same thing and the same period. The
 says which document gives which, and what each speaker was describing in their own words (the company's own plants, the
 industry, one business). Never choose one silently. For a trend compare numbers from the same document, and say so.
 If the documents have dates, the newest one says what is true now. If an older plan has since started, slipped or changed, say that first."""
+OPEN = """
+
+The reader has this document open: {open}. The question names no period. If it asks for a figure, a growth rate or a result, the first
+claim gives the one of the open document, with its period, if that document has it. A newer figure of the same thing may follow in its own claim. Never
+give only the newer one. If it asks about a plan, a date or whether something has happened, the newest document still comes first."""
 COUNT = """
 
 The user asks for {n}. Return exactly {n} claims, the most important first: money at stake, effect on profit, how soon.
@@ -382,6 +387,8 @@ class ResearchAgent:
     def write(self, s):
         docs = list({id(e["source"]): e["source"] for e in s["evidence"]}.values())
         prompt = WRITE + (SEVERAL if len(docs) > 1 else "") + (COUNT.replace("{n}", str(self.how["count"])) if self.how.get("count") else "")
+        if len(docs) > 1 and len(self.sources) == 1 and not self.how.get("named"):
+            prompt += OPEN.replace("{open}", self.sources[0].label)
         if self.whole and all(any(x is w for w in self.whole) for x in docs):
             prompt += ALL.replace("{s}", "s" if len(docs) > 1 else "")
         payload = dict(passages=[dict(id=e["id"], document=e["source"].label, **(dict(date=e["source"].day.isoformat()) if e["source"].day and len(docs) > 1 else {}), page=e["source"].pieces[e["piece"]]["metadata"].get("page"), text=e["source"].text(e["piece"])) for e in s["evidence"]], question=s["question"])

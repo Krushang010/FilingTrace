@@ -65,6 +65,19 @@ Prose is marked with word patterns. They catch a wrong direction, not every wron
 
 The app was repaired with the 60 questions in view, so its score on them is flattering. `fresh_questions.json` holds 41 questions on 8 PDFs that no fix was made for: Subros (results, call, rating), NBCC (call), HDFC Bank (Q4 call, notice) and two notices. **Only its first run counts as unseen.** After we fix something because of it, it is tuning data like the rest.
 
+**First run, 28 December 2026, 18:50: 36 of 41 right (88%, range 74 to 95%).** This is the unseen score, marked with the rules that existed before the run. All 12 figures that were checked field by field had the right value, metric, unit, period and basis. $0.0099 per question.
+
+After reading every answer, five marks were changed, in both directions. With them it is 37 of 41, but rules changed after the run do not make an unseen score:
+
+| Question | Change | Reason |
+|---|---|---|
+| F021, F030, F037 | WRONG to RIGHT | no number was invented, and the app listed the point as not found, or said that management did not quantify it |
+| F011 | RIGHT to PART | it repeated both growth rates of the call, 5.17% and 3.98%, without saying which one holds. Like for like it is 3.8% (consolidated). The first key was wrong to accept only 3.98% or 4.0% |
+| F036 | RIGHT to PART | "gross NPAs of 1.15%" without a date |
+| F031, F032 | stay PART | asked on the open Q4 FY26 call, answered only with the newer quarter |
+
+The fresh set is tuning data from now on.
+
 ## Results on the tuning set, 28 December 2026
 
 | 60 questions | Before | After |

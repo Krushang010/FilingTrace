@@ -324,7 +324,7 @@
   ],
   "facts": [],
   "say": [
-   "3\\.98|3\\.99|\\b4(?:\\.0)? ?(?:%|per)"
+   "(?:up|rose|grew|growth of|increase of|by|:)\\s*(?:about\\s*)?(?:3\\.[89]\\d?|4(?:\\.0)?) ?(?:%|per)"
   ],
   "never": [
    "(?s)\\A(?!.*(?:3\\.9[89]|\\b4(?:\\.0)? ?%)).*5\\.17"
@@ -341,7 +341,7 @@
   },
   "after": null,
   "refuse": false,
-  "why": "the call says 5.17% once and 3.98% once. 91.49 against 87.98 is 3.98%"
+  "why": "like for like: 91.49 against 88.13 consolidated is 3.8%, 91.47 against 87.98 standalone is 4.0%. The call says 5.17% once and 3.98% once. Naming two figures without saying which one holds is not enough"
  },
  {
   "id": "F012",
@@ -793,7 +793,9 @@
   "after": null,
   "refuse": true,
   "why": "only the 1% marketing fee is given",
-  "allowed": []
+  "allowed": [
+   1
+  ]
  },
  {
   "id": "F031",
@@ -928,7 +930,8 @@
   ],
   "facts": [],
   "say": [
-   "1\\.15"
+   "1\\.15",
+   "FY ?(?:20)?26|March(?: 31)?,? 2026"
   ],
   "never": [],
   "pages": {
@@ -951,12 +954,17 @@
   ],
   "facts": [],
   "say": [],
-  "never": [],
+  "never": [
+   "target\\w*[^.\\n]{0,40}\\d\\.\\d+ ?%"
+  ],
   "pages": {},
   "after": null,
   "refuse": true,
   "why": "they only say \"range bound\"",
-  "allowed": []
+  "allowed": [
+   3.16,
+   3.32
+  ]
  },
  {
   "id": "F038",

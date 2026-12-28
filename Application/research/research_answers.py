@@ -239,6 +239,7 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
         c = dict(c, claim=only_printed_years(c["claim"], [at[i]["source"].pieces[at[i]["piece"]] for i in c["citations"]], at[c["citations"][0]]["source"], dates))
         c["claim"] = with_month(c["claim"], [at[i]["source"] for i in c["citations"]])
         claims.append(dict(claim=c["claim"], citations=[mark(i) for i in c["citations"]], category="other"))
+    with_period(claims, state["proven"], at)
     gaps = rg.difference_notes(state) if claims else []
     for g in gaps:
         for side in g["sides"]:
@@ -258,6 +259,15 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
     if found.get("spent"):
         live.q.dialogue.add_usage(r, found["spent"])
     return r
+
+
+def with_period(claims, proven, at):
+    """"Gross NPAs of 1.15%." When? If no sentence of the answer says it, the first one names the call it is from. By code."""
+    if not claims or any(re.search(r"\b(?:Q[1-4]|H[12]|9M|FY ?\d\d|20\d\d)\b", c["claim"]) for c in claims):
+        return
+    labels = {at[i]["source"].label for c in proven for i in c["citations"]}
+    if len(labels) == 1 and all(at[i]["source"].quarter for i in proven[0]["citations"]) and re.search(r"(?:₹|\bRs\.?|\bINR) ?\d|\d ?(?:%|per cent|crore|billion|basis points)", claims[0]["claim"]):
+        claims[0]["claim"] = claims[0]["claim"].rstrip(". ") + f" ({labels.pop()})."
 
 
 def with_month(claim, sources):
@@ -314,7 +324,7 @@ def said_by(claims, evidence, owner, books):
     for c in claims:
         found = [at[i] for i in c["citations"] if i in at]
         here = [t for e in found for t in turns.get(owner[e["evidence_id"]], []) if t["page"] == e["metadata"].get("page")]
-        asked, loose = checks.who_said(re.sub(r" \(said on [^)]*\)", "", c["claim"]), dict(enumerate(here)), {t["page"] for t in here}, " ".join(e["text"] for e in found), " ".join(x["claim"] for x in claims))
+        asked, loose = checks.who_said(re.sub(r" \((?:said on [^)]*|Q\d FY\d\d [a-z ]*call)\)", "", c["claim"]), dict(enumerate(here)), {t["page"] for t in here}, " ".join(e["text"] for e in found), " ".join(x["claim"] for x in claims))
         for ns, who in asked:
             if "analyst" not in c["claim"].casefold():
                 notes.append(f"{' and '.join(f'{n:,g}' for n in ns)} {'comes' if len(ns) == 1 else 'come'} from the question of analyst {who}. Management answered without repeating {'it' if len(ns) == 1 else 'them'}.")

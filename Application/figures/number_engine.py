@@ -18,7 +18,7 @@ METRICS = [                                          # the most specific name fi
     ("ebitda_margin", r"\b(?:ebitda|ebidta|operating)[ -]margins?\b"), ("pat_margin", r"\b(?:pat|net|net profit|profit)[ -]margins?\b"), ("gross_margin", r"\bgross[ -]margins?\b"),
     ("ebitda_margin", r"\bmargins?\b"), ("pbt", r"\bpbt\b|\bprofits? before tax(?:es)?\b"), ("pat", r"\bpat\b|\bprofits? after tax(?:es)?\b|\bnet profits?\b|\bbottom ?-?line\b"),
     ("ebitda", r"\bebitda\b|\bebidta\b"), ("total_income", r"\btotal income\b"), ("net_sales", r"\bnet sales\b"), ("revenue", r"\brevenues? from operations?\b|\brevenues?\b|\bsales\b|\btop ?-?line\b|\bturnover\b"),
-    ("eps", r"\beps\b|\bearnings? per share\b"), ("order_book", r"\border ?-?book\b|\border backlog\b"), ("capex", r"\bcapex\b|\bcapital (?:expenditure|spending)\b"),
+    ("eps", r"\b(?:basic )?eps\b|\b(?:basic )?earnings? per share\b"), ("order_book", r"\border ?-?book\b|\border backlog\b"), ("capex", r"\bcapex\b|\bcapital (?:expenditure|spending)\b"),
     ("debt", r"\bdebt\b|\bborrowings?\b"), ("pat", r"\bprofits?\b")]
 EARNED = r"\bhow much (?:money )?(?:did|do|does|has|have|had) (?P<who>(?:\w+ ){0,5}?)(?:make|made|earn|earned)\b|\bhow much (?:money )?(?:was|were) (?:made|earned)\b|\bearnings\b(?! per| call)"
 HEADLINE = r"\b(?:key|main|headline|financial|important)\s+(?:numbers|figures|results|metrics|performance)\b|\bfinancials\b|\bresults\b|\bnumbers\b"

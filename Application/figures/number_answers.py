@@ -195,9 +195,9 @@ def number_answer(research, store, chat, pkg, question, snapshot, asked, more=No
     active = own if own and own[0][0] == "Q" else None
     quarters = [c[0] for c in calls.values()] or sorted({f["quarter"] for f in facts if f["quarter"] and f["quarter"][0][0] == "Q"}, key=engine.order)      # a chat with only a results PDF
     explain(engine.match_basis(facts, ebitda), ebitda)
-    have = {f["period"] for f in facts if f["metric"] == "ebitda"}
-    for basis, when, full, bare, ids in ebitda:      # no call gives EBITDA for this period: the results PDF is enough to work it out
-        if ids and when and (when not in have or basis == asked["basis"] and not any(f["metric"] == "ebitda" and f["period"] == when and f["basis"] == basis for f in facts)):
+    have = {(f["period"], f["basis"]) for f in facts if f["metric"] == "ebitda"}
+    for basis, when, full, bare, ids in ebitda:      # no call gives EBITDA for this period and these accounts: the results PDF is enough to work it out
+        if ids and when and not {(when, basis), (when, "unspecified")} & have or ids and when and basis == asked["basis"] and (when, basis) not in have:
             old = next((x for x in ebitda if x[0] == basis and x[1] == (when[0], when[1] - 1)), None)
             if own_way:                              # the company prints its own EBITDA, without other income: use its way
                 at = own_way.get((basis, when))
