@@ -215,7 +215,7 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
         LOG.warning("The research agent stopped: %s", broke)
         r = core.cited_response(snapshot, question, [], [])
         spent = desk.account()
-        if isinstance(error, (ValueError, KeyError, TypeError, IndexError, AttributeError, AssertionError, ImportError)) and calls_left(research.app) >= PER_QUESTION:
+        if isinstance(error, (ValueError, KeyError, TypeError, IndexError, AttributeError, AssertionError, ImportError)) and calls_left(research.app) >= PER_QUESTION and len(snapshot["chunks"]) <= research.max_chunks:
             r = langgraph(research, live.q.store, chat, pkg, question, snapshot)      # my fault, not the connection: the older LangGraph answers
             r["integration_diagnostics"] = dict(r.get("integration_diagnostics") or {}, fell_back=broke)
             return live.q.dialogue.add_usage(r, spent)

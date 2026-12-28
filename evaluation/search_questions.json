@@ -786,5 +786,557 @@
     }
    ]
   ]
+ },
+ {
+  "id": "S049",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "How much was paid for the Tata Steel plant?",
+  "needs": [
+   [
+    {
+     "page": 27,
+     "words": "purchase consideration of H 610 crores"
+    },
+    {
+     "page": 69,
+     "words": "purchase consideration of H 610 crores"
+    },
+    {
+     "page": 106,
+     "words": "purchase consideration of H 610 crores"
+    },
+    {
+     "page": 10,
+     "words": "purchase consideration of Rs 707.27 crores"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S050",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "What are the terms of the new power agreement with JSW and when does supply start?",
+  "needs": [
+   [
+    {
+     "page": 27,
+     "words": "Solar capacity of 55 MW AC & Wind capacity of 108 MW"
+    }
+   ],
+   [
+    {
+     "page": 27,
+     "words": "July 2026 for Solar and October 2026 for Wind"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S051",
+  "document": "imfa_annual_fy26",
+  "kind": "reason",
+  "question": "Why is the ethanol plant late?",
+  "needs": [
+   [
+    {
+     "page": 27,
+     "words": "slippages in the delivery of certain equipment"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S052",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "How much was earned from exports?",
+  "needs": [
+   [
+    {
+     "page": 27,
+     "words": "2396.21 Crore"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S053",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "What was the consolidated profit after tax for FY26 and FY25?",
+  "needs": [
+   [
+    {
+     "page": 110,
+     "words": "7. Profit after tax 424.72 379.32"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S054",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "How much ferro chrome was produced and sold in India and abroad?",
+  "needs": [
+   [
+    {
+     "page": 22,
+     "words": "Production 267,301"
+    }
+   ],
+   [
+    {
+     "page": 22,
+     "words": "Domestic sales 48,769"
+    }
+   ],
+   [
+    {
+     "page": 22,
+     "words": "International sales 221,355"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S055",
+  "document": "imfa_annual_fy26",
+  "kind": "reworded",
+  "question": "Who checks the company's books and until when are they appointed?",
+  "needs": [
+   [
+    {
+     "page": 28,
+     "words": "appointment of M/s Walker Chandiok & Co. LLP"
+    }
+   ],
+   [
+    {
+     "page": 28,
+     "words": "till the conclusion of 67th Annual General Meeting"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S056",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "How many permanent employees does the company have?",
+  "needs": [
+   [
+    {
+     "page": 29,
+     "words": "employees on the rolls of company: 2187"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S057",
+  "document": "imfa_annual_fy26",
+  "kind": "reworded",
+  "question": "How much more did the managing director earn than in the previous year?",
+  "needs": [
+   [
+    {
+     "page": 29,
+     "words": "Mr Subhrakant Panda 36.82"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S058",
+  "document": "imfa_annual_fy26",
+  "kind": "reworded",
+  "question": "Who became chairman and when?",
+  "needs": [
+   [
+    {
+     "page": 29,
+     "words": "Non-Executive Chairman of the Company with effect from 31st July 2025"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S059",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "How much electricity and ore does it take to make one tonne of ferro chrome?",
+  "needs": [
+   [
+    {
+     "page": 20,
+     "words": "4000 units of power per tonne"
+    }
+   ],
+   [
+    {
+     "page": 20,
+     "words": "2.5 tonnes of chrome ore"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S060",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "How much stainless steel did the world make in 2025?",
+  "needs": [
+   [
+    {
+     "page": 20,
+     "words": "66.8 million metric tonnes"
+    },
+    {
+     "page": 20,
+     "words": "Total 66.80 62.62"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S061",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "What was the earnings per share in the last five years?",
+  "needs": [
+   [
+    {
+     "page": 10,
+     "words": "94.13 41.84 67.41 70.08 78.65"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S062",
+  "document": "imfa_annual_fy26",
+  "kind": "reworded",
+  "question": "Does dirty water leave the plants?",
+  "needs": [
+   [
+    {
+     "page": 46,
+     "words": "No industrial effluent is discharged outside"
+    },
+    {
+     "page": 46,
+     "words": "no untreated effluent is discharged outside"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S063",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "Did the Choudwar plant meet its energy saving target?",
+  "needs": [
+   [
+    {
+     "page": 46,
+     "words": "fell short of the target"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S064",
+  "document": "imfa_annual_fy26",
+  "kind": "reworded",
+  "question": "Is there a court fight over the money received for the coal block?",
+  "needs": [
+   [
+    {
+     "page": 27,
+     "words": "challenged certain deductions made from the Provisional Compensation amount"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S065",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "How many people benefited from the CSR work?",
+  "needs": [
+   [
+    {
+     "page": 11,
+     "words": "27,11,170"
+    },
+    {
+     "page": 14,
+     "words": "27,11,170"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S066",
+  "document": "imfa_annual_fy26",
+  "kind": "hinglish",
+  "question": "company apna kitna maal India me bechna chahti hai?",
+  "needs": [
+   [
+    {
+     "page": 9,
+     "words": "around 40% of output to the domestic market"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S067",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "What did total energy consumption come to?",
+  "needs": [
+   [
+    {
+     "page": 45,
+     "words": "19,143,160"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S068",
+  "document": "imfa_annual_fy26",
+  "kind": "direct",
+  "question": "What dividend was paid during the year?",
+  "needs": [
+   [
+    {
+     "page": 27,
+     "words": "Dividend paid 53.95"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S069",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "What is the capital adequacy ratio and CET1?",
+  "needs": [
+   [
+    {
+     "page": 3,
+     "words": "Capital adequacy ratio at 18.9% of which CET1 at 17.1%"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S070",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "What was the return on equity?",
+  "needs": [
+   [
+    {
+     "page": 2,
+     "words": "RoE of 13.5%"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S071",
+  "document": "hdfc_presentation_q2",
+  "kind": "reworded",
+  "question": "How big are bad loans if farm loans are left out?",
+  "needs": [
+   [
+    {
+     "page": 2,
+     "words": "ex-agri at 0.87%"
+    },
+    {
+     "page": 3,
+     "words": "ex-agri 0.87%"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S072",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "How much profit did HDFC AMC make and what stake does the bank hold?",
+  "needs": [
+   [
+    {
+     "page": 22,
+     "words": "HDFC AMC 2 429.1 52.29% 7.5"
+    },
+    {
+     "page": 25,
+     "words": "Net profit of ₹ 7.5 bn, grew 4% over prior year"
+    }
+   ],
+   [
+    {
+     "page": 25,
+     "words": "52.29% stake held by the Bank"
+    },
+    {
+     "page": 22,
+     "words": "HDFC AMC 2 429.1 52.29% 7.5"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S073",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "How many branches are there and how many are in rural areas?",
+  "needs": [
+   [
+    {
+     "page": 12,
+     "words": "9,499 9,545 9,616 9,689 9,694 9,706"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S074",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "What was the consolidated profit in Q2 FY27 compared with last year?",
+  "needs": [
+   [
+    {
+     "page": 28,
+     "words": "Consolidated profit 196.1 192.4 207.0"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S075",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "How did mortgage loans grow?",
+  "needs": [
+   [
+    {
+     "page": 10,
+     "words": "Mortgage 8,565 9,005 9,205 2.2% 7.5%"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S076",
+  "document": "hdfc_presentation_q2",
+  "kind": "reworded",
+  "question": "Which subsidiary earned less than a year ago?",
+  "needs": [
+   [
+    {
+     "page": 26,
+     "words": "lower by 10% YoY"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S077",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "How large are the top 20 borrowers in total exposure?",
+  "needs": [
+   [
+    {
+     "page": 34,
+     "words": "Top 20 borrower exposure"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S078",
+  "document": "hdfc_presentation_q2",
+  "kind": "reworded",
+  "question": "How much of the spending goes into technology?",
+  "needs": [
+   [
+    {
+     "page": 44,
+     "words": "Tech cost represents tech spends"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S079",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "What is the cost to income ratio?",
+  "needs": [
+   [
+    {
+     "page": 3,
+     "words": "Core cost-to-income ratio of 39.1%"
+    },
+    {
+     "page": 17,
+     "words": "39.6% 39.2% 39.2% 39.9% 39.2% 39.1%"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S080",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "How many customers does the bank have now and six years ago?",
+  "needs": [
+   [
+    {
+     "page": 39,
+     "words": "58.6 103.6"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S081",
+  "document": "hdfc_presentation_q2",
+  "kind": "hinglish",
+  "question": "naye bad loans kitne aaye is quarter me?",
+  "needs": [
+   [
+    {
+     "page": 19,
+     "words": "Slippages Upgrades & Recoveries Write offs GNPA as on Sep'26"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "S082",
+  "document": "hdfc_presentation_q2",
+  "kind": "direct",
+  "question": "What share of loans went to NBFCs?",
+  "needs": [
+   [
+    {
+     "page": 33,
+     "words": "NBFC 2,186 5.6%"
+    }
+   ]
+  ]
  }
 ]

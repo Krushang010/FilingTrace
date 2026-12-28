@@ -71,6 +71,16 @@ def measure(questions, app):
 
 
 def report(rows):
+    pages = {r["document"]: r["pieces_in_pdf"] for r in rows}
+    for title, some in (("ALL", rows), ("SHORT PDFs (under 60 pieces)", [r for r in rows if r["pieces_in_pdf"] < 60]), ("LONG PDFs (60 pieces or more)", [r for r in rows if r["pieces_in_pdf"] >= 60])):
+        if some:
+            print(f"\n{'=' * 20} {title}")
+            table(some)
+    print("\nPieces in each PDF:", ", ".join(f"{d} {n}" for d, n in sorted(pages.items(), key=lambda x: x[1])))
+    details(rows)
+
+
+def table(rows):
     names = dict(words="Words only (BM25)", meaning="Meaning only (embeddings)", both="Both, RRF (the app)")
     print(f"\n{len(rows)} questions, {len({r['document'] for r in rows})} PDFs\n")
     print(f"{'':28}" + "".join(f"{h:>13}" for h in ("Recall@5", "Recall@10", "Recall@20", "Complete@10", "Precision@5", "MRR@10", "nDCG@10")))
@@ -81,6 +91,13 @@ def report(rows):
     print(f"\nRecall@5 of the app, 95% range: {low:.0%} to {high:.0%}")
     agent = [r["agent"] for r in rows]
     print(f"What the agent finally reads: recall {metrics.average(agent)['recall']:.1%}, complete {metrics.average(agent)['complete']:.1%}, {metrics.average(agent)['pieces']:.1f} pieces on average")
+    for other in ("words", "meaning"):
+        gap = [r["scores"]["both"][5]["recall"] - r["scores"][other][5]["recall"] for r in rows]
+        low, high = metrics.interval(gap)
+        print(f"Both minus {names[other]}, Recall@5: {sum(gap) / len(gap):+.1%} (95% range {low:+.0%} to {high:+.0%}): " + ("a real difference" if low > 0 or high < 0 else "too small to tell"))
+
+
+def details(rows):
     for field in ("kind", "document"):
         print()
         for value in sorted({r[field] for r in rows}):
@@ -98,7 +115,7 @@ def main():
     questions = json.loads((HERE / "search_questions.json").read_text(encoding="utf-8"))
     from start.backend import paying_client
     from start.rehearsal import stop
-    if input(f"{len(questions)} questions. The first run prepares the PDFs for search and costs about 1 cent, later runs are free. Type yes: ").strip().lower() != "yes":
+    if input(f"{len(questions)} questions. New PDFs are prepared for search once, which costs about 1 cent. Later runs are free. Type yes: ").strip().lower() != "yes":
         return
     app = open_app(sorted({x["document"] for x in questions}), paying_client(ROOT))
     try:

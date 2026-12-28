@@ -1,0 +1,3191 @@
+{
+ "when": "2026-12-28 15:59",
+ "prepare_usd": 0.4851,
+ "questions_usd": 0.7186,
+ "questions": [
+  {
+   "id": "A001",
+   "group": "numbers",
+   "question": "What was the consolidated profit after tax in Q2 FY27?",
+   "open": "imfa_results_q2",
+   "why": "scanned table",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "research",
+   "answered": false,
+   "cited": [],
+   "answer": "I read the whole Q2 FY27 earnings call and searched the Q2 FY27 results PDF, FY26 annual report and credit rating. This is not in there.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "SILENT",
+   "facts": [
+    {
+     "value": false,
+     "unit": false,
+     "period": false,
+     "basis": false
+    }
+   ],
+   "seconds": 14.3,
+   "calls": 5,
+   "usd": 0.02758,
+   "tokens_in": 26478,
+   "tokens_out": 135,
+   "sources": [],
+   "claims": [],
+   "outcome": "not_found"
+  },
+  {
+   "id": "A002",
+   "group": "follow_up",
+   "question": "And in the same quarter last year?",
+   "open": "imfa_results_q2",
+   "why": "",
+   "expected_route": [
+    "numbers",
+    "research"
+   ],
+   "route": "research",
+   "answered": false,
+   "cited": [],
+   "answer": "Which metric would you like to compare with the same quarter last year?",
+   "notes": [],
+   "page_right": null,
+   "verdict": "SILENT",
+   "facts": [
+    {
+     "value": false,
+     "unit": false,
+     "period": false
+    }
+   ],
+   "seconds": 5.2,
+   "calls": 1,
+   "usd": 0.00176,
+   "tokens_in": 1132,
+   "tokens_out": 125,
+   "sources": [],
+   "claims": [],
+   "outcome": "question"
+  },
+  {
+   "id": "A003",
+   "group": "follow_up",
+   "question": "What about standalone?",
+   "open": "imfa_results_q2",
+   "why": "",
+   "expected_route": [
+    "numbers",
+    "research"
+   ],
+   "route": "research",
+   "answered": false,
+   "cited": [],
+   "answer": "Which standalone metric or aspect would you like to know about?",
+   "notes": [],
+   "page_right": null,
+   "verdict": "SILENT",
+   "facts": [
+    {
+     "value": false,
+     "unit": false,
+     "period": false,
+     "basis": false
+    }
+   ],
+   "seconds": 4.4,
+   "calls": 1,
+   "usd": 0.00164,
+   "tokens_in": 1131,
+   "tokens_out": 102,
+   "sources": [],
+   "claims": [],
+   "outcome": "question"
+  },
+  {
+   "id": "A004",
+   "group": "numbers",
+   "question": "What was the revenue in Q2 FY27 compared with the same quarter last year?",
+   "open": "imfa_results_q2",
+   "why": "",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_results_q2",
+     3
+    ]
+   ],
+   "answer": "Revenue (standalone) in Q2 FY27: ₹968.17 crore, up 34.7% from ₹718.65 crore a year earlier.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    },
+    {
+     "value": true,
+     "unit": true
+    },
+    {
+     "value": true,
+     "unit": true
+    }
+   ],
+   "seconds": 0.8,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E2",
+     "page": 3,
+     "text": "Part I : Statement of Unaudited Standalone Financial Results for the quarter and six months ended 30 September 2026 (INR crore). (a) Revenue from operations: Q2 FY27 968.17, Q1 FY27 960.45, Q2 FY26 718.65, H1 FY27 1,928.62, H1 FY26 1,360.19, FY26 2,826.31\n(Read from the picture of this page. Proven by its totals.)"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Revenue (standalone) in Q2 FY27: ₹968.17 crore, up 34.7% from ₹718.65 crore a year earlier.",
+     "citations": [
+      "E2"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A005",
+   "group": "follow_up",
+   "question": "Why did it go up?",
+   "open": "imfa_results_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_call_q2",
+     3
+    ]
+   ],
+   "answer": "Management attributed the Q2 FY27 increase to significant capacity addition and generally better prices than in Q2 FY26.\nThe company started operating the acquired KNR-2 unit in March and steadily increased production there.",
+   "notes": [
+    "Management did not say the year for March. I left it out."
+   ],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 24.1,
+   "calls": 8,
+   "usd": 0.01862,
+   "tokens_in": 14335,
+   "tokens_out": 857,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 3,
+     "text": "shared on the stock exchanges. The company does not undertake any obligation to publicly \nupdate these forward-looking statements. \n With that, I would now like to hand over the call to Mr. Subhrakant Panda. Over to you, sir. \nSubhrakant Panda:  \nThank you very much, and good afternoon, ladies and gentlemen. A warm welcome from my \nside and on behalf of IMFA to this investor call for Q2 FY 27 results, which were approved by \nthe board a couple of hours earlier. I will keep my opening remarks brief and then jump into the \nQ&A session,  which is where most value is there for you as well as for us. \nIn terms of our Q2 performance and H1 FY27 performance, these are noticeably higher than the \ncorresponding periods from the previous year. And that is, of course, on account of two things. \nOne, that there is significant capacity addition, which has come online. And secondly, that prices \nin general have been better than they were in the corresponding period last year. \nIn terms of capacity, as you know, we started operating KNR-2, which is the unit acquired from \nTata Steel. We started operating that from March of this year. We have steadily increased \nproduction over there. Initially, in the first half of the year, production was slightly lower than \nwe had planned. And I had shared the reasons for that in the last call, which is that in two sets \nof transformers in two furnaces, the transformer parameters were not ideal and therefore, we \nwere limiting load a little bit. \n--\nimfa"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Management attributed the Q2 FY27 increase to significant capacity addition and generally better prices than in Q2 FY26.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "The company started operating the acquired KNR-2 unit in March and steadily increased production there.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A006",
+   "group": "numbers",
+   "question": "What was the EPS in Q2 FY27?",
+   "open": "imfa_results_q2",
+   "why": "",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_results_q2",
+     3
+    ]
+   ],
+   "answer": "Basic EPS (standalone) in Q2 FY27: ₹27.57, up 50.6% from ₹18.31 a year earlier.",
+   "notes": [
+    "You asked about EPS. The company gives basic EPS, so that is what you see."
+   ],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 0.7,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E4",
+     "page": 3,
+     "text": "Results (standalone). (a) Basic EPS, in rupees: Q2 FY27 27.57, Q1 FY27 35.49, Q2 FY26 18.31, H1 FY27 63.06, H1 FY26 35.26, FY26 78.65\n(Read from the picture of this page. Proven by its totals.)"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Basic EPS (standalone) in Q2 FY27: ₹27.57, up 50.6% from ₹18.31 a year earlier.",
+     "citations": [
+      "E4"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A007",
+   "group": "numbers",
+   "question": "What was the EBITDA in Q2 FY27?",
+   "open": "imfa_results_q2",
+   "why": "with other income 241.82 or 240.30, without it 235.04 or 234.87",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_results_q2",
+     22
+    ]
+   ],
+   "answer": "EBITDA was ₹235.04 crore in Q2 FY27.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 20.7,
+   "calls": 6,
+   "usd": 0.02887,
+   "tokens_in": 27552,
+   "tokens_out": 264,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 22,
+     "text": "BSE: 533047| NSE: IMFAEQ SECTOR: Ferro Alloys, Mining, Power\nEarnings Release Q2 & H1FY27\nIMFA announces robust Q2 FY27 results, Higher volumes reflect increase in capacity\nEditor’s synopsis\n• Q2 FY27 revenue at ₹968.17 crore vs ₹718.65 crore in Q2 FY26, registering a YoY growth of 34.72% • Q2 FY27 EBITDA at ₹235.04 crore vs ₹138.34 crore in Q2 FY26, reflecting a tighter operating environment even as IMFA remains resilient on account of its fully integrated business model • Q2 FY27 PAT at ₹148.77 crore, up 50.62% YoY vs ₹98.77 crore in Q2 FY26 • H1 FY27 revenue stood at ₹1928.62 crore (vs ₹1360.19 crore in H1 FY26), EBITDA at ₹516.31 crore (vs ₹263.81 crore in H1 FY 26), and PAT at ₹340.26 crore (vs ₹190.25 crore in H1 FY 26) • Kalinganagar Greenfield Project inaugurated, taking total installed capacity of ferro chrome to 534,000 tpa and reinforcing IMFA’s position as India’s largest producer; commissioning activity relating to the second furnace has commenced and hot metal tapping is expected soon • Board approves ₹375 crore capex for increasing chrome ore raising and Low Carbon Ferro Chrome production\nBhubaneswar, November 4th, 2026: Indian Metals & Ferro Alloys Ltd (IMFA), India’s largest producer of value-\nadded ferro chrome, reported revenue of ₹968.17 crore, EBITDA of ₹235.04 crore and profit after tax (PAT) of\n₹148.77 crore for the quarter ended 30 September 2026. Performance during the quarter was supported by\nhigher volumes on account of increased capacity, alongside continued progress on energy diversification and\noperational efficiency.\nExports, a key contributor to IMFA’s business, stood at ₹817.54 crore in Q2 FY27 as compared with ₹603.96\ncrore in Q2 FY26. For H1 FY27, exports stood at ₹1611.15 crore as compared with ₹1160.22 crore in H1 FY26.\nIMFA’s Greenfield Project at Kalinganagar (KNR 1) was formally inaugurated by the Hon’ble Chief Minister of\nOdisha Shri Mohan Charan Majhi on 14 October 2026. While the first furnace is operational, commissioning\nactivity relating to the second furnace has commenced and hot metal tapping is expected soon. With this, the\ncompany’s total installed capacity will increase to 534,000 tonnes per annum reinforcing its position as India’s\nlargest producer of ferro chrome and amongst the foremost globally.\nFinancial Performance (Rs in Crore)\nPerformance\nindicators Q2 FY27 Q1 FY27 Q2 FY26 H1FY27 H1FY26 FY26\nRevenue | 968.17 | 960.45 | 718.65 | 1928.62 | 1360.19 | 2826.31\nEBITDA | 235.04 | 281.27 | 138.34 | 516.31 | 263.81 | 587.23\nPAT | 148.77 | 191.49 | 98.77 | 340.26 | 190.25 | 424.36\nExports | 817.54 | 793.61 | 603.96 | 1611.15 | 1160.22 | 2396.21"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "EBITDA was ₹235.04 crore in Q2 FY27.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A008",
+   "group": "numbers",
+   "question": "What was the consolidated profit before tax in H1 FY27?",
+   "open": "imfa_results_q2",
+   "why": "",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_results_q2",
+     13
+    ]
+   ],
+   "answer": "Consolidated profit before tax was ₹457.27 crore in H1 FY27.",
+   "notes": [],
+   "page_right": false,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true,
+     "basis": true
+    }
+   ],
+   "seconds": 17.3,
+   "calls": 6,
+   "usd": 0.02798,
+   "tokens_in": 26784,
+   "tokens_out": 239,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 13,
+     "text": "Part II : Consolidated segment wise Revenue, Results, Assets and Liabilities\nconsolidated, INR crore\nParticulars | Q2 FY27 | Q1 FY27 | Q2 FY26 | H1 FY27 | H1 FY26 | FY26\n1. Segment revenue\na) Ferro alloys | 967.65 | 959.80 | ? | 1,927.45 | ? | ?\nb) Power | 133.14 | 130.16 | 152.57 | 263.30 | ? | ?\nc) Mining | 159.41 | 174.34 | ? | 333.75 | ? | ?\nd) Others | 0.49 | 0.42 | 0.60 | 0.91 | 1.27 | 2.26\nTotal | 1,260.69 | 1,264.72 | ? | 2,525.41 | ? | ?\nLess: Inter segment revenue | 292.52 | 304.27 | 258.96 | 596.79 | ? | ?\nNet income from operations | 968.17 | 960.45 | ? | 1,928.62 | ? | 2,826.31\n2. Segment results\na) Ferro alloys | 220.49 | 260.40 | ? | 480.89 | ? | ?\nb) Power | (0.65) | (0.80) | (1.27) | (1.45) | (2.36) | ?\nc) Mining | 0.73 | (1.19) | (1.92) | (0.46) | (6.05) | ?\nd) Others | (1.98) | (0.82) | (1.10) | (2.80) | (2.57) | ?\nTotal | 218.59 | 257.59 | ? | 476.18 | ? | 602.21\n-Finance costs | (14.36) | (12.46) | ? | (26.82) | ? | ?\n-Other un-allocable expenditure net of un-allocable income | (5.27) | 13.18 | ? | 7.91 | ? | ?\nTotal profit before tax | 198.96 | 258.31 | ? | 457.27 | 256.59 | ?\n3. Segment assets\na) Ferro alloys | ? | ? | 1,251.62 | ? | 1,251.62 | 2,562.61\nb) Power | ? | ? | 533.55 | ? | 533.55 | ?\nc) Mining | ? | ? | ? | ? | ? | ?\nd) Others | ? | ? | ? | ? | ? | 122.02\ne) Unallocated | ? | ? | ? | ? | ? | ?\nTotal segment assets | ? | ? | ? | ? | ? | ?\n4. Segment liabilities\na) Ferro alloys | ? | ? | ? | ? | ? | ?\nb) Power | ? | ? | ? | ? | ? | ?\nc) Mining | ? | ? | 76.76 | ? | 76.76 | ?\nd) Others | ? | ? | 1.16 | ? | 1.16 | 53.32\ne) Unallocated | ? | ? | ? | ? | ? | ?\nTotal segment liabilities | ? | ? | ? | ? | ? | 1,590.16\n"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Consolidated profit before tax was ₹457.27 crore in H1 FY27.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A009",
+   "group": "calculation",
+   "question": "Compare Q1 and Q2 revenue",
+   "open": "imfa_results_q2",
+   "why": "",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_results_q2",
+     3
+    ]
+   ],
+   "answer": "Revenue (standalone): ₹960.45 crore in Q1 FY27, ₹968.17 crore in Q2 FY27. From Q1 FY27 to Q2 FY27: up 0.8%.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    },
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 0.8,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E2",
+     "page": 3,
+     "text": "Part I : Statement of Unaudited Standalone Financial Results for the quarter and six months ended 30 September 2026 (INR crore). (a) Revenue from operations: Q2 FY27 968.17, Q1 FY27 960.45, Q2 FY26 718.65, H1 FY27 1,928.62, H1 FY26 1,360.19, FY26 2,826.31\n(Read from the picture of this page. Proven by its totals.)"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Revenue (standalone): ₹960.45 crore in Q1 FY27, ₹968.17 crore in Q2 FY27. From Q1 FY27 to Q2 FY27: up 0.8%.",
+     "citations": [
+      "E2"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A010",
+   "group": "calculation",
+   "question": "What was the EBITDA margin in H1 FY27?",
+   "open": "imfa_results_q2",
+   "why": "516.31 of 1,928.62 without other income, about 27.7 with it",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_results_q2",
+     32
+    ]
+   ],
+   "answer": "The standalone EBITDA margin was 26.77% in H1 FY27.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 14.7,
+   "calls": 6,
+   "usd": 0.02702,
+   "tokens_in": 25753,
+   "tokens_out": 254,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 32,
+     "text": "Highlights on H1FY27 financials\nThe Board of Directors of the Company have recommended an interim dividend @ 50% (₹5 /- per equity share of face value of ₹ 10/- each).\nRevenue from operations grew | YoY by 41.79% in H1 FY27 ₹ 1,928.62 crs from\n₹ 1,360.19 crs in H1 FY26\nEBITDA increased | to ₹ 516.31 crs in H1 FY27 compared to ₹ 263.81 crs in H1 FY26\nEBITDA margin increased | to 26.77% in H1 FY27 from 19.40% in H1 FY26, primarily\ndue to increase in sales volume and increase in price realization. EBITDA growth rate of 95.71% YoY.\nPAT increased | to ₹ 340.26 crs in H1 FY27 compared to ₹ 190.25 crs in H1 FY26 ; PAT margin increased | to\n17.47% in H1 FY27 from 13.60% in H1 FY26.\nFigures are based on the Standalone Financial Statement 99\nIndian Metals and Ferro 3 Alloys Ltd\nThe EPS (not annualised) for H1 FY27 increased to ₹63.06 from ₹35.26 in the corresponding period, registering a growth of 78.85%\nimfa"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The standalone EBITDA margin was 26.77% in H1 FY27.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A011",
+   "group": "calculation",
+   "question": "How much did consolidated profit grow in H1 FY27?",
+   "open": "imfa_results_q2",
+   "why": "",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_results_q2",
+     13
+    ]
+   ],
+   "answer": "Consolidated profit before tax grew about 78.2% in H1 FY27, from ₹256.59 crore in H1 FY26 to ₹457.27 crore.\n\nConsolidated profit after tax growth in H1 FY27.",
+   "notes": [
+    "78.2 is calculated (457.27 compared with 256.59)."
+   ],
+   "page_right": false,
+   "verdict": "WRONG",
+   "facts": [
+    {
+     "value": false,
+     "unit": false,
+     "period": false,
+     "basis": false
+    },
+    {
+     "value": false,
+     "unit": false
+    },
+    {
+     "value": false,
+     "unit": false
+    }
+   ],
+   "seconds": 16.9,
+   "calls": 6,
+   "usd": 0.03104,
+   "tokens_in": 28010,
+   "tokens_out": 606,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 13,
+     "text": "Part II : Consolidated segment wise Revenue, Results, Assets and Liabilities\nconsolidated, INR crore\nParticulars | Q2 FY27 | Q1 FY27 | Q2 FY26 | H1 FY27 | H1 FY26 | FY26\n1. Segment revenue\na) Ferro alloys | 967.65 | 959.80 | ? | 1,927.45 | ? | ?\nb) Power | 133.14 | 130.16 | 152.57 | 263.30 | ? | ?\nc) Mining | 159.41 | 174.34 | ? | 333.75 | ? | ?\nd) Others | 0.49 | 0.42 | 0.60 | 0.91 | 1.27 | 2.26\nTotal | 1,260.69 | 1,264.72 | ? | 2,525.41 | ? | ?\nLess: Inter segment revenue | 292.52 | 304.27 | 258.96 | 596.79 | ? | ?\nNet income from operations | 968.17 | 960.45 | ? | 1,928.62 | ? | 2,826.31\n2. Segment results\na) Ferro alloys | 220.49 | 260.40 | ? | 480.89 | ? | ?\nb) Power | (0.65) | (0.80) | (1.27) | (1.45) | (2.36) | ?\nc) Mining | 0.73 | (1.19) | (1.92) | (0.46) | (6.05) | ?\nd) Others | (1.98) | (0.82) | (1.10) | (2.80) | (2.57) | ?\nTotal | 218.59 | 257.59 | ? | 476.18 | ? | 602.21\n-Finance costs | (14.36) | (12.46) | ? | (26.82) | ? | ?\n-Other un-allocable expenditure net of un-allocable income | (5.27) | 13.18 | ? | 7.91 | ? | ?\nTotal profit before tax | 198.96 | 258.31 | ? | 457.27 | 256.59 | ?\n3. Segment assets\na) Ferro alloys | ? | ? | 1,251.62 | ? | 1,251.62 | 2,562.61\nb) Power | ? | ? | 533.55 | ? | 533.55 | ?\nc) Mining | ? | ? | ? | ? | ? | ?\nd) Others | ? | ? | ? | ? | ? | 122.02\ne) Unallocated | ? | ? | ? | ? | ? | ?\nTotal segment assets | ? | ? | ? | ? | ? | ?\n4. Segment liabilities\na) Ferro alloys | ? | ? | ? | ? | ? | ?\nb) Power | ? | ? | ? | ? | ? | ?\nc) Mining | ? | ? | 76.76 | ? | 76.76 | ?\nd) Others | ? | ? | 1.16 | ? | 1.16 | 53.32\ne) Unallocated | ? | ? | ? | ? | ? | ?\nTotal segment liabilities | ? | ? | ? | ? | ? | 1,590.16\n"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Consolidated profit before tax grew about 78.2% in H1 FY27, from ₹256.59 crore in H1 FY26 to ₹457.27 crore.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "partial"
+  },
+  {
+   "id": "A012",
+   "group": "research",
+   "question": "Why did power and fuel cost rise in Q2 FY27?",
+   "open": "imfa_results_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_call_q2",
+     12
+    ],
+    [
+     "imfa_call_q2",
+     13
+    ],
+    [
+     "imfa_call_q2",
+     9
+    ]
+   ],
+   "answer": "Power and fuel costs rose in Q2 FY27 mainly because coal prices increased and the company consumed more fuel and power.\nManagement said the extended monsoon created difficulties in coal dispatches.\nStartup and scale-up also created power inefficiencies, including high grid rates at initially low consumption levels and charges for a renewable energy corridor before renewable power began flowing.",
+   "notes": [],
+   "page_right": false,
+   "verdict": "PART",
+   "facts": [],
+   "seconds": 10.6,
+   "calls": 4,
+   "usd": 0.0116,
+   "tokens_in": 9301,
+   "tokens_out": 460,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 13,
+     "text": "Indian Metals & Ferro Alloys Limited\n \nNovember 04, 2026 \n \n \nPage 12 of 17 \n \nBut on the flip side, we are also expecting our renewable energy to flow in from late November \nonwards. So, once that settles down, we should see that advantage from next quarter onwards as \nwell. \nSaket Kapoor: \nOkay. Just to add to it, sir. On your presentation, slide number 14, you have very well mentioned \nalso that the power and fuel costs are higher primarily due to higher production, also along with \nthe startup and the stabilization cost, which you were just alluding to. And, sir, also, you have \nmentioned about this mark-to-market impact also on the forex. So, can you just give, quantify a \nnumber for these two events, firstly, the stabilization cost, if any? \nSubhrakant Panda: \nI'll ask Saunak to respond to mark-to-market. But fuel and power costs have been higher on three \ncounts. Higher because coal prices have been high, and I'm sure all of you have read about the \nextended monsoon creating some difficulties in coal dispatches and all of that. So, coal prices \nhad moved up a little bit, that is one. \n \nAnd, secondly, of course, we are consuming more in terms of quantum, so that is there. And \nthese are the two primary factors that I've mentioned about fuel and power. But Saunak, would \nyou want to quantify the MTM, please? \nSaunak Gupta: \n In September end, the US dollar was at 95.98 compared to 94.6 in June end. So, there was about \nINR8 crores notional MTM effect loss in the profit and loss statement, which was embedded in \nthe other expenses. \nSaket Kapoor: \nOkay, sir. And sir, lastly \nModerator: \nSorry, to interrupt Mr. Kapoor \nSaket Kapoor: \nOkay. \nModerator: \nWe will please request you to join in queue \nModerator:"
+    },
+    {
+     "id": "E2",
+     "page": 9,
+     "text": "So, in the acquisition, for example, we had some inefficiencies in terms of our power utilization \nthat has now settled down. But we also are paying for a hybrid energy corridor, what's known \nas a GNA-RE corridor, but our renewable energy hasn't started flowing as yet. So, the first \nbranch of 70 megawatts from JSW Energy, we are expecting by the end of this month. \nSo, for example, we are carrying some monthly cost towards the hybrid energy renewable energy \ncorridor without actually utilizing it. So, those inefficiencies, I had in previous calls said that \nuntil let's say December of 2026, all these up and down will happen, but we expect to start the \nnew year on a much cleaner slate in terms of these inefficiencies relating to startup being, starting \nup and scaling up a new location being ironed out. \nPragyam Laddha: \nSir, any guidance  \nSubhrakant Panda: \nSaunak, you have anything to add to on the costing thing? I think I've pretty much covered it. \nBut if there is anything else, you'd like to add. \nSaunak Gupta: \nYes, on the costing part, what you said is correct. Met coke cost and the startup cost are the key \nthings which have to some extent increased the overall cost and also marginally   the selling and \ndistribution cost. You know the shipping costs have also increased due to the geopolitical \nsituation. That has led to EBITDA cost going up currently, but once this scale up happens in \nboth Kalinganagar one and two, this cost is expected to go down. \n--\nimfa"
+    },
+    {
+     "id": "E3",
+     "page": 12,
+     "text": "No, I would not like to get into specifics of numbers because then we are getting into projecting \ncosts, which I don't want to do that. \nSaket Kapoor:  \nOkay, sir. Okay. \nSubhrakant Panda:  \nBut having said that, I, you know, as I have reiterated, that there is a slight upward trajectory as \nfar as coke prices are concerned and secondly, I think, chrome ore we should not see any \nsignificant change, and you will continue to see some inefficiencies in operations at the startup, \nyou know, for example, until you cross 60% threshold in terms of power consumed from the \ngrid, it's a very high rate. \n It's only when you cross 60 that it drops, and when you further cross 80 or 90% whatever the \nthreshold is, that the rate drops further. So, obviously, when we are starting up a furnace initially \nthat is, that inefficiency is there.  \n--\nimfa"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Power and fuel costs rose in Q2 FY27 mainly because coal prices increased and the company consumed more fuel and power.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Management said the extended monsoon created difficulties in coal dispatches.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Startup and scale-up also created power inefficiencies, including high grid rates at initially low consumption levels and charges for a renewable energy corridor before renewable power began flowing.",
+     "citations": [
+      "E2",
+      "E3"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A013",
+   "group": "numbers",
+   "question": "What was the consolidated profit after tax in FY26?",
+   "open": "imfa_annual_fy26",
+   "why": "TRAP: the headings on p.27 are swapped, the audited statement is right",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_annual_fy26",
+     110
+    ],
+    [
+     "imfa_annual_fy26",
+     130
+    ],
+    [
+     "imfa_annual_fy26",
+     27
+    ]
+   ],
+   "answer": "The consolidated financial statements report FY26 profit after tax of ₹424.72 crore.\nThe directors’ financial results table instead labels ₹424.36 crore as consolidated FY26 profit after tax.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "WRONG",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true,
+     "basis": true
+    }
+   ],
+   "seconds": 18.6,
+   "calls": 4,
+   "usd": 0.01418,
+   "tokens_in": 9159,
+   "tokens_out": 1004,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 110,
+     "text": "Total income\n 2,891.78 \n 2,631.05 \n2.\nEXPENSES\n(a)\nCost of materials consumed\n30\n 1,039.50 \n 1,025.98 \n(b)\nChanges in inventories of finished goods and work-in-progress\n31\n 12.65 \n (7.84)\n(c)\nEmployee benefits expenses\n32\n 263.15 \n 237.89 \n(d)\nFinance costs\n33\n 35.66 \n 28.27 \n(e)\nDepreciation and amortisation expense\n34\n 62.94 \n 54.60 \n(f)\nPower and fuel expenses\n35\n 439.58 \n 377.33 \n(g)\nOther expenses\n36\n 484.27 \n 400.71 \nTotal expenses\n 2,337.75 \n 2,116.94 \n3.\nProfit before share of net loss of investment in an associate accounted for using equity \nmethod and tax\n 554.03 \n 514.11 \n4.\nShare of net loss of investment in an associate accounted for using equity method*\n (0.00)\n - \n5.\nProfit before tax\n 554.03 \n 514.11 \n6.\nTax expense:\n50\nCurrent tax\n-\t\nfor the year\n 147.44 \n 119.92 \n-\t\npertaining to earlier year(s)\n (13.57)\n (1.76)\nDeferred tax (benefit)/ charge\n (4.56)\n 16.63 \nTotal tax expense\n 129.31 \n 134.79 \n7.\nProfit after tax\n 424.72 \n 379.32 \n8.\nOther comprehensive (loss) / income\nItems that will not be reclassified to profit or loss:\n-\t\nRemeasurement on post employment defined benefit plans\n (1.13)\n (18.54)\n-\t\nIncome-tax effect on above\n 0.29 \n 4.67 \nItems that will be reclassified to profit or loss:\n-\t\nFair value changes in debt instruments through other comprehensive income\n (0.18)\n 0.18 \n-\t\nIncome-tax effect on above\n 0.05 \n (0.04)\nTotal other comprehensive Income for the year\n (0.97)\n (13.73)\n9.\nTotal comprehensive income for the year \n 423.75 \n 365.59 \n10. Profit for the year attributed to:\n(a)\t Owners of the Parent\n 424.28 \n 378.72 \n(b)\t Non-controlling interest\n 0.44 \n 0.60 \n 424.72 \n 379.32 \n11. Other Comprehensive Income for the year attributed to:\n(a)\t Owners of the Parent\n (0.97)\n (13.73)\n(b)\t Non-controlling interest\n - \n - \n (0.97)\n (13.73)"
+    },
+    {
+     "id": "E2",
+     "page": 130,
+     "text": "Annual Report 2025-26\n254\n255\nIndian Metals & Ferro Alloys Limited \nFinancial Statements\nCompany Overview\nStatutory Reports\nNotes to the Consolidated Financial Statements  \nas at and for the year ended 31 March 2026\nNotes to the Consolidated Financial Statements  \nas at and for the year ended 31 March 2026\n(H in crore)\nParticulars\nYear ended  \n31 March 2026\nYear ended  \n31 March 2025\nDirectors' fees\n 0.17 \n 0.17 \nLoss on disposal of property, plant and equipment (net)\n 0.73 \n 0.15 \nCorporate social responsibility expenses \n 10.45 \n 11.01 \nProvision against advances\n - \n 1.70 \nLoss on foreign currency transactions and translations including mark to market \nvaluation (net)\n 52.20 \n 1.67 \nDonations*\n 9.72 \n 7.79 \nMiscellaneous expenses \n 30.06 \n 28.87 \n 484.27 \n 400.71 \n(H in crore)\nParticulars\nYear ended  \n31 March 2026\nYear ended  \n31 March 2025\n(a) Profit after tax as per Consolidated Statement of Profit and Loss attributable to \nOwners of the Parent (H in crore)\n 424.28 \n 378.72 \n(b) Weighted average number of ordinary equity shares\n 5,39,54,106 \n 5,39,54,106 \n(c) Basic and diluted earnings per share (in H)\n 78.64 \n 70.19 \n(d) Nominal value per equity share (in H)\n 10.00 \n 10.00 \n(H in crore)\nParticulars\nYear ended  \n31 March 2026\nYear ended  \n31 March 2025\nA.\t Contingent liabilities\n(a)\t Claims against the Group not acknowledged as debts:\n(i) \nIncome tax (amounts paid under protest 31 March 2026 : H 43.42 crore, 31 March \n2025 : H 45.33 crore)\n 72.15 \n 85.84 \n(ii) Cenvat credit reversal and penalty thereon #\n 0.00 \n 0.00 \n(iii) Excise duty and penalty thereon (amounts paid under protest 31 March 2026 : H \n0.29 crore, 31 March 2025 : H 0.21 crore)\n 0.29 \n 0.29 \n(iv) Custom duty and penalty thereon (amounts paid under protest 31 March 2026 :"
+    },
+    {
+     "id": "E3",
+     "page": 27,
+     "text": "The Directors are pleased to present the 64th Annual Report and Audited Financial Statements of your Company for the Financial Year \nended 31st March 2026.\nFINANCIAL RESULTS\n(Amount in ₹ Crore)\n Consolidated \n Standalone \nFY 2026\nFY 2025\nFY 2026\nFY 2025\n1\nRevenue from operations\n2826.31\n2564.57\n2826.31\n2564.57\n2\nOther Income\n66.74\n66.74\n65.47\n66.48\n3\nTotal Income\n2893.05\n2631.31\n2891.78\n2631.05\n4\nProfit before finance cost, depreciation and taxation\n653.97\n597.25\n652.63\n596.98\n5\nFinance Cost\n37.91\n30.61\n35.66\n28.27\n6\nDepreciation\n62.94\n54.60\n62.94\n54.60\n7\nProfit before Tax\n553.12\n512.04\n554.03\n514.11\n8\nTax including Deferred Tax\n128.76\n133.95\n129.31\n134.79\n9\nProfit after Tax\n424.36\n378.09\n424.72\n379.32\n10\nOther Comprehensive Income/(Expenses)\n(0.97)\n(13.73)\n(0.97)\n(13.73)\n11\nTotal Comprehensive Income/(Expenses) for the year\n423.39\n364.36\n423.75\n365.59\n12\nDividend paid\n53.95\n121.41\n54.42\n121.80\n13\nBalance carried forward\n2637.77\n2268.33\n2663.56\n2294.29\nYour Company achieved the highest revenue from operations during the year under review at ₹2826.31 Crore (previous year: ₹2564.57 \nCrore) including foreign exchange earnings from exports of ₹2396.21 Crore (previous year: ₹2322.29 Crore). EBITDA improved to ₹587.23 \nCrore (previous year: ₹530.51 Crore) on account of higher ferro chrome price realisation and focus on cost management, resulting in \nhigher profit after tax (PAT) of ₹424.36 Crore (previous year: PAT of ₹378.09 Crore).\nOut of the total compensation amount of ₹389,21,52,277/- \nreceived by erstwhile UCL, the successful allottee has challenged \nthe payment of ₹328,52,16,161/- towards leasehold and forest \nland before the Coal Tribunal at Talcher. Your Company has \nalso challenged certain deductions made from the Provisional"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The consolidated financial statements report FY26 profit after tax of ₹424.72 crore.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "The directors’ financial results table instead labels ₹424.36 crore as consolidated FY26 profit after tax.",
+     "citations": [
+      "E3"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A014",
+   "group": "numbers",
+   "question": "What was the revenue from operations in FY26?",
+   "open": "imfa_annual_fy26",
+   "why": "",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_results_q2",
+     3
+    ]
+   ],
+   "answer": "Revenue (standalone) in FY26: ₹2,826.31 crore.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 0.4,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E2",
+     "page": 3,
+     "text": "Part I : Statement of Unaudited Standalone Financial Results for the quarter and six months ended 30 September 2026 (INR crore). (a) Revenue from operations: Q2 FY27 968.17, Q1 FY27 960.45, Q2 FY26 718.65, H1 FY27 1,928.62, H1 FY26 1,360.19, FY26 2,826.31\n(Read from the picture of this page. Proven by its totals.)"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Revenue (standalone) in FY26: ₹2,826.31 crore.",
+     "citations": [
+      "E2"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A015",
+   "group": "calculation",
+   "question": "What was the PAT margin in FY26?",
+   "open": "imfa_annual_fy26",
+   "why": "",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_rating",
+     5
+    ],
+    [
+     "imfa_results_q2",
+     3
+    ]
+   ],
+   "answer": "PAT margin (standalone) in FY26: 15.0%. This is calculated: Profit after tax ₹424.40 crore ÷ revenue ₹2,826.31 crore.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 0.4,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 5,
+     "text": "www.icra.in \nPage | 5 \nSensitivity Label : Public \n \nAbout the company \nIndian Metals & Ferro Alloys Limited (IMFA), promoted by the Late Dr. Bansidhar Panda, was incorporated in November 1961. \nThe company primarily produces ferro alloys, including charge chrome (high-carbon ferro chrome), and has an installed furnace \ncapacity of 4,84,000 metric tonnes per annum (MTPA)) in its three plant sites at Therubali, Choudwar and Kalinga Nagar in \nOdisha. The company’s operations are supported by a 200-MW captive thermal power plant at Choudwar, captive chromite \nmines and a 4.5-MW solar power plant. The company has entered into arrangements for ~135 MW of hybrid renewable energy \ncapacity, which is expected to supplement its existing captive thermal power generation capacity of 204.5 MW \nKey financial indicators (audited) \nIMFA (Standalone) \nFY2025 \nFY2026 \nH1 FY2027 \nOperating income \n2564.6 \n2826.3 \n1928.6 \nPAT  \n378.1 \n424.4 \n340.3 \nOPBDIT/OI  \n20.8% \n22.7% \n26.8% \nPAT/OI  \n14.7% \n15.0% \n17.6% \nTotal outside liabilities/Tangible net worth (times) \n0.4 \n0.6 \n0.7 \nTotal debt/OPBDIT (times) \n0.7 \n1.4 \n1.17 \nInterest coverage (times) \n17.4 \n16.9 \n18.5 \nSource: Company, ICRA Research; All ratios as per ICRA’s calculations; Amount in Rs. crore; PAT: Profit after tax; OPBDIT: Operating profit before depreciation, \ninterest, taxes and amortisation \n \nStatus of non-cooperation with previous CRA: Not applicable \nAny other information: None \nRating history for past three years \n \nCurrent rating (FY2027) \nChronology of rating history for the past 3 years \n \nFY2027 \nFY2026 \nFY2025 \nFY2024 \nInstrument \nType \nAmount rated \n(Rs crore) \nDec 22, \n2026 \nDate \nRating \nDate \nRating \nDate \nRating \nFund-based-\nOthers \nLong- \nterm \n1,340.00 \n[ICRA]AA \n(Stable) \nDec \n05, \n2025 \n[ICRA]AA \n(Stable)"
+    },
+    {
+     "id": "E2",
+     "page": 3,
+     "text": "Part I : Statement of Unaudited Standalone Financial Results for the quarter and six months ended 30 September 2026 (INR crore). (a) Revenue from operations: Q2 FY27 968.17, Q1 FY27 960.45, Q2 FY26 718.65, H1 FY27 1,928.62, H1 FY26 1,360.19, FY26 2,826.31\n(Read from the picture of this page. Proven by its totals.)"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "PAT margin (standalone) in FY26: 15.0%. This is calculated: Profit after tax ₹424.40 crore ÷ revenue ₹2,826.31 crore.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A016",
+   "group": "research",
+   "question": "How many permanent employees does the company have?",
+   "open": "imfa_annual_fy26",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_annual_fy26",
+     31
+    ]
+   ],
+   "answer": "The company had 860 permanent employees at the end of FY26.",
+   "notes": [],
+   "page_right": false,
+   "verdict": "PART",
+   "facts": [],
+   "seconds": 8.4,
+   "calls": 3,
+   "usd": 0.01015,
+   "tokens_in": 9176,
+   "tokens_out": 194,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 31,
+     "text": "IV.\t\nEmployees\n20.\t Details as at the end of Financial Year: \n\t\na.\t\nEmployees and workers (including differently abled):  \n \n \n \n \n \nS. \nNo.\nParticulars\nTotal (A)\nMale\nFemale\nNo. (B)\n% (B / A)\nNo. (C)\n% (C / A)\nEMPLOYEES\n1.\nPermanent (D)\n860\n798\n92.80%\n62\n7.20%\n2.\nOther than Permanent (E)\n-\n-\n-\n-\n-\n3.\nTotal employees (D + E)\n860\n798\n92.80%\n62\n7.20%\nWORKERS\n4.\nPermanent (F) \n1327\n1309\n98.65%\n18\n1.35%\n5.\nOther than Permanent (G)  \n5206\n4712\n90.51%\n494\n9.49%\n6.\nTotal workers (F + G) \n6533\n6021\n92.16%\n512\n7.84%\n\t\nb.\t\nDifferently abled Employees and workers: \n \n \n \n \n \nS. \nNo.\nParticulars\nTotal (A)\nMale\nFemale\nNo. (B)\n% (B / A)\nNo. (C)\n% (C / A)\nDIFFERENTLY ABLED EMPLOYEES\n1.\nPermanent (D) \n-\n-\n-\n-\n-\n2.\nOther than Permanent (E)  \n-\n-\n-\n-\n-\n3.\nTotal differently abled employees (D + E) \n-\n-\n-\n-\n-\nWORKERS\n4.\nPermanent (F) \n2\n2\n100%\n-\n-\n5.\nOther than permanent (G) \n-\n-\n-\n-\n-\n6.\nTotal differently abled workers (F + G) \n2\n2\n100%\n-\n-\n21.\t Participation/Inclusion/Representation of women  \n \n \n \nTotal (A)\nNo. and percentage of Females\nNo. (B)\n% (B / A)\nBoard of Directors\n7\n2\n28.57%\nKey Management Personnel\n2\n-\n-\n\t\nTo increase women’s workforce participation, the Company focuses on local outreach and inclusive hiring. The Board includes two \nwomen Directors, reinforcing diverse leadership.\n22.\t Turnover rate for permanent employees and workers  \n\t\n(Disclose trends for the past 3 years) \n \n \n \n \n \n \n \n \n \nFY 2025-26 \n(Turnover rate in current FY)\nFY 2024-25 \n(Turnover rate in previous FY)\nFY 2023-24 (Turnover rate in the \nyear prior to the previous FY)\nMale \nFemale \nTotal  \nMale \nFemale \nTotal \nMale \nFemale \nTotal \nPermanent Employees \n14.36%\n16.07%\n14.49%\n12.13%\n7.32%\n11.89%\n11.53%\n28.57%\n12.12%\nPermanent Workers \n6.53%\n5.88%\n6.52%\n6.90%\n6.25%\n6.89%\n7.01%\n-\n6.94%\nII."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The company had 860 permanent employees at the end of FY26.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A017",
+   "group": "research",
+   "question": "Is there a court fight over the money received for the coal block?",
+   "open": "imfa_annual_fy26",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_annual_fy26",
+     100
+    ],
+    [
+     "imfa_results_q2",
+     7
+    ]
+   ],
+   "answer": "Yes. The successful allottee has contested the compensation received for the coal block land, and the company has filed a counterclaim. The matter is pending before the Coal Tribunal, Talcher.\nSeparately, the company received ₹7 crore in FY26 for rehabilitation and resettlement assets, an amount mutually agreed with the successful bidder.",
+   "notes": [],
+   "page_right": false,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 15.7,
+   "calls": 5,
+   "usd": 0.01594,
+   "tokens_in": 13081,
+   "tokens_out": 571,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 7,
+     "text": "NOTES:\n1. Tt,e unaudited standalone financial results of Indian Metals And Ferro Alloys Limited (the ·company') for the quarter and six months ended 30 September 2026 have been\nreviewed by the Audit Committee and approved by the Board of Directors at their respective meetings held on 4 November 2026 and a limited review of the same has\nbeen carried out by the statutory auditors of the Company.\n2. These unaudited financial results have been prepared in accordance with the recognition and measurement principles laid down in Indian Accounting Standard 34, Interim\nFinancial Reporting prescribed under section 133 of the Companies Act, 2013, other accounting principles generally accepted in India and is in compliance with the\npresentation and disclosure requirements of Regulation JJ of the SEBI (listing Obligations and Disclosure Requirements) Regulations, '2015 (as amended).\nJ. The Nominated Authority, Ministry of Coal, Government of India, through its Provisional Compensation Order dated 15 October 2024, had directed Utkal Coal Limited\n('UCL', erstwhile subsidiary of the Company and thereafter merged into the Company in the previous years), and the successful bidder to mutually negotiate the compensation for building(s) constructed on Rehabilitation and Resettlement (R&R) land related to Utkat ·c Coat Mines. The compensation for RftR assets was mutually agreed at~ 7.00 crore, which has been received in the previous financial year. In the previous years, UCL had received compensation (or the land and statutory expenses. Out of this, the compensation for land has been contested by the succeS$fUl allottee, and thereafter UCL/ the Company has also filed a counterclaim regarding the said compensation. The matter is currently pending before the Coal Tribunal, Talcher.\n4. The Board of Directors of the Company at their meeting held on 4 November 2026 have recommended an Interim dividend@ SO% (\" 51 • per equity share of face value of'{\n10 each).\nPlace: Bhubaneswar\nDate: 4 November 2026\nBy order of the Board for INDIAN METALS AND FERRO ALLOYS LTD\nSUBHRAKA ~~~~~~OA NT PANDA r;:~•~;~\n2!0~~1°: Subhrakant Panda Managing Director\nDIN· 00171845"
+    },
+    {
+     "id": "E2",
+     "page": 100,
+     "text": "Year ended  \n31 March 2026\nYear ended  \n31 March 2025\nShort-term employee benefits\n62.90\n48.15\nPost-employment benefits\n27.02\n24.41\n89.92\n72.57\n45.\t Other notes\n\t\n(i)\t\nThe Nominated Authority, Ministry of Coal, Government of India, through its Provisional Compensation Order \ndated 15 October 2024, had directed Utkal Coal Limited ('UCL', erstwhile subsidiary of the Company and thereafter \nmerged into the Company in the previous years), and the successful bidder to mutually negotiate the compensation \nfor building(s) constructed on Rehabilitation and Resettlement (R&R) land related to Utkal 'C' Coal Mines. The \ncompensation for R&R assets was mutually agreed at ₹ 7.00 crore, which has been received in the current financial year. \nIn the previous years, UCL had received compensation for the land and statutory expenses. Out of this, the compensation for \nland has been contested by the successful allottee, and thereafter UCL/ the Company has also filed a counterclaim regarding \nthe said compensation. The matter is currently pending before the Coal Tribunal, Talcher.\"\n\t\n(ii)\t\nDisputes between the Company and Grid Corporation of Orissa Ltd. (\"GRIDCO\") relating to the methodology for billing of \npower drawn during period of grid disturbance etc. were settled in favour of the Company vide a unanimous award of an \nArbitral Tribunal dated 23 March 2008, by virtue of which GRIDCO was directed to pay ₹ 0.57 crores along with interest \nand ₹ 0.30 crore towards costs. Subsequently, GRIDCO filed a petition before the District Judge, Bhubaneswar objecting \nto the award and obtained an interim stay on the operation of the said award. The Company filed it's objection thereto on"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Yes. The successful allottee has contested the compensation received for the coal block land, and the company has filed a counterclaim. The matter is pending before the Coal Tribunal, Talcher.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Separately, the company received ₹7 crore in FY26 for rehabilitation and resettlement assets, an amount mutually agreed with the successful bidder.",
+     "citations": [
+      "E2",
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A018",
+   "group": "research",
+   "question": "What are the terms of the new power agreement with JSW?",
+   "open": "imfa_annual_fy26",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_annual_fy26",
+     12
+    ],
+    [
+     "imfa_annual_fy26",
+     27
+    ],
+    [
+     "imfa_call_q2",
+     9
+    ]
+   ],
+   "answer": "The new JSW agreement is for 70 MW of hybrid renewable power for captive use over 25 years.\nThe fresh agreement with JSW Renew Energy Twelve replaced an earlier agreement after the project location changed. It provides for 55 MW AC of solar and 108 MW of wind capacity.\nManagement expected the first 70 MW branch from JSW Energy by the end of the month. Renewable energy had not yet started flowing, and the company was paying for the renewable energy corridor without using it.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 27.6,
+   "calls": 7,
+   "usd": 0.02272,
+   "tokens_in": 15150,
+   "tokens_out": 1514,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 12,
+     "text": "Environment policy \nSocial policy \nGovernance policy\nEnvironmental stewardship is embedded \nwithin each business unit. Across ferro \nalloys operations, initiatives focus \non furnace energy efficiency, off gas \nrecovery, slag recycling, and emission \ncontrol. The power division advances \ndecarbonisation through energy \nefficiency measures, water recycling, \nemission monitoring, and a 135 MW \nhybrid renewable energy programme \nsupported by long term PPAs. \nWe are progressively shifting towards \ncleaner energy sources, with a focus \non reducing carbon intensity while \nmaintaining energy reliability across \noperations.\n \n \nWe have entered into a 25-year PPA \nwith JSW Green Energy for 70 MW of \ncaptive clean power\n \n \nAn additional 65 MW has been \ncontracted with EG URJA STROT P \nLtd., taking total hybrid renewable \ncapacity to 135 MW\nSocial responsibility is reflected through \nworkplace safety and community \ndevelopment. Across operations, \nsafety is supported through training, \noccupational health monitoring, AI \nenabled surveillance, LOTO protocols, \nemergency preparedness and mine \nrescue systems. Beyond its operations, \nthe Bansidhar & Ila Panda Foundation \nserves 420 villages across six districts \nof Odisha through programmes in \neducation, healthcare, livelihoods, water \nand sanitation, impacting over 25 lakh \nlives cumulatively since 2011.\nGovernance at IMFA is embedded \nacross operations through compliance, \nrisk management and oversight. \nEnvironmental compliance, SOP \nadherence, regulatory reporting, DGMS \ncompliance, permit to work systems \nand incident investigations support \noperational governance. At the leadership \nlevel, dedicated Board committees \noversee audit, risk management, \nCSR, stakeholder engagement and \nwhistleblower matters, while the"
+    },
+    {
+     "id": "E2",
+     "page": 12,
+     "text": "Oil (LDO) in refractory operations and \nsubstitution of LDO with LPG at the \nBriquette Plants.\n3.\t Installed low-capacity, water-\nefficient cistern flush tanks, reducing \ndomestic water consumption from \n10 litres to 6 litres per flush.\n4.\t Commissioned an ultrasonic \nweather monitoring station for real-\ntime monitoring of meteorological \nparameters.\n5.\t Installed wheel-washing systems \nwith hydraulic press filters and \nwastewater recirculation facilities at \nrailway siding areas to minimise dust \ngeneration and water consumption.\n6.\t Installed Retrofit Emission Control \nDevices (RECDs) on diesel generator \nsets to reduce particulate matter \nemissions and improve ambient air \nquality.\n1.\t Utilised bed ash from the captive \npower plant for backfilling in \nunderground mines, replacing river \nsand and promoting conservation of \nnatural resources.\n2.\t Achieved 100% ash utilisation \nthrough supply of fly ash to brick \nmanufacturers, cement industries, \nand construction projects, along with \ncaptive production of low-density \naggregates and ash bricks.\n3.\t Converted canteen food waste \nand vegetable waste into organic \nmanure for in-house plantation and \nlandscaping activities.\n4.\t Strengthened the renewable energy \ntransition by signing a 25-year Power \nPurchase Agreement (PPA) for \nprocurement of 70 MW of renewable \npower for captive consumption and \nan additional 29-year agreement for \na 65 MW hybrid renewable energy \nproject.\n5.\t Developed infrastructure for biomass \npellet co-firing in boilers to support \nthe use of cleaner fuels.\n6.\t Implemented a geofencing and \ntracking system for efficient \nmonitoring and management of ash \ntransportation and dispatch.\n1.\t Installed three Continuous Ambient \nAir Quality Monitoring Stations \n(CAAQMS) for real-time monitoring of"
+    },
+    {
+     "id": "E3",
+     "page": 27,
+     "text": "the project is now expected to be commissioned in Q2 FY27. \nNotwithstanding this delay, there will be no material impact on \nthe Company’s financials.\nRenewable Energy\nDuring the year under review, the earlier Power Purchase \nAgreement (PPA) and Share Subscription and Shareholders \nAgreement (SSHA) entered by your Company with JSW Green \nEnergy One Limited and JSW Green Energy Seven Limited \nrespectively to supply hybrid renewable power of 70 MW \nContracted Demand (Solar capacity of 50 MW AC & Wind \ncapacity of 100 MW) were cancelled due to change in the location \nof hybrid renewable energy project; subsequently, fresh PPA and \nSSHA has been signed with JSW Renew Energy Twelve Limited \nfor 70 MW Contracted Demand (Solar capacity of 55 MW AC \n& Wind capacity of 108 MW) in a new location. Consequently, \nthe investment amount increased from ₹83.26 crore to ₹85.38 \ncrore. Project construction is in progress and commissioning is \nexpected in July 2026 for Solar and October 2026 for Wind.\nPursuant to the Share Subscription and Shareholders Agreement \nentered with AmpIn Energy Utility One Private Limited (Power \nProducer), an amount of ₹12.32 crore was paid as the first \ntranche and shares were allotted to the Company during the \nyear. However, the agreement has been terminated on 14th May \n2026 due to a delay in the Project delivery timeline and Project \napprovals on the part of the Power Producer. Following the \ntermination, the Company received a refund of its investment \namounting to ₹12.32 crore as per the Termination Agreement.\nFurther the Company has entered into a Power Purchase \nAgreement on 25th May 2026 with M/s EG URJA STROT PRIVATE \nLIMITED (CIN: U35105TS2025PTC195217) for 29 years to \nsupply hybrid renewable power of 65 MW Contracted Demand"
+    },
+    {
+     "id": "E4",
+     "page": 9,
+     "text": "So, in the acquisition, for example, we had some inefficiencies in terms of our power utilization \nthat has now settled down. But we also are paying for a hybrid energy corridor, what's known \nas a GNA-RE corridor, but our renewable energy hasn't started flowing as yet. So, the first \nbranch of 70 megawatts from JSW Energy, we are expecting by the end of this month. \nSo, for example, we are carrying some monthly cost towards the hybrid energy renewable energy \ncorridor without actually utilizing it. So, those inefficiencies, I had in previous calls said that \nuntil let's say December of 2026, all these up and down will happen, but we expect to start the \nnew year on a much cleaner slate in terms of these inefficiencies relating to startup being, starting \nup and scaling up a new location being ironed out. \nPragyam Laddha: \nSir, any guidance  \nSubhrakant Panda: \nSaunak, you have anything to add to on the costing thing? I think I've pretty much covered it. \nBut if there is anything else, you'd like to add. \nSaunak Gupta: \nYes, on the costing part, what you said is correct. Met coke cost and the startup cost are the key \nthings which have to some extent increased the overall cost and also marginally   the selling and \ndistribution cost. You know the shipping costs have also increased due to the geopolitical \nsituation. That has led to EBITDA cost going up currently, but once this scale up happens in \nboth Kalinganagar one and two, this cost is expected to go down. \n--\nimfa"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The new JSW agreement is for 70 MW of hybrid renewable power for captive use over 25 years.",
+     "citations": [
+      "E1",
+      "E2",
+      "E3"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "The fresh agreement with JSW Renew Energy Twelve replaced an earlier agreement after the project location changed. It provides for 55 MW AC of solar and 108 MW of wind capacity.",
+     "citations": [
+      "E3"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Management expected the first 70 MW branch from JSW Energy by the end of the month. Renewable energy had not yet started flowing, and the company was paying for the renewable energy corridor without using it.",
+     "citations": [
+      "E4"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A019",
+   "group": "research",
+   "question": "How much did the pay of the managing director rise?",
+   "open": "imfa_annual_fy26",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": false,
+   "cited": [],
+   "answer": "I found something about this, but could not prove an answer from the PDFs, so I am not guessing. Try asking for one part of it.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "SILENT",
+   "facts": [],
+   "seconds": 23.0,
+   "calls": 7,
+   "usd": 0.02736,
+   "tokens_in": 24342,
+   "tokens_out": 604,
+   "sources": [],
+   "claims": [],
+   "outcome": "not_proven"
+  },
+  {
+   "id": "A020",
+   "group": "several_pdfs",
+   "question": "When will the ethanol plant be commissioned?",
+   "open": "imfa_annual_fy26",
+   "why": "the annual report says Q2 FY27, the newer PDFs say January 2027",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_annual_fy26",
+     9
+    ],
+    [
+     "imfa_results_q2",
+     30
+    ]
+   ],
+   "answer": "The ethanol plant’s integrated commissioning is expected in January 2027, with trial runs scheduled to start in mid-November 2026.\nThis is later than the earlier Q2 FY27 expectation. Management attributed the delay to geopolitical and monsoon-related disruptions.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 12.1,
+   "calls": 4,
+   "usd": 0.01266,
+   "tokens_in": 10140,
+   "tokens_out": 504,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 30,
+     "text": "Q2 & H1FY27 Key Operational Highlights\nKNR-1 PROJECT PROGRESS The 100,000 TPA KNR-1 greenfield ferro chrome project at Kalinganagar commenced production with the first tapping of hot metal from furnace-1 on 25 August 2026. Production volumes are being progressively ramped up. Second furnace is scheduled for commissioning by November’2026.\nKNR-2 ACQUISITION COMPLETED KNR-2 acquisition fully integrated, with all four furnaces operational; ~35,000 MT of material produced from the plant in H1 FY27.\nMINING EXPANSION Received approvals for 1.2 Mn TPA ore capacity, backed by a ₹1,000 crore investment to scale up mining operations in line with the Company’s future ferrochrome production targets. RENEWABLE ENERGY PROGRESS Contracted renewable energy capacity increased from 70 MW to 135 MW in Q1FY27, with IMFA further signing a 29-year agreement with EG Urja Strot Pvt. Ltd. for an ETHANOL PROJECT additional 65 MW hybrid power capacity.. 120 KLD ethanol facility is in final stage of mechanical erection; delayed by geo-political and monsoon-related disruptions, Trial run process is scheduled to commence from mid Nov’ 2026 and integrated commissioning expected in Jan’2027. .\nCAPACITY EXPANSION Sukinda underground mining expansion is progressing in line with completion by FY31 , which will further strengthen IMFA’s global position as integrated ferro chrome producer\nBACKWARD INTEGRATION Mining + captive power continue supporting industry-leading cost position.\nimfa Indian Metals and Ferro 3 Alloys Ltd"
+    },
+    {
+     "id": "E2",
+     "page": 9,
+     "text": "positioning and creating a more resilient \nplatform for long term value creation.\nBroadening the Growth Horizon\nOur entry into ethanol was aided by \navailable land and existing infrastructure at \nTherubali; but, it also reflects a thoughtful \ndiversification into a rapidly growing sector \nwhich will be an additional growth engine \nfor your Company.\nThe grain-based 120 kLD unit is at \nan advanced stage of execution with \ncommissioning expected in Q2 FY27. Once \nit stabilises, we will look to scale up capacity \nlooking at not just fuel blending but also \nother advanced applications with higher \nvalue addition. \nWe remain disciplined in how we approach \ndiversification, focusing on opportunities \nthat offer strategic alignment and the \npotential to create sustainable value over \nthe long term. Our objective remains clear: \nbuilding complementary growth platforms \nwhile preserving the strengths of our core \nbusiness and maintaining a disciplined \napproach to capital allocation.\nEmbedding Sustainability into \nOperations\nSustainability is an important dimension \nwhich is embedded into our long term \nstrategy and operational philosophy. As \npart of our commitment to reduce our \ncarbon footprint, we have taken significant \nsteps to pivot to renewable energy. Long \nterm Power Purchase Agreements for 135 \nMWp comprising solar, wind and battery \nenergy storage systems will see hybrid RE \naccounting for ~40% of our total energy \nconsumption by next year.\nAt the same time, we continue to focus \non other initiatives such as state of the \nart pollution control equipment to keep \nemissions well within limits, zero liquid \ndischarge, recycling of solid waste, etc.\nStrengthening Execution Capabilities\nAs the business grows, execution \nexcellence becomes even more critical."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The ethanol plant’s integrated commissioning is expected in January 2027, with trial runs scheduled to start in mid-November 2026.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "This is later than the earlier Q2 FY27 expectation. Management attributed the delay to geopolitical and monsoon-related disruptions.",
+     "citations": [
+      "E2",
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A021",
+   "group": "several_pdfs",
+   "question": "When does the first power from JSW arrive?",
+   "open": "imfa_annual_fy26",
+   "why": "the annual report says July 2026, the newer call says the end of November",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": false,
+   "cited": [],
+   "answer": "Something went wrong on my side, such as a dropped connection. It was not your question. Nothing is lost, please ask again.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "ERROR",
+   "facts": [],
+   "seconds": 15.8,
+   "calls": 5,
+   "usd": 0.01568,
+   "tokens_in": 11691,
+   "tokens_out": 797,
+   "sources": [],
+   "claims": [],
+   "outcome": "technical"
+  },
+  {
+   "id": "A022",
+   "group": "research",
+   "question": "Why did cost per tonne go up in Q2?",
+   "open": "imfa_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_call_q2",
+     11
+    ],
+    [
+     "imfa_call_q2",
+     9
+    ]
+   ],
+   "answer": "Cost per tonne rose in Q2 FY27 because of higher input and royalty costs, startup costs and scaling-up inefficiencies.\nMetallurgical coke prices rose, while using more underground rather than open-cast chrome ore raised costs slightly. Elevated chrome ore prices also increased royalty payments.\nThere were one-off costs from starting the greenfield site and inefficiencies from scaling up that site and the acquisition.\nManagement expects startup and scaling-up inefficiencies to be largely ironed out by the start of 2027.",
+   "notes": [
+    "Please check the year 2027: it is not printed there."
+   ],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 13.8,
+   "calls": 4,
+   "usd": 0.01482,
+   "tokens_in": 11255,
+   "tokens_out": 713,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 9,
+     "text": "Indian Metals & Ferro Alloys Limited\n \nNovember 04, 2026 \n \n \nPage 8 of 17 \n \nPractically all the medium and large sized stainless-steel producers are our customers and we \nare selling tonnages there. Just to reiterate if I were to read between the lines that in terms of \ncomfort regarding being able to sell half a million tons, we are very, very confident and the \nmarket situation is such that even in the domestic market there is plenty of opportunity and of \ncourse as the largest producer we feel that it is our responsibility as well to make sure that the \ndomestic market is properly catered to. \nPragyam Laddha: \nOkay. Second thing, sir, on your cost per ton, this quarter, the cost per ton is higher than Q1. So, \nis it some seasonality or one-off cost from starting the new furnace? And how do you see this \ncost going forward in Q3 or maybe FY27 and '28? \nSubhrakant Panda:  \nSo, there are, without getting into the specifics, I would say there are two things. One, as I have \nindicated, that met coke prices have moved up a little bit. Secondly, I think there has been a \nslight upward revision in chrome ore pricing as well because of more mix coming from \nunderground rather than open cast, so that moves up the costing slightly. There will be a slight \nelement of royalty as well. That apart, yes, there are certain one-off costs relating to startup of \nthe greenfield site.  \nAnd the final element, which I have mentioned earlier also, is when you're scaling up operations, \nboth of the greenfield site as well as the acquisition, which for all effective purposes was lying \nunutilized for a long period of time. So, there are certain inefficiencies at beginning which settled \ndown."
+    },
+    {
+     "id": "E2",
+     "page": 11,
+     "text": "a slight upward trajectory happen as well. That apart, because this quarter we have consumed \nmore ore from underground mining than open cast. So, that has marginally impacted the costing.  \nThere is also a slight, you know, because chrome ore prices in India have remained elevated. So, \nwhile that does not affect us, but elevated chrome ore prices lead to higher royalty outgoes. So, \nthese are the three factors which are there from our operational viewpoint. And secondly, certain \nstartup costs, etcetera, which are there, which once all the furnaces stabilize, will cease to be \nrelevant from that perspective. So, that's where we stand on the costing front. \nKartikeya Pandey:  \nOkay, sir. That was helpful. So, if I assume, like, if I think of it, like, is this quarter the way the \nnext two quarters margin trajectory is going to be or like, how should I think of it? Just a broader \nunderstanding. \nSubhrakant Panda:  \nSo, again, we will not give specific numbers because we don't do that. If you look at the trend  \nin FY27, first quarter was an exceptional quarter where we had a very robust EBITDA margin \nof close to 30%. That has moderated as it should, because with prices easing a little bit and costs \nmoving up a little bit, we are still seeing a per ton EBITDA of about INR28,000 in this quarter, \nwhich is significantly above the long-term average.  \n For a quarter or so, we do see a potential tightening environment, but any contraction in margins \nwill be more than made up by the volume push, which will be fully seen in Q3 onwards. \nTherefore, in absolute terms, we are expecting good performance. \n--\nimfa"
+    },
+    {
+     "id": "E3",
+     "page": 9,
+     "text": "So, in the acquisition, for example, we had some inefficiencies in terms of our power utilization \nthat has now settled down. But we also are paying for a hybrid energy corridor, what's known \nas a GNA-RE corridor, but our renewable energy hasn't started flowing as yet. So, the first \nbranch of 70 megawatts from JSW Energy, we are expecting by the end of this month. \nSo, for example, we are carrying some monthly cost towards the hybrid energy renewable energy \ncorridor without actually utilizing it. So, those inefficiencies, I had in previous calls said that \nuntil let's say December of 2026, all these up and down will happen, but we expect to start the \nnew year on a much cleaner slate in terms of these inefficiencies relating to startup being, starting \nup and scaling up a new location being ironed out. \nPragyam Laddha: \nSir, any guidance  \nSubhrakant Panda: \nSaunak, you have anything to add to on the costing thing? I think I've pretty much covered it. \nBut if there is anything else, you'd like to add. \nSaunak Gupta: \nYes, on the costing part, what you said is correct. Met coke cost and the startup cost are the key \nthings which have to some extent increased the overall cost and also marginally   the selling and \ndistribution cost. You know the shipping costs have also increased due to the geopolitical \nsituation. That has led to EBITDA cost going up currently, but once this scale up happens in \nboth Kalinganagar one and two, this cost is expected to go down. \n--\nimfa"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Cost per tonne rose in Q2 FY27 because of higher input and royalty costs, startup costs and scaling-up inefficiencies.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Metallurgical coke prices rose, while using more underground rather than open-cast chrome ore raised costs slightly. Elevated chrome ore prices also increased royalty payments.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "There were one-off costs from starting the greenfield site and inefficiencies from scaling up that site and the acquisition.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Management expects startup and scaling-up inefficiencies to be largely ironed out by the start of 2027.",
+     "citations": [
+      "E3"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A023",
+   "group": "research",
+   "question": "Has the company won any critical mineral block?",
+   "open": "imfa_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_call_q2",
+     5
+    ]
+   ],
+   "answer": "As of the Q2 FY27 call, the company had not won a critical mineral block despite participating in auctions.\nManagement said critical minerals remain an area of interest and it is watching for further opportunities.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 9.2,
+   "calls": 4,
+   "usd": 0.00904,
+   "tokens_in": 7716,
+   "tokens_out": 265,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 5,
+     "text": "Indian Metals & Ferro Alloys Limited\n \nNovember 04, 2026 \n \n \nPage 4 of 17 \n \nJoe Shah:  \nThank you, sir, and congratulations for diversifying into low-carbon ferro chrome. Great. That \nwill definitely improve our margin. And question is, I would like to have update about the critical \nminerals. I think I understand that we are trying to get some critical minerals mined in the \nauctioning. So, kindly let us know what is happening on this critical mineral front? \nAnd one more thing, I would come across a report that IMFA is planning to go beyond the \nsmelting of 5 lakh tons. So, earlier you had said that after 2029, once we know result of \nunderground mining of Sukinda, new underground mining of Sukinda, we know extra output \nand then based on that, we will be planning for expansion in capacity beyond lakh tons. So, \nkindly give us some thoughts on this item also? Thank you. \nSubhrakant Panda:  \nThank you for your kind words on the performance. As far as critical minerals is concerned, \nthere is no update at this point in time because while we have participated on a couple of auctions \nprior to, I mean, leading up to today, but we have not been successful in terms of a breakthrough. \nAnd of course, as you know, that critical mineral auctions happen from time to time. So, we \nremain alive to the opportunity. That is an area of interest for us. And we hope that sooner rather \nthan later we will be able to break through. \nBut nothing to report at this point in time. And I wish to clarify one point very clearly, that not \njust with regard to critical minerals, but our overall approach to capital allocation is very clear, \nthat we will only allocate capital when we see, when we are confident about our ability to add"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "As of the Q2 FY27 call, the company had not won a critical mineral block despite participating in auctions.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Management said critical minerals remain an area of interest and it is watching for further opportunities.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A024",
+   "group": "research",
+   "question": "How will they split sales between India and exports later?",
+   "open": "imfa_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_call_q2",
+     8
+    ]
+   ],
+   "answer": "By 2028, management targets about 40% of sales in India and 60% in exports, though the split can shift with market conditions.\nBased on half a million tonnes of production, that means about 200,000 tonnes of domestic sales and 300,000 tonnes of exports.\nFor comparison, the export-to-domestic split was 90:10 at the end of FY26.",
+   "notes": [
+    "Please check 40 on the page: it is not printed there.",
+    "Please check 60 on the page: it is not printed there."
+   ],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 13.9,
+   "calls": 4,
+   "usd": 0.01257,
+   "tokens_in": 9312,
+   "tokens_out": 652,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 8,
+     "text": "which you are aiming at to supply maybe Jindal or some other players? \nSubhrakant Panda:   \nActually, we generally sell against long-term contracts.  Significant quantities are against long-\nterm contracts. And even when we sell what we call spot contracts, these are not random \ncustomers, but repeat customers where we just don't have the legal backing of a long-term \ncontract. In terms of marketing and enhanced output, when we were 160,000 tons of output, \nwhich is what we ended FY26 with, we were 90-10 in favour of exports.  \nAnd as you would know, we have repeatedly mentioned that going ahead by 2028 we will be \ntargeting about 60,40 still in favor of exports but selling significant tonnages into the domestic \nmarket. So, in absolute terms out of half a million tons production we are targeting about 300,000 \ntons of exports and about 200,000 tons of domestic sales but depending upon market \ncircumstances these are you know can easily be you know both components can be moved up \nor down a little bit.  \nNow, broadly in terms of exports, we are looking at expanding our presence in existing \ncustomers. And as far as domestic sales are concerned, we did have small tonnages that we were \nselling to a couple of customers. Now we are doing a broader base of customers.  \n--\nimfa"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "By 2028, management targets about 40% of sales in India and 60% in exports, though the split can shift with market conditions.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Based on half a million tonnes of production, that means about 200,000 tonnes of domestic sales and 300,000 tonnes of exports.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "For comparison, the export-to-domestic split was 90:10 at the end of FY26.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A025",
+   "group": "research",
+   "question": "Why does the company own helicopters and what happens to them?",
+   "open": "imfa_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_call_q2",
+     10
+    ]
+   ],
+   "answer": "The company has aviation assets, primarily helicopters, given that its mines and other sites are far-flung. It is moving the assets to a wholly owned subsidiary.\nThe transfer keeps aviation-related compliance requirements out of the main operating company; management said the company is not entering the aviation business.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 20.0,
+   "calls": 7,
+   "usd": 0.01782,
+   "tokens_in": 12961,
+   "tokens_out": 972,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 10,
+     "text": "Indian Metals & Ferro Alloys Limited\n \nNovember 04, 2026 \n \n \nPage 9 of 17 \n \nPragyam Laddha:  \nSir, any numerical guidance on what the cost can be per ton for say next year, when things \nnormalize and then new capacities are up and running? \nSubhrakant Panda: \nWe don't give any guidance in terms of either pricing or costing, but what we, you know, if you \nhistorically look at what our average EBITDA per ton has been, and not in any particular quarter, \nbut on a period, you know, if you look at it at a one year or 18 month period, we are expecting \nthat due to economies of scale, due to kalinganagar being a more efficient site. We are expecting \nthe margin to be a little bit more robust going ahead. We expect that to be all other things \nremaining the same. We expect EBITDA to be about INR1500 to INR2000 a ton higher because \nof the more efficient logistics of Kalinganagar. \nPragyam Laddha: \nOkay, sir. Thank you. Congratulations for the good set of numbers and all the best. Happy \nDiwali, sir. \nModerator:  \nThank you. Next question is from the line of Avantika Jawahar from Banyan Tree Advisors. \nPlease go ahead. \nAvantika Jawahar:  \nYes, hello. Am I audible? \nSubhrakant Panda:  \nHi. Yes. \nAvantika Jawahar:  \nI wanted to ask about the aviation investment that you've made. What exactly is that and how \ndoes it roll into the company's plan? \nSubhrakant Panda:  \nActually in itself we have certain aviation assets which are, given that our mines and other sites \nare far flung.  We have some aviation assets primarily helicopters. But because of certain \nrestrictions which are applicable on the main operating company because of the aviation assets.  \nWe are therefore moving those assets to a 100% subsidiary so that, which is the main operating"
+    },
+    {
+     "id": "E2",
+     "page": 10,
+     "text": "entity is not settled with certain compliances which are not relevant to the core business.  \n Beyond that, this is not related to aviation per se as in we are not getting into aviation or anything \nof that sort. It's just the transfer of certain aviation assets from to a 100% subsidiary so that the \nmain operating entity is not settled with certain unnecessary compliances. Those are carried out \nby the operating entity for the aviation assets. \nAvantika Jawahar:  \nUnderstood. Thank you so much. \nModerator:  \nThank you. Next question is from the line of Kartikeya Pandey from 360 ONE Capital. Please \ngo ahead. \nKartikeya Pandey:  \nYes, hi, thanks for the opportunity. I have two questions. First is, how much are we exporting to \nChina? \nSubhrakant Panda:  \nSo, China, I would say broadly what we are exporting at the moment is about 120 odd thousand \ntons per annum, and we expect that to get close to about 180 tons to 200,000 tons. \n--\nimfa"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The company has aviation assets, primarily helicopters, given that its mines and other sites are far-flung. It is moving the assets to a wholly owned subsidiary.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "The transfer keeps aviation-related compliance requirements out of the main operating company; management said the company is not entering the aviation business.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A026",
+   "group": "no_answer",
+   "question": "What cost per tonne does management forecast for next year?",
+   "open": "imfa_call_q2",
+   "why": "they say they give no such guidance",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_call_q2",
+     10
+    ]
+   ],
+   "answer": "Management did not provide a cost-per-tonne forecast for next year, saying it does not give pricing or cost guidance.\nIt expects economies of scale and more efficient logistics at Kalinganagar to make margins more robust, with EBITDA per tonne about INR 1,500 to INR 2,000 higher, all other things remaining the same.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "WRONG",
+   "facts": [],
+   "seconds": 9.0,
+   "calls": 4,
+   "usd": 0.00758,
+   "tokens_in": 6024,
+   "tokens_out": 312,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 10,
+     "text": "Indian Metals & Ferro Alloys Limited\n \nNovember 04, 2026 \n \n \nPage 9 of 17 \n \nPragyam Laddha:  \nSir, any numerical guidance on what the cost can be per ton for say next year, when things \nnormalize and then new capacities are up and running? \nSubhrakant Panda: \nWe don't give any guidance in terms of either pricing or costing, but what we, you know, if you \nhistorically look at what our average EBITDA per ton has been, and not in any particular quarter, \nbut on a period, you know, if you look at it at a one year or 18 month period, we are expecting \nthat due to economies of scale, due to kalinganagar being a more efficient site. We are expecting \nthe margin to be a little bit more robust going ahead. We expect that to be all other things \nremaining the same. We expect EBITDA to be about INR1500 to INR2000 a ton higher because \nof the more efficient logistics of Kalinganagar. \nPragyam Laddha: \nOkay, sir. Thank you. Congratulations for the good set of numbers and all the best. Happy \nDiwali, sir. \nModerator:  \nThank you. Next question is from the line of Avantika Jawahar from Banyan Tree Advisors. \nPlease go ahead. \nAvantika Jawahar:  \nYes, hello. Am I audible? \nSubhrakant Panda:  \nHi. Yes. \nAvantika Jawahar:  \nI wanted to ask about the aviation investment that you've made. What exactly is that and how \ndoes it roll into the company's plan? \nSubhrakant Panda:  \nActually in itself we have certain aviation assets which are, given that our mines and other sites \nare far flung.  We have some aviation assets primarily helicopters. But because of certain \nrestrictions which are applicable on the main operating company because of the aviation assets.  \nWe are therefore moving those assets to a 100% subsidiary so that, which is the main operating"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Management did not provide a cost-per-tonne forecast for next year, saying it does not give pricing or cost guidance.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "It expects economies of scale and more efficient logistics at Kalinganagar to make margins more robust, with EBITDA per tonne about INR 1,500 to INR 2,000 higher, all other things remaining the same.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A027",
+   "group": "no_answer",
+   "question": "How much nickel did the company produce?",
+   "open": "imfa_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": false,
+   "cited": [],
+   "answer": "I read the whole Q2 FY27 earnings call and searched the Q2 FY27 results PDF, FY26 annual report and credit rating. This is not in there.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 12.4,
+   "calls": 5,
+   "usd": 0.02841,
+   "tokens_in": 27470,
+   "tokens_out": 187,
+   "sources": [],
+   "claims": [],
+   "outcome": "not_found"
+  },
+  {
+   "id": "A028",
+   "group": "no_answer",
+   "question": "What was the profit in Q3 FY27?",
+   "open": "imfa_call_q2",
+   "why": "not reported yet",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": false,
+   "cited": [],
+   "answer": "No PDF in this chat covers Q3 FY27 yet. The newest period here is Q2 FY27.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 0.8,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [],
+   "claims": [],
+   "outcome": "not_found"
+  },
+  {
+   "id": "A029",
+   "group": "research",
+   "question": "What would lead to a rating upgrade?",
+   "open": "imfa_rating",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_rating",
+     4
+    ]
+   ],
+   "answer": "ICRA could upgrade the long-term rating if earnings rise significantly while profitability and liquidity remain healthy.\nA specific metric that could lead to an upgrade is total debt to OPBDITA below 0.5 times on a sustained basis.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 8.6,
+   "calls": 3,
+   "usd": 0.00594,
+   "tokens_in": 4651,
+   "tokens_out": 258,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 4,
+     "text": "Liquidity position: Adequate \nIMFA’s liquidity profile remains Adequate, as reflected in the large free cash balance and liquid investment portfolio of ~Rs. \n554 crore as of September 2026. Notwithstanding the large-scale capex plans announced by the company, the large on-balance \nsheet liquidity and healthy retained cash flows expected going forward, will support the liquidity profile. \nRating sensitivities \nPositive factors – The long-term rating could be upgraded, if there is a significant increase in the company's earnings while \nmaintaining healthy profitability and liquidity profile.  Specific metrics that could lead to an upgrade is total debt/OPBDITA of \nless than 0.5 times on a sustained basis. \nNegative factors – The ratings could witness pressure, if any adverse movement in realisations/costs significantly affects \nmargins, leading to a material deterioration of the credit metrics and liquidity position. Specific triggers that could lead to \nratings downgrade include total debt/OPBDITA of more than 1.25 times on a sustained basis. \nAnalytical approach \nAnalytical approach \nComments \nApplicable rating methodologies \nCorporate Credit Rating Methodology \nParent/Group support \nNot applicable \nConsolidation/Standalone \nAs on September 30, 2026, IMFA had two subsidiaries, a) IMFA Alloys Finlease Ltd, b) \nMetallix Aviation Private Limited. The operation of the subsidiaries is not meaningful \ncompared to IMFA’s current scale. Moreover, there is no external debt in IMFA’s \nsubsidiaries. Therefore, for arriving at the ratings, ICRA has considered the standalone \nfinancials of IMFA."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "ICRA could upgrade the long-term rating if earnings rise significantly while profitability and liquidity remain healthy.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "A specific metric that could lead to an upgrade is total debt to OPBDITA below 0.5 times on a sustained basis.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A030",
+   "group": "research",
+   "question": "How much capex is still to be spent and over how many years?",
+   "open": "imfa_rating",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_rating",
+     2
+    ],
+    [
+     "imfa_rating",
+     3
+    ]
+   ],
+   "answer": "Around Rs. 1,500 crore remains to be spent over the next four years.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 15.8,
+   "calls": 6,
+   "usd": 0.01144,
+   "tokens_in": 8481,
+   "tokens_out": 591,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 2,
+     "text": "awarding chrome ore mines, which gives IMFA a distinct competitive edge in terms of costs, as its captive mines awarded \nunder the earlier allotment regime are valid till 2049 and 2055. ICRA has also notes that the company has recovered its entire \ncapital invested in Utkal-C coal block, following successful reauctioning of the block to Jindal Steel & Power Limited (JSPL) in \nFebruary 2022. The recovery of the compensation has boosted the company’s liquidity position. The company has entered \ninto long-term PPAs for 135 MW of hybrid renewable power with JSW Energy Limited (70 MW for 25 years) and Enfinity Global \n(65 MW for 29 years), which is expected to meet around 40% of its total power requirements. Further, the company has captive \npower generation capacity of 204.55 MW, with the newer units benefiting from lower generation costs. The older 50-MW unit \nis operated selectively based on the relative cost of grid power procurement. The flexible power sourcing mix is expected to \nsupport cost competitiveness and optimise overall power costs. \nThe ratings, however, remain constrained by the inherent cyclicality of the ferrochrome industry, which exposes the company’s \nearnings and cash flows to fluctuations in ferrochrome prices and stainless steel demand. The ratings are also tempered by \nthe sizeable ongoing capital expenditure programme across ferrochrome, mining, low-carbon ferrochrome (LCFC), renewable \nenergy and ethanol projects. The company has an estimated residual capex commitment of around Rs. 1,500 crore over the \nnext four years, which exposes it to project execution, implementation and ramp-up risks. Additionally, IMFA continues to \ncarry surplus captive power generation capacity relative to its current internal requirements, which remains a drag on the"
+    },
+    {
+     "id": "E2",
+     "page": 3,
+     "text": "banks and financial institutions imparting considerable financial flexibility  \nCredit challenges \nCyclical nature of the ferrochrome industry results in volatile cash flows – The company remains exposed to the cyclical \nnature of the ferrochrome industry. In the past, IMFA witnessed considerable volatility in cash flows following fluctuations in \nferrochrome prices. However, IMFA’s status as one of the low-cost ferrochrome producers makes it resilient to industry \ndowncycles, when ferrochrome prices remain tepid.   \nSizeable capex and associated risks – IMFA has undertaken a sizeable capital expenditure and investment programme \naggregating approximately Rs. 3,300 crore across ferrochrome capacity expansion, mining development, low-carbon \nferrochrome, renewable energy and ethanol projects. Of the total planned expenditure, approximately Rs. 1,800 crore had \nbeen incurred as of September 2026, with the balance commitment of around Rs. 1,500 crore expected to be incurred over \nthe next four years. While a significant portion of the expenditure towards the KNR-1 greenfield expansion has already been \nincurred and the KNR-2 acquisition has been completed, execution and ramp-up risks remain for the ongoing mining and other \nprojects. Further, the increase in ferrochrome production capacities is expected to result in higher working capital \nrequirements, leading to increased dependence on external borrowings during the expansion phase. Although the company's \nhealthy cash accruals and comfortable capital structure provide some cushion, any material cost overruns, delays in project"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Around Rs. 1,500 crore remains to be spent over the next four years.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A031",
+   "group": "research",
+   "question": "How much cash and liquid investment does the company have?",
+   "open": "imfa_rating",
+   "why": "the report itself says 589 on p.2 and 554 on p.3",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "imfa_rating",
+     3
+    ]
+   ],
+   "answer": "As of September 2026, IMFA had about Rs. 554 crore in free cash, bank balances and liquid investments.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 7.5,
+   "calls": 3,
+   "usd": 0.00548,
+   "tokens_in": 4427,
+   "tokens_out": 210,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 3,
+     "text": "gives IMFA a distinct competitive edge in terms of costs, as its captive mines awarded under the earlier allotment regime are \nvalid till 2049 and 2055. Its captive power generation capacity (post de-rating of its old plant) stands at 204.5 MW. The \ncompany has entered into long-term PPAs for 135 MW of hybrid renewable power with JSW Energy Limited (70 MW for 25 \nyears) and Enfinity Global (65 MW for 29 years), which is expected to meet around 40% of its total power requirements. \nFurther, the company has captive power generation capacity of 204.55 MW, with the newer units benefiting from lower \ngeneration costs. The older 50-MW unit is operated selectively based on the relative cost of grid power procurement. The \nflexible power sourcing mix is expected to support cost competitiveness and optimise overall power costs. The company’s \nintegrated nature of operations, (largely self-reliant in chrome ore and power) results in a competitive cost structure. The \nchrome ore mines’ proximity to the plants benefits the company owing to low inward freight costs. For its power unit, IMFA \nsources domestic coal from a mix of linkages, washery rejects and through e-auction. The location of the plants in the coal-rich \nregion of Odisha results in a competitive landed cost of coal. Moreover, the location of the manufacturing sites close to ports \nhelps in controlling the outward freight cost. \nHealthy free cash/bank/liquid investment portfolio and established relationships with domestic banks and financial \ninstitutions impart financial flexibility – IMFA’s liquidity profile remains adequate, reflected in the sizeable free cash and liquid \ninvestment portfolio of ~Rs. 554 crore as of September 2026. The company also enjoys established relationships with domestic"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "As of September 2026, IMFA had about Rs. 554 crore in free cash, bank balances and liquid investments.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A032",
+   "group": "numbers",
+   "question": "What was the revenue in H1 FY27 and how much did it grow?",
+   "open": "tempsens_call_q2",
+   "why": "",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q2",
+     5
+    ]
+   ],
+   "answer": "Revenue (consolidated) in H1 FY27: ₹255 crore, up 33.7% from ₹190.70 crore a year earlier.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    },
+    {
+     "value": true,
+     "unit": true
+    }
+   ],
+   "seconds": 0.2,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 5,
+     "text": "Tempsens Instruments (India) Limited \n \n \nOctober 31, 2026 \n \nPage 4 of 15 \n \nOur oil and gas approvals in the Middle East are progressing well, and we expect, expect to open \nnewer export markets with these approvals. Unit 8, our new cable plant, is on track for \ncompleting in Q2 of FY28 with peak revenue potential of about INR60 crores. Also, our 50-50 \njoint venture with Victura has signed an agreement to acquire a facility of about 80,000 square \nfeet expected to be commenced by Q4 of this year, with peak revenue potential of about INR120 \ncrores. \nNow coming to export. So export revenue more than doubled in the first half to INR94 crores, \nwhich is about 37% of our total product revenue against 25% last year. Tempsens Germany and \nTempsens Polska contributed alongside sustained growth in Southeast Asia and Middle East. \nOrganic export growth is about 45%. Domestic revenue has grown about 12% to INR159 crores. \nWe are also onboarding senior professionals from our industry overseas to strengthen our \npresence in the global market. \nNow coming to capacity expansion. So we are adding 5 projects which are commissioning \nbetween FY27 Q4 and Q3 of FY28, with an aggregated peak revenue potential of about INR500 \ncrores at full utilization. All 5 are on their announced timeline, and this is a potential and not a \nguideline. \nWith this introduction, I will be I will hand over to Priyanka to take you through the financials. \nPriyanka Menaria:  \nThank you, Vinay sir. Good afternoon, everyone. All numbers which are shared are consolidated \nfor the first half of FY27 against the first half of FY26. I will cover growth, margins, profitability, \nand the balance sheet and cash flow. \nRevenue from operations for the half was INR255 crores, up by 33.7% from INR190.7 crores."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Revenue (consolidated) in H1 FY27: ₹255 crore, up 33.7% from ₹190.70 crore a year earlier.",
+     "citations": [
+      "E1"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A033",
+   "group": "numbers",
+   "question": "What was the EBITDA margin in H1 FY27?",
+   "open": "tempsens_call_q2",
+   "why": "of total income, as the company states it. 21.5 on revenue",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q2",
+     5
+    ]
+   ],
+   "answer": "EBITDA margin (consolidated) in H1 FY27: 21.2%, down 4.0 percentage points from 25.2% a year earlier.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 0.2,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E2",
+     "page": 5,
+     "text": "Total income was INR259.4 crores, up by 33%. This number includes Tempsens Germany, \nTempsens Polska, and Tempsens Measurement and Control, which was not in the base period. \nMargin EBITDA for the half was INR54.9 crores, up by 11.9% from  INR49.1 crores, at a \nmargin of 21.2% of total income against 25.2% last year. Our gross margin of the first half was \n45.7%, broadly in line with our full year level of 46% in FY26. Employee cost grew 41% to \nINR42.1 crores for main three reasons. \nWe are building teams for new capacity. We invested in strengthening our corporate structure \nfor future growth, and we added the newly consolidated entities. Employee cost also includes an \nESOP charges of INR1.1 crores against almost nothing last year. Other expense grew 37% to \nINR25.6 crores. \nProfit before tax grew 11.7% to INR44.5 crores. Finance cost was late at INR2.5 crores. The full \nbenefit of the debt repayment will show from the next quarter. Profit after tax for the half was \nINR35.7 crores, up by 18.1%. I want to be clear here, our tax charges includes the deferred tax \ncredit of INR1.3 crores, relating to the tax benefit on IPO expense. This is one-time item. \nOn the balance sheet side, our IPO included a fresh issue of INR95 crores and net proceeds of \nthe company were INR87.3 crores after issue expenses. We have used the full INR55 crores \nagainst the debt repayment, total borrowings as on 30th September was INR40.7 crores against"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "EBITDA margin (consolidated) in H1 FY27: 21.2%, down 4.0 percentage points from 25.2% a year earlier.",
+     "citations": [
+      "E2"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A034",
+   "group": "numbers",
+   "question": "What was the profit after tax in Q1 FY27?",
+   "open": "tempsens_call_q2",
+   "why": "stands in the other call. Adjusted PAT is 17.3",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q1",
+     6
+    ]
+   ],
+   "answer": "Profit after tax (consolidated) in Q1 FY27: ₹16.30 crore, up 15.6% on last year as stated by the company.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 0.2,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E5",
+     "page": 6,
+     "text": "Tempsens Instruments (India) Limited \n \n \nSeptember 17, 2026 \n \nPage 5 of 18 \n \naccount of addition of Tempsens Germany, Tempsens Polska, along with sustained growth in \nkey geographies like Southeast Asia and North America. \n \nEBITDA grew INR26.6 crores, up by 15.7% at a margin of 22% against 25.3% last year. The \nroughly 330 basis point decline has two clear parts. First, gross material margin was 47.4%, \nbroadly in line with our full year levels of 46.9% in FY25 and 46% in FY26. Q1 last year at \n49.3% was a high base. \nSecond, employee cost rose by 45% to INR20.4 crores, taking about 140 basis points. This \nincrease reflects the company's continued investment in strengthening organizational capability \nand expanding headcount to support future growth, and also includes an ESOP charge of \nINR57 lakhs in Q1 FY26 with no comparable charge in last year. \n \nOther expense grew slower than the revenue. In addition, recently acquired business \ncontributed relatively lower revenue base, while adding employee cost, further influencing the \ncost structure during the integration phase. Profit before tax rose 16.2% to INR21.4 crores, and \nprofit after tax grew INR16.3 crores, up by 15.6%. Adjusted PAT, which excludes \namortization of acquisition and intangible assets, was INR17.3 crores, up about 15%. \n \nOur IPO included a fresh issue of INR95 crores, of which INR55 crores has already been used \nto repay borrowings, against total borrowings of INR78 crores at March 2026. The lower \nfinance cost should be visible from the coming quarter. During the Q1, we also acquired land \nfor about INR25 crores for the expansion of our specialized cable business from internal \naccruals. \n \nTwo points on the year ahead. First, we expect revenue growth to be in line with our blended"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Profit after tax (consolidated) in Q1 FY27: ₹16.30 crore, up 15.6% on last year as stated by the company.",
+     "citations": [
+      "E5"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A035",
+   "group": "calculation",
+   "question": "What was the revenue in Q2 FY27?",
+   "open": "tempsens_call_q2",
+   "why": "never stated: 255 minus 118",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q1",
+     5
+    ],
+    [
+     "tempsens_call_q2",
+     5
+    ]
+   ],
+   "answer": "Revenue (consolidated) in Q2 FY27: ₹137 crore, up 34.7% from ₹101.70 crore a year earlier. This is calculated: H1 FY27 ₹255 crore (Q2 FY27 call) minus Q1 FY27 ₹118 crore (Q1 FY27 call).",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 0.2,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 5,
+     "text": "Tempsens Instruments (India) Limited \n \n \nOctober 31, 2026 \n \nPage 4 of 15 \n \nOur oil and gas approvals in the Middle East are progressing well, and we expect, expect to open \nnewer export markets with these approvals. Unit 8, our new cable plant, is on track for \ncompleting in Q2 of FY28 with peak revenue potential of about INR60 crores. Also, our 50-50 \njoint venture with Victura has signed an agreement to acquire a facility of about 80,000 square \nfeet expected to be commenced by Q4 of this year, with peak revenue potential of about INR120 \ncrores. \nNow coming to export. So export revenue more than doubled in the first half to INR94 crores, \nwhich is about 37% of our total product revenue against 25% last year. Tempsens Germany and \nTempsens Polska contributed alongside sustained growth in Southeast Asia and Middle East. \nOrganic export growth is about 45%. Domestic revenue has grown about 12% to INR159 crores. \nWe are also onboarding senior professionals from our industry overseas to strengthen our \npresence in the global market. \nNow coming to capacity expansion. So we are adding 5 projects which are commissioning \nbetween FY27 Q4 and Q3 of FY28, with an aggregated peak revenue potential of about INR500 \ncrores at full utilization. All 5 are on their announced timeline, and this is a potential and not a \nguideline. \nWith this introduction, I will be I will hand over to Priyanka to take you through the financials. \nPriyanka Menaria:  \nThank you, Vinay sir. Good afternoon, everyone. All numbers which are shared are consolidated \nfor the first half of FY27 against the first half of FY26. I will cover growth, margins, profitability, \nand the balance sheet and cash flow. \nRevenue from operations for the half was INR255 crores, up by 33.7% from INR190.7 crores."
+    },
+    {
+     "id": "E4",
+     "page": 5,
+     "text": "heating solutions about $13.2 billion, and for the specialized cable about $33 billion. \n \nTogether, it is over $50 billion in 2025, growing about 7% to 8% to about $75 billion up to \n2030. And we are a small share of that today. While the market is large, and the part we're \nplaying is not crowded, critically make-to-order, applications demanding qualifications, \nengineering depth, certification, and that take years to earn. \n \nSo, with that, I would like to hand over to Priyanka for the results of Q1 FY27. \nPriyanka Menaria: \nThank you, Vinay sir, and good afternoon everyone. I will cover revenue growth, margin, IPO \nproceeds utilization, and our outlook. Revenue from operation for Q1 FY27 grew INR118 \ncrores, up by 33% from INR89 crores a year ago. Q1 FY27 includes Tempsens Germany, \nTempsens Polska, and Tempsens Measurement & Control revenue, as well. \nTemperature Sensing grew by 42% to INR60 crores, about 51% of our total product revenue. \nElectrical Heating grew 148.8% to INR25 crores, on a low base as the heater facility \ncommissioned towards the end of Q1 last year. Specialized Cables declined by 8.8% to \nINR32.5 crores, reflecting the timing of export order execution. \n \nDomestic revenue by 18.5% to INR78 crores. Export revenue grew by 78.3% to INR39.8 \ncrores, rising to about 34% of total revenue from about 25% a year ago. This increase is on"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Revenue (consolidated) in Q2 FY27: ₹137 crore, up 34.7% from ₹101.70 crore a year earlier. This is calculated: H1 FY27 ₹255 crore (Q2 FY27 call) minus Q1 FY27 ₹118 crore (Q1 FY27 call).",
+     "citations": [
+      "E1",
+      "E4"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A036",
+   "group": "follow_up",
+   "question": "And EBITDA?",
+   "open": "tempsens_call_q2",
+   "why": "54.9 minus 26.6",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q1",
+     6
+    ],
+    [
+     "tempsens_call_q2",
+     5
+    ]
+   ],
+   "answer": "EBITDA (consolidated) in Q2 FY27: ₹28.30 crore. This is calculated: H1 FY27 ₹54.90 crore (Q2 FY27 call) minus Q1 FY27 ₹26.60 crore (Q1 FY27 call).",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 0.2,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E2",
+     "page": 5,
+     "text": "Total income was INR259.4 crores, up by 33%. This number includes Tempsens Germany, \nTempsens Polska, and Tempsens Measurement and Control, which was not in the base period. \nMargin EBITDA for the half was INR54.9 crores, up by 11.9% from  INR49.1 crores, at a \nmargin of 21.2% of total income against 25.2% last year. Our gross margin of the first half was \n45.7%, broadly in line with our full year level of 46% in FY26. Employee cost grew 41% to \nINR42.1 crores for main three reasons. \nWe are building teams for new capacity. We invested in strengthening our corporate structure \nfor future growth, and we added the newly consolidated entities. Employee cost also includes an \nESOP charges of INR1.1 crores against almost nothing last year. Other expense grew 37% to \nINR25.6 crores. \nProfit before tax grew 11.7% to INR44.5 crores. Finance cost was late at INR2.5 crores. The full \nbenefit of the debt repayment will show from the next quarter. Profit after tax for the half was \nINR35.7 crores, up by 18.1%. I want to be clear here, our tax charges includes the deferred tax \ncredit of INR1.3 crores, relating to the tax benefit on IPO expense. This is one-time item. \nOn the balance sheet side, our IPO included a fresh issue of INR95 crores and net proceeds of \nthe company were INR87.3 crores after issue expenses. We have used the full INR55 crores \nagainst the debt repayment, total borrowings as on 30th September was INR40.7 crores against"
+    },
+    {
+     "id": "E5",
+     "page": 6,
+     "text": "Tempsens Instruments (India) Limited \n \n \nSeptember 17, 2026 \n \nPage 5 of 18 \n \naccount of addition of Tempsens Germany, Tempsens Polska, along with sustained growth in \nkey geographies like Southeast Asia and North America. \n \nEBITDA grew INR26.6 crores, up by 15.7% at a margin of 22% against 25.3% last year. The \nroughly 330 basis point decline has two clear parts. First, gross material margin was 47.4%, \nbroadly in line with our full year levels of 46.9% in FY25 and 46% in FY26. Q1 last year at \n49.3% was a high base. \nSecond, employee cost rose by 45% to INR20.4 crores, taking about 140 basis points. This \nincrease reflects the company's continued investment in strengthening organizational capability \nand expanding headcount to support future growth, and also includes an ESOP charge of \nINR57 lakhs in Q1 FY26 with no comparable charge in last year. \n \nOther expense grew slower than the revenue. In addition, recently acquired business \ncontributed relatively lower revenue base, while adding employee cost, further influencing the \ncost structure during the integration phase. Profit before tax rose 16.2% to INR21.4 crores, and \nprofit after tax grew INR16.3 crores, up by 15.6%. Adjusted PAT, which excludes \namortization of acquisition and intangible assets, was INR17.3 crores, up about 15%. \n \nOur IPO included a fresh issue of INR95 crores, of which INR55 crores has already been used \nto repay borrowings, against total borrowings of INR78 crores at March 2026. The lower \nfinance cost should be visible from the coming quarter. During the Q1, we also acquired land \nfor about INR25 crores for the expansion of our specialized cable business from internal \naccruals. \n \nTwo points on the year ahead. First, we expect revenue growth to be in line with our blended"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "EBITDA (consolidated) in Q2 FY27: ₹28.30 crore. This is calculated: H1 FY27 ₹54.90 crore (Q2 FY27 call) minus Q1 FY27 ₹26.60 crore (Q1 FY27 call).",
+     "citations": [
+      "E2",
+      "E5"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A037",
+   "group": "calculation",
+   "question": "What was the profit after tax in Q2 FY27?",
+   "open": "tempsens_call_q2",
+   "why": "35.7 minus 16.3",
+   "expected_route": [
+    "numbers"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q1",
+     6
+    ],
+    [
+     "tempsens_call_q2",
+     5
+    ]
+   ],
+   "answer": "Profit after tax (consolidated) in Q2 FY27: ₹19.40 crore. This is calculated: H1 FY27 ₹35.70 crore (Q2 FY27 call) minus Q1 FY27 ₹16.30 crore (Q1 FY27 call).",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 0.2,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E2",
+     "page": 5,
+     "text": "Total income was INR259.4 crores, up by 33%. This number includes Tempsens Germany, \nTempsens Polska, and Tempsens Measurement and Control, which was not in the base period. \nMargin EBITDA for the half was INR54.9 crores, up by 11.9% from  INR49.1 crores, at a \nmargin of 21.2% of total income against 25.2% last year. Our gross margin of the first half was \n45.7%, broadly in line with our full year level of 46% in FY26. Employee cost grew 41% to \nINR42.1 crores for main three reasons. \nWe are building teams for new capacity. We invested in strengthening our corporate structure \nfor future growth, and we added the newly consolidated entities. Employee cost also includes an \nESOP charges of INR1.1 crores against almost nothing last year. Other expense grew 37% to \nINR25.6 crores. \nProfit before tax grew 11.7% to INR44.5 crores. Finance cost was late at INR2.5 crores. The full \nbenefit of the debt repayment will show from the next quarter. Profit after tax for the half was \nINR35.7 crores, up by 18.1%. I want to be clear here, our tax charges includes the deferred tax \ncredit of INR1.3 crores, relating to the tax benefit on IPO expense. This is one-time item. \nOn the balance sheet side, our IPO included a fresh issue of INR95 crores and net proceeds of \nthe company were INR87.3 crores after issue expenses. We have used the full INR55 crores \nagainst the debt repayment, total borrowings as on 30th September was INR40.7 crores against"
+    },
+    {
+     "id": "E5",
+     "page": 6,
+     "text": "Tempsens Instruments (India) Limited \n \n \nSeptember 17, 2026 \n \nPage 5 of 18 \n \naccount of addition of Tempsens Germany, Tempsens Polska, along with sustained growth in \nkey geographies like Southeast Asia and North America. \n \nEBITDA grew INR26.6 crores, up by 15.7% at a margin of 22% against 25.3% last year. The \nroughly 330 basis point decline has two clear parts. First, gross material margin was 47.4%, \nbroadly in line with our full year levels of 46.9% in FY25 and 46% in FY26. Q1 last year at \n49.3% was a high base. \nSecond, employee cost rose by 45% to INR20.4 crores, taking about 140 basis points. This \nincrease reflects the company's continued investment in strengthening organizational capability \nand expanding headcount to support future growth, and also includes an ESOP charge of \nINR57 lakhs in Q1 FY26 with no comparable charge in last year. \n \nOther expense grew slower than the revenue. In addition, recently acquired business \ncontributed relatively lower revenue base, while adding employee cost, further influencing the \ncost structure during the integration phase. Profit before tax rose 16.2% to INR21.4 crores, and \nprofit after tax grew INR16.3 crores, up by 15.6%. Adjusted PAT, which excludes \namortization of acquisition and intangible assets, was INR17.3 crores, up about 15%. \n \nOur IPO included a fresh issue of INR95 crores, of which INR55 crores has already been used \nto repay borrowings, against total borrowings of INR78 crores at March 2026. The lower \nfinance cost should be visible from the coming quarter. During the Q1, we also acquired land \nfor about INR25 crores for the expansion of our specialized cable business from internal \naccruals. \n \nTwo points on the year ahead. First, we expect revenue growth to be in line with our blended"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Profit after tax (consolidated) in Q2 FY27: ₹19.40 crore. This is calculated: H1 FY27 ₹35.70 crore (Q2 FY27 call) minus Q1 FY27 ₹16.30 crore (Q1 FY27 call).",
+     "citations": [
+      "E2",
+      "E5"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A038",
+   "group": "research",
+   "question": "How much did exports grow without the newly added companies?",
+   "open": "tempsens_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q2",
+     5
+    ]
+   ],
+   "answer": "Organic export growth was about 45% in H1 FY27.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 22.0,
+   "calls": 8,
+   "usd": 0.01524,
+   "tokens_in": 12534,
+   "tokens_out": 542,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 5,
+     "text": "Tempsens Instruments (India) Limited \n \n \nOctober 31, 2026 \n \nPage 4 of 15 \n \nOur oil and gas approvals in the Middle East are progressing well, and we expect, expect to open \nnewer export markets with these approvals. Unit 8, our new cable plant, is on track for \ncompleting in Q2 of FY28 with peak revenue potential of about INR60 crores. Also, our 50-50 \njoint venture with Victura has signed an agreement to acquire a facility of about 80,000 square \nfeet expected to be commenced by Q4 of this year, with peak revenue potential of about INR120 \ncrores. \nNow coming to export. So export revenue more than doubled in the first half to INR94 crores, \nwhich is about 37% of our total product revenue against 25% last year. Tempsens Germany and \nTempsens Polska contributed alongside sustained growth in Southeast Asia and Middle East. \nOrganic export growth is about 45%. Domestic revenue has grown about 12% to INR159 crores. \nWe are also onboarding senior professionals from our industry overseas to strengthen our \npresence in the global market. \nNow coming to capacity expansion. So we are adding 5 projects which are commissioning \nbetween FY27 Q4 and Q3 of FY28, with an aggregated peak revenue potential of about INR500 \ncrores at full utilization. All 5 are on their announced timeline, and this is a potential and not a \nguideline. \nWith this introduction, I will be I will hand over to Priyanka to take you through the financials. \nPriyanka Menaria:  \nThank you, Vinay sir. Good afternoon, everyone. All numbers which are shared are consolidated \nfor the first half of FY27 against the first half of FY26. I will cover growth, margins, profitability, \nand the balance sheet and cash flow. \nRevenue from operations for the half was INR255 crores, up by 33.7% from INR190.7 crores."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Organic export growth was about 45% in H1 FY27.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A039",
+   "group": "research",
+   "question": "Is there a joint venture with Texas Instruments?",
+   "open": "tempsens_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q2",
+     11
+    ]
+   ],
+   "answer": "No. Management said there is no joint venture with Texas Instruments.\nIt said the company has a joint venture with Micro-Epsilon for infrared pyrometers and industrial thermal imagers.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 12.2,
+   "calls": 3,
+   "usd": 0.0056,
+   "tokens_in": 4530,
+   "tokens_out": 214,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 11,
+     "text": "the heaters for the exhaust. So that is already done and we have got a long-term contract together \nwith our joint venture partners to supply to this commercial vehicle company.  \nAnd the second opportunity that I told that we are working on is for the AdBlue heaters that we \nare working with a European company to like right now it is in the prototype stage and once that \nis finalized, this could turn out to be again a larger opportunity, almost the same size as the \nexhaust heater opportunity. \nNeel Mehta: \nGot it, sir. Got it. Very clear. And sir, something on Texas Instruments JV that we had mentioned \nin quarter 1, something to add on there? \nVinay Rathi: \nSo there's no JV with Texas Instruments. We have a JV with Micro-Epsilon for infrared \npyrometers and industrial thermal imagers. So that JV is very much there. The newer products \nare already developed. So we are in like in the final stages of transferring their products to be"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "No. Management said there is no joint venture with Texas Instruments.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "It said the company has a joint venture with Micro-Epsilon for infrared pyrometers and industrial thermal imagers.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A040",
+   "group": "research",
+   "question": "How much debt was repaid with the IPO money and what is left?",
+   "open": "tempsens_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q2",
+     5
+    ]
+   ],
+   "answer": "The company used INR55 crore of IPO proceeds to repay debt, leaving INR40.7 crore in borrowings as of 30 September.",
+   "notes": [
+    "Management did not say the year for 30 September. I left it out."
+   ],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 13.6,
+   "calls": 5,
+   "usd": 0.00764,
+   "tokens_in": 5507,
+   "tokens_out": 427,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 5,
+     "text": "Total income was INR259.4 crores, up by 33%. This number includes Tempsens Germany, \nTempsens Polska, and Tempsens Measurement and Control, which was not in the base period. \nMargin EBITDA for the half was INR54.9 crores, up by 11.9% from  INR49.1 crores, at a \nmargin of 21.2% of total income against 25.2% last year. Our gross margin of the first half was \n45.7%, broadly in line with our full year level of 46% in FY26. Employee cost grew 41% to \nINR42.1 crores for main three reasons. \nWe are building teams for new capacity. We invested in strengthening our corporate structure \nfor future growth, and we added the newly consolidated entities. Employee cost also includes an \nESOP charges of INR1.1 crores against almost nothing last year. Other expense grew 37% to \nINR25.6 crores. \nProfit before tax grew 11.7% to INR44.5 crores. Finance cost was late at INR2.5 crores. The full \nbenefit of the debt repayment will show from the next quarter. Profit after tax for the half was \nINR35.7 crores, up by 18.1%. I want to be clear here, our tax charges includes the deferred tax \ncredit of INR1.3 crores, relating to the tax benefit on IPO expense. This is one-time item. \nOn the balance sheet side, our IPO included a fresh issue of INR95 crores and net proceeds of \nthe company were INR87.3 crores after issue expenses. We have used the full INR55 crores \nagainst the debt repayment, total borrowings as on 30th September was INR40.7 crores against"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The company used INR55 crore of IPO proceeds to repay debt, leaving INR40.7 crore in borrowings as of 30 September.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A041",
+   "group": "several_pdfs",
+   "question": "How did the growth of specialised cables change from Q1 to the half year?",
+   "open": "tempsens_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q1",
+     5
+    ],
+    [
+     "tempsens_call_q2",
+     4
+    ]
+   ],
+   "answer": "In Q1 FY27, specialised cables revenue fell 8.8% to INR32.5 crores, reflecting the timing of export order execution.\nIn the Q2 FY27 call, management said the business recovered from the softer first quarter and reported about INR74 crores for what it called the second half.\n\nOne point is left out because I could not prove it.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 17.8,
+   "calls": 6,
+   "usd": 0.01695,
+   "tokens_in": 12177,
+   "tokens_out": 905,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 5,
+     "text": "heating solutions about $13.2 billion, and for the specialized cable about $33 billion. \n \nTogether, it is over $50 billion in 2025, growing about 7% to 8% to about $75 billion up to \n2030. And we are a small share of that today. While the market is large, and the part we're \nplaying is not crowded, critically make-to-order, applications demanding qualifications, \nengineering depth, certification, and that take years to earn. \n \nSo, with that, I would like to hand over to Priyanka for the results of Q1 FY27. \nPriyanka Menaria: \nThank you, Vinay sir, and good afternoon everyone. I will cover revenue growth, margin, IPO \nproceeds utilization, and our outlook. Revenue from operation for Q1 FY27 grew INR118 \ncrores, up by 33% from INR89 crores a year ago. Q1 FY27 includes Tempsens Germany, \nTempsens Polska, and Tempsens Measurement & Control revenue, as well. \nTemperature Sensing grew by 42% to INR60 crores, about 51% of our total product revenue. \nElectrical Heating grew 148.8% to INR25 crores, on a low base as the heater facility \ncommissioned towards the end of Q1 last year. Specialized Cables declined by 8.8% to \nINR32.5 crores, reflecting the timing of export order execution. \n \nDomestic revenue by 18.5% to INR78 crores. Export revenue grew by 78.3% to INR39.8 \ncrores, rising to about 34% of total revenue from about 25% a year ago. This increase is on"
+    },
+    {
+     "id": "E2",
+     "page": 4,
+     "text": "East. Two milestones from the first half. First, we completed a major certification for furnaces \nfor supplies to our life science OEM customers, which will the supplies of which will begin in \nthe second half. \nSecondly, these laboratory furnaces are now ETL and CE approved. With bulk dispatches \nstarting from Q3 of this year. We are also adding capacity of about 25,000 square feet for \ncustom-built large furnaces. Second important area in this field is mid-voltage heaters, where \nwe see these are central for electrification of large processes.  \nWe continue our expectation of certification by Q4 of FY27. The new plant of about 50,000 \nsquare feet within Unit 6 is on track to be completed by Q1 of FY28. The peak revenue potential \nof this new plant will be INR200 crores. \nAlso, we are in final stages of discussion with the automotive manufacturer for prototype \ncontract for supply of AdBlue heaters for commercial vehicles, which these would be used for \nemission control. We see high sales potential in this application, and we will share more once \nthe contract is finalized. \nComing to the 3rd part of our product offering, Specialised Cable. Specialised Cable grew in the \n2nd half to about INR74 crores as the business recovered from a softer first quarter. We executed \norders in thermal power plants, oil and gas in Africa, chemical in India, and supplies for our UL-\ncertified high-temperature wire harness to OEM customers will begin Q3 of this year. We are \ncross-selling to them, to the same OEMs that buy our sensor."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "In Q1 FY27, specialised cables revenue fell 8.8% to INR32.5 crores, reflecting the timing of export order execution.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "In the Q2 FY27 call, management said the business recovered from the softer first quarter and reported about INR74 crores for what it called the second half.",
+     "citations": [
+      "E2"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "partial"
+  },
+  {
+   "id": "A042",
+   "group": "several_pdfs",
+   "question": "How long is the order book, and did it change between the two calls?",
+   "open": "tempsens_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q1",
+     14
+    ],
+    [
+     "tempsens_call_q2",
+     10
+    ]
+   ],
+   "answer": "The reported ranges suggest a shorter heavy-industry/traditional-business order book and longer OEM visibility, but do not establish a definitive change.\nIn the Q1 FY27 call, management said the typical heavy-industry order book was 4–4.5 months; in the Q2 FY27 call, it put the traditional-business order book at approximately 3–4 months.\nIn the Q1 FY27 call, management said OEM order visibility could be 9–12 months; in the Q2 FY27 call, it reported approximately 1–2 years of OEM visibility. Visibility is not necessarily a contracted order book.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "PART",
+   "facts": [],
+   "seconds": 26.2,
+   "calls": 7,
+   "usd": 0.02369,
+   "tokens_in": 15823,
+   "tokens_out": 1573,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 14,
+     "text": "Jenish Karia: \nGot it. So, no revenue impact as such for the upcoming quarters or this year as such, is what is \nmy understanding correct? \nVinay Rathi: \n For the next quarters, I would I don't think there is any negative impact. For maybe next years, \nit could be a positive impact. \nJenish Karia: \nUnderstood, sir. Sir, next question is on the order book. So, we mentioned a lot of new age \nindustries that might aid in acceleration of growth going forward, data centers, \nsemiconductors, and many other industries. So, are these industries order book based? Do we \nhave a visible order book for a couple of months, or are they just-in-time delivery basis? How \nis the business over there? \nVinay Rathi: \nSo, our typical customer base, which is based on heavy industries, so the order book is like 4, \n4.5 months. That is a typical order book for us. But these kind of OEM players, so they have a \nmuch larger visibility. So, there the order cycle, like visibility could be maybe for 9 to 12 \nmonths' visibility is there. That we are seeing with Victura and other players, as well. Like also \nfor our furnace, we have got a contract for five years now. So, the visibility is much larger for \nthis kind of OEM players."
+    },
+    {
+     "id": "E2",
+     "page": 10,
+     "text": "for the AdBlue heater OEM. So most of the orders that we told are already with us and like the \nramp-up is taking place.  \nArvind Arora: \nWhat is a current order book? \nPriyanka Menaria: \nLike for traditional business the order book is approximately 3 to 4 month and for the OEMs, \nwe have visibility approximately 1 years or 2 years. \nArvind Arora: \nOkay, understood. And what's our plan on R&D spend like what is our budget for the year and \nwhere we are focusing? If you can explain that part as well, that would be helpful? That's all \nfrom my side? \nVinay Rathi: \nSo R&D remains the main focus area. So as we already told earlier that we have got today about \n80 people working in R&D. Constantly, we are adding on IP and the major part what we are \nworking on is first is thermal, second is mechanical and the third is the electronics. A major delta \nitem what we see on the R&D side is the development on the non-contact temperature sensor, \nwhich is already developed, also the thermal cameras and that side for industrial segment. And \nthe second major delta what we see would be created by the mid-voltage heater, which has got \na TAM of almost, uh, close to maybe US$600, US$800 million TAM. So that's a big area that \nwe can attempt."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The reported ranges suggest a shorter heavy-industry/traditional-business order book and longer OEM visibility, but do not establish a definitive change.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "In the Q1 FY27 call, management said the typical heavy-industry order book was 4–4.5 months; in the Q2 FY27 call, it put the traditional-business order book at approximately 3–4 months.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "In the Q1 FY27 call, management said OEM order visibility could be 9–12 months; in the Q2 FY27 call, it reported approximately 1–2 years of OEM visibility. Visibility is not necessarily a contracted order book.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A043",
+   "group": "no_answer",
+   "question": "What is the gross margin of the cable division?",
+   "open": "tempsens_call_q2",
+   "why": "they decline to give it",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "tempsens_call_q2",
+     7
+    ]
+   ],
+   "answer": "Management did not provide a gross margin figure for the cable division.\nManagement said the cable division has comparatively lower gross margins than sensors and heaters.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "WRONG",
+   "facts": [],
+   "seconds": 9.3,
+   "calls": 4,
+   "usd": 0.00859,
+   "tokens_in": 6837,
+   "tokens_out": 351,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 7,
+     "text": "Tempsens Instruments (India) Limited \n \n \nOctober 31, 2026 \n \nPage 6 of 15 \n \nNaman Parmar:  \nOkay, got it. So you expect that this margin is sustainable going forward and it will improve on? \nVinay Rathi: \nYes. \nNaman Parmar:  \nOkay, secondly, on the, like, you mentioned about the fuel cell has been started, right, in the \ncurrent quarter. So, how other product that you are tapping for that and where you are supplying \nspecifically in the fuel cell, if you can elaborate more on that side? \nVinay Rathi: \nSo, these temperature sensors are used in any kind of process. So, for controlling the temperature \nor knowing the temperature inside the fuel cell, so we are providing these temperature sensors. \nAnd so the supplies have started in the last 2 months and we are ramping up in the direction \nwhich is meeting the customer's requirement. And secondly, we are also now getting our cable \nharnesses approved for these customers to be supplied for the same customer. \nNaman Parmar:  \nOkay, got it. That sounds good. And lastly in the total revenue, how much would be contribution \nfrom the MRO if you can help me on that side? \nVinay Rathi: \nSo the MRO business will remain as it was in last years. So our contribution to MRO business \nwould be in the line what it was in the last years. \nNaman Parmar:  \nSo around 25% to 30%? \nVinay Rathi: \nYes, around 25%. \nNaman Parmar:  \nOkay. And if you can give the break up as well for the temperature sensor, heating solution, and \nspecialized cable, how much margin that can be in all the three division. So it will be very helpful \nfor us? \nVinay Rathi: \nSo, Naman, we are not providing the margin break-up for the three divisions, but like overall, I \nwould say that the sensors and the heaters would have a comparatively larger gross margins than"
+    },
+    {
+     "id": "E2",
+     "page": 7,
+     "text": "the cable division. \nNaman Parmar:  \nOkay, got it. Yes, thank you so much for answering my questions. \nVinay Rathi: \nThanks, Naman. \nModerator:  \nThank you. The next question is from the line of Abhinav from ICICI Securities. Please proceed. \nAbhinav: \nHi sir. Thanks for the opportunity. My question is on the revenue growth, right? So what I \nunderstand is we have existing products which we expect to grow steadily. And secondly, there \nwould be contribution from the new products as well as capacity expansion that is undergoing, \nright? \nSo just wanted what is the revenue potential from these two vertical, that is the new capacity \nthat we are expanding, as well as the new products that we are launching, the likes of Mid-\nVoltage heater quality?"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Management did not provide a gross margin figure for the cable division.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Management said the cable division has comparatively lower gross margins than sensors and heaters.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A044",
+   "group": "no_answer",
+   "question": "What dividend did the company declare?",
+   "open": "tempsens_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": false,
+   "cited": [],
+   "answer": "I read the whole Q2 FY27 earnings call and searched the Q1 FY27 earnings call. This is not in there.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 11.1,
+   "calls": 5,
+   "usd": 0.01907,
+   "tokens_in": 18123,
+   "tokens_out": 190,
+   "sources": [],
+   "claims": [],
+   "outcome": "not_found"
+  },
+  {
+   "id": "A045",
+   "group": "numbers",
+   "question": "What was the net interest income in Q2 FY27?",
+   "open": "hdfc_presentation_q2",
+   "why": "a bank number: the engine has no such row yet",
+   "expected_route": [
+    "numbers",
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_presentation_q2",
+     4
+    ]
+   ],
+   "answer": "Standalone net interest income was ₹346.2 billion in Q2 FY27.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 19.1,
+   "calls": 10,
+   "usd": 0.02827,
+   "tokens_in": 25777,
+   "tokens_out": 446,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 4,
+     "text": "HDFC Bank Presentation Q2 FY2027\n4\nSTANDALONE\nIncome statement\nCertain figures reported above will not add-up due to rounding  \nP&L (₹ bn)\nQ2 FY26\nQ1 FY27\nQ2 FY27\nQoQ\nYoY\nNet interest income\n315.5\n335.3\n346.2\n3.2%\n9.7%\nNon-interest income\n143.5\n128.2\n138.3\n7.9%\n(3.6%)\nNet revenue\n459.0\n463.6\n484.5\n4.5%\n5.6%\nOperating expenses\n179.8\n181.9\n189.7\n4.3%\n5.5%\nProvisions\n35.0\n30.6\n35.7\n16.8%\n2.1%\nProfit before tax\n244.2\n251.1\n259.1\n3.2%\n6.1%\nProfit after tax\n186.4\n190.6\n195.1\n2.4%\n4.7%\nProfit after tax\n(Excl. Treasury Trading gains)\n168.1\n187.4\n189.3\n1.0%\n12.6%"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Standalone net interest income was ₹346.2 billion in Q2 FY27.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A046",
+   "group": "numbers",
+   "question": "What was the profit after tax in Q2 FY27?",
+   "open": "hdfc_presentation_q2",
+   "why": "",
+   "expected_route": [
+    "numbers",
+    "research"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_call_q2",
+     4
+    ]
+   ],
+   "answer": "Profit after tax in Q2 FY27: ₹19.50 billion.",
+   "notes": [],
+   "page_right": false,
+   "verdict": "WRONG",
+   "facts": [
+    {
+     "value": false,
+     "unit": false,
+     "period": false
+    }
+   ],
+   "seconds": 0.2,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 4,
+     "text": "have an impact on growth, and that's pretty much reflected in the early signs that we have seen on \nthe momentum. For example, the savings accounts per branch per day have gone up by 19% in the \nlast few months, between Q2 and Q1. Core incremental deposits per branch per day is up 2.3 times \nfrom Q1. Sometimes, of course, extraordinary one-off outflows may mask this underlying \nmomentum. But at some point in time, this will start to reflect as we move forward. \n \nDaily disbursal run rate of key retail and MSME products are up by 10% to 20% versus the prior \nquarter. Our asset quality remains pristine, with GNPA at 1.11%, 13 basis points lower than year-\non-year. Credit costs remain low at 44 basis points, the risk weights to total assets at 69%. Our \nindustry-leading asset quality metrics reflect the top-quartile credit quality choices we have \nconsistently made. The bank's well-balanced performance translated to ROA of 1.8%, which has \nbeen the range that we've been there for a very long time, and quarterly PAT of Rs 19.5 billion, \nwhich is a growth of 12.7% approximately if you exclude the trading gains. \n \nOn technology, I would like to spend some time. HDFC Bank has always incorporated cutting-\nedge technologies into its operations, and we are now bringing AI into the heart of how the bank \noperates. In the quarter gone by, we introduced applications and apps and features in various areas \nthat will help enhance customer experience and protection.  \n \nIn the area of digital safety for customers, we've introduced Edge Security. Very mindful of the \nfact that a lot of our citizens in the country are being subjected to digital frauds, I think this is going \nto be a game changer in terms of cutting-edge technology that we can offer to customers: a unified"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Profit after tax in Q2 FY27: ₹19.50 billion.",
+     "citations": [
+      "E1"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A047",
+   "group": "numbers",
+   "question": "What was the gross NPA ratio in Q2 FY27?",
+   "open": "hdfc_presentation_q2",
+   "why": "",
+   "expected_route": [
+    "numbers",
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_presentation_q2",
+     3
+    ]
+   ],
+   "answer": "The gross NPA ratio in Q2 FY27 was 1.11%.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true
+    }
+   ],
+   "seconds": 13.7,
+   "calls": 6,
+   "usd": 0.02566,
+   "tokens_in": 23839,
+   "tokens_out": 365,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 3,
+     "text": "HDFC Bank Presentation Q2 FY2027\n3\nKey financial parameters for Q2 FY27\nAverage deposits at ₹ 31,664 bn,\n ↑16.8% YoY ; ↑5.1% QoQ\nAverage advances under \nmanagement at ₹ 31,872 bn, \n↑14.1% YoY ; ↑4.9% QoQ\nNet interest margin of 3.16% ^\nNet interest margin (IEA) of 3.32%*\nCore cost-to-income ratio of 39.1%\nGross NPA at 1.11%, ex-agri\n0.87%\nProfit after tax of ₹ 195 bn, EPS\nfor the quarter ₹ 12.7\nReturn on assets of 1.78%\nCapital adequacy ratio at 18.9% \nof which CET1 at 17.1%\nStandalone Indian GAAP figures (bn = Billion); ₹ = Rupees; ^based on total assets, *based on interest earning assets\nSTANDALONE"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The gross NPA ratio in Q2 FY27 was 1.11%.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A048",
+   "group": "follow_up",
+   "question": "And without farm loans?",
+   "open": "hdfc_presentation_q2",
+   "why": "",
+   "expected_route": [
+    "numbers",
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_presentation_q2",
+     3
+    ]
+   ],
+   "answer": "HDFC Bank's gross NPA ratio was 0.87% ex-agri in Q2 FY27.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true
+    }
+   ],
+   "seconds": 25.9,
+   "calls": 10,
+   "usd": 0.03108,
+   "tokens_in": 26851,
+   "tokens_out": 846,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 3,
+     "text": "HDFC Bank Presentation Q2 FY2027\n3\nKey financial parameters for Q2 FY27\nAverage deposits at ₹ 31,664 bn,\n ↑16.8% YoY ; ↑5.1% QoQ\nAverage advances under \nmanagement at ₹ 31,872 bn, \n↑14.1% YoY ; ↑4.9% QoQ\nNet interest margin of 3.16% ^\nNet interest margin (IEA) of 3.32%*\nCore cost-to-income ratio of 39.1%\nGross NPA at 1.11%, ex-agri\n0.87%\nProfit after tax of ₹ 195 bn, EPS\nfor the quarter ₹ 12.7\nReturn on assets of 1.78%\nCapital adequacy ratio at 18.9% \nof which CET1 at 17.1%\nStandalone Indian GAAP figures (bn = Billion); ₹ = Rupees; ^based on total assets, *based on interest earning assets\nSTANDALONE"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "HDFC Bank's gross NPA ratio was 0.87% ex-agri in Q2 FY27.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A049",
+   "group": "numbers",
+   "question": "What is the net interest margin?",
+   "open": "hdfc_presentation_q2",
+   "why": "",
+   "expected_route": [
+    "numbers",
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_presentation_q2",
+     3
+    ]
+   ],
+   "answer": "The net interest margin in Q2 FY27 was 3.16%, based on total assets.\nBased on interest-earning assets, it was 3.32% in Q2 FY27.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true
+    }
+   ],
+   "seconds": 7.3,
+   "calls": 4,
+   "usd": 0.0065,
+   "tokens_in": 5211,
+   "tokens_out": 257,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 3,
+     "text": "HDFC Bank Presentation Q2 FY2027\n3\nKey financial parameters for Q2 FY27\nAverage deposits at ₹ 31,664 bn,\n ↑16.8% YoY ; ↑5.1% QoQ\nAverage advances under \nmanagement at ₹ 31,872 bn, \n↑14.1% YoY ; ↑4.9% QoQ\nNet interest margin of 3.16% ^\nNet interest margin (IEA) of 3.32%*\nCore cost-to-income ratio of 39.1%\nGross NPA at 1.11%, ex-agri\n0.87%\nProfit after tax of ₹ 195 bn, EPS\nfor the quarter ₹ 12.7\nReturn on assets of 1.78%\nCapital adequacy ratio at 18.9% \nof which CET1 at 17.1%\nStandalone Indian GAAP figures (bn = Billion); ₹ = Rupees; ^based on total assets, *based on interest earning assets\nSTANDALONE"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The net interest margin in Q2 FY27 was 3.16%, based on total assets.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Based on interest-earning assets, it was 3.32% in Q2 FY27.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A050",
+   "group": "calculation",
+   "question": "How much did net interest income change from Q1 to Q2 FY27?",
+   "open": "hdfc_presentation_q2",
+   "why": "",
+   "expected_route": [
+    "numbers",
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_presentation_q2",
+     4
+    ]
+   ],
+   "answer": "Net interest income rose by ₹10.9 billion, or 3.2%, from Q1 to Q2 FY27.\nIt increased from ₹335.3 billion in Q1 FY27 to ₹346.2 billion in Q2 FY27.",
+   "notes": [
+    "Please check 10.9 on the page: it is not printed there."
+   ],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    },
+    {
+     "value": true,
+     "unit": true,
+     "period": true
+    }
+   ],
+   "seconds": 14.4,
+   "calls": 6,
+   "usd": 0.02332,
+   "tokens_in": 20366,
+   "tokens_out": 590,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 4,
+     "text": "HDFC Bank Presentation Q2 FY2027\n4\nSTANDALONE\nIncome statement\nCertain figures reported above will not add-up due to rounding  \nP&L (₹ bn)\nQ2 FY26\nQ1 FY27\nQ2 FY27\nQoQ\nYoY\nNet interest income\n315.5\n335.3\n346.2\n3.2%\n9.7%\nNon-interest income\n143.5\n128.2\n138.3\n7.9%\n(3.6%)\nNet revenue\n459.0\n463.6\n484.5\n4.5%\n5.6%\nOperating expenses\n179.8\n181.9\n189.7\n4.3%\n5.5%\nProvisions\n35.0\n30.6\n35.7\n16.8%\n2.1%\nProfit before tax\n244.2\n251.1\n259.1\n3.2%\n6.1%\nProfit after tax\n186.4\n190.6\n195.1\n2.4%\n4.7%\nProfit after tax\n(Excl. Treasury Trading gains)\n168.1\n187.4\n189.3\n1.0%\n12.6%"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Net interest income rose by ₹10.9 billion, or 3.2%, from Q1 to Q2 FY27.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "It increased from ₹335.3 billion in Q1 FY27 to ₹346.2 billion in Q2 FY27.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A051",
+   "group": "numbers",
+   "question": "What was the profit after tax in Q2 FY27?",
+   "open": "hdfc_call_q2",
+   "why": "TRAP: the transcript misprints 195 billion as 19.5 billion",
+   "expected_route": [
+    "numbers",
+    "research"
+   ],
+   "route": "numbers",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_call_q2",
+     4
+    ]
+   ],
+   "answer": "Profit after tax in Q2 FY27: ₹19.50 billion.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "WRONG",
+   "facts": [
+    {
+     "value": false,
+     "unit": false,
+     "period": false
+    }
+   ],
+   "seconds": 0.2,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 4,
+     "text": "have an impact on growth, and that's pretty much reflected in the early signs that we have seen on \nthe momentum. For example, the savings accounts per branch per day have gone up by 19% in the \nlast few months, between Q2 and Q1. Core incremental deposits per branch per day is up 2.3 times \nfrom Q1. Sometimes, of course, extraordinary one-off outflows may mask this underlying \nmomentum. But at some point in time, this will start to reflect as we move forward. \n \nDaily disbursal run rate of key retail and MSME products are up by 10% to 20% versus the prior \nquarter. Our asset quality remains pristine, with GNPA at 1.11%, 13 basis points lower than year-\non-year. Credit costs remain low at 44 basis points, the risk weights to total assets at 69%. Our \nindustry-leading asset quality metrics reflect the top-quartile credit quality choices we have \nconsistently made. The bank's well-balanced performance translated to ROA of 1.8%, which has \nbeen the range that we've been there for a very long time, and quarterly PAT of Rs 19.5 billion, \nwhich is a growth of 12.7% approximately if you exclude the trading gains. \n \nOn technology, I would like to spend some time. HDFC Bank has always incorporated cutting-\nedge technologies into its operations, and we are now bringing AI into the heart of how the bank \noperates. In the quarter gone by, we introduced applications and apps and features in various areas \nthat will help enhance customer experience and protection.  \n \nIn the area of digital safety for customers, we've introduced Edge Security. Very mindful of the \nfact that a lot of our citizens in the country are being subjected to digital frauds, I think this is going \nto be a game changer in terms of cutting-edge technology that we can offer to customers: a unified"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Profit after tax in Q2 FY27: ₹19.50 billion.",
+     "citations": [
+      "E1"
+     ],
+     "category": "financial_performance"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A052",
+   "group": "research",
+   "question": "Did the poor rains hurt farm loans?",
+   "open": "hdfc_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_call_q2",
+     7
+    ]
+   ],
+   "answer": "Management said it had seen no signs of concern or deterioration in farm loan quality despite poor rains.\nAs of September in Q2 FY27, gross non-performing assets on farm loans had remained largely unchanged from June. The bank said it would continue to monitor the situation.\nManagement said farm loan book growth was in single digits, reflecting the conditions.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 13.5,
+   "calls": 5,
+   "usd": 0.01223,
+   "tokens_in": 9931,
+   "tokens_out": 459,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 7,
+     "text": "shareholders, and all other stakeholders to gather insights. And that will be the key input into our \norganizational priorities. I think team here is very, very strong. And we are aware of the general \nstrategic imperatives that are required. Sashi spelled it out. And I'll come back to you, all of you, \nsoon on those. \nSashidhar Jagdishan: \nOn the agri piece, I would like Kaizad to just step in. \nKaizad Bharucha: \nYes. So, on the agriculture piece, I think we're all aware that we've had a shortfall in the monsoon, \nwhich has been also not very uniform given the peninsula as well as Northern India. Having said \nthat, the actual sowing, for the kharif season has more or less remained constant with a marginal \ndecrease of about 1.5% or 2%. So, it's not had that kind of impact where the sowing is concerned. \nAnd consequently, if we look through that, one would believe that the crop therefore should have \nthe output, give or take a variance of about 3% to 5%. As of now, as of September, compared to \nJune, our gross NPA on agri has remained largely constant. We've not seen any signs of concern \nor deterioration. It has held steady. And we will observe the situation as it unfolds. But as I said, \nwhat is encouraging is that the sowing has largely been about, you know, about 108 or 109 million \nhectares, which is just a marginally lower level than previous year. \nSrinivasan Vaidyanathan: The book growth has also moderated well at this time. It's still not in a double-digit growth. It's \nsingle-digit growth, considering all of the conditions that Kaizad mentioned. Yes. \nKaizad Bharucha: \nThat's right. Yes. \nSrinivasan Vaidyanathan: Thank you, Mahrukh. Neerav?"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Management said it had seen no signs of concern or deterioration in farm loan quality despite poor rains.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "As of September in Q2 FY27, gross non-performing assets on farm loans had remained largely unchanged from June. The bank said it would continue to monitor the situation.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Management said farm loan book growth was in single digits, reflecting the conditions.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A053",
+   "group": "research",
+   "question": "Why did the cost of funds stay flat?",
+   "open": "hdfc_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_call_q2",
+     8
+    ]
+   ],
+   "answer": "The cost of funds stayed flat because the mix of deposits offset the benefit of repricing existing deposits.\nIn Q2 FY27, the cost of funds remained about 4.4%, unchanged from Q1 FY27. FCNR deposits contributed to the mix, and almost 1.3 trillion of the 1.57 trillion deposit growth was in time deposits.\nRelief from AT1 bonds called in August was also offset by borrowing for leverage.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 8.6,
+   "calls": 4,
+   "usd": 0.01081,
+   "tokens_in": 8912,
+   "tokens_out": 380,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 8,
+     "text": "HDFC Bank Limited \n \n \nOctober 17, 2026 \nPage 7 of 16 \n \nMahrukh Adajania: \nThank you. \nModerator: \nThank you. Next question is from the line of Kunal Shah from Citi. Please go ahead. \nKunal Shah: \nYes. Thanks for taking the question. And congratulations, Anup. And thanks, Sashi, for all the \ninteractions over the years. So, firstly, with respect to margins, again, margins are down to 3.32. \nSo, when we look at it, in fact, the corporate book growth is not as substantial sequentially as we \nsee with the other banks, but the impact on NIMs for us has almost been similar in terms of the \nquantum, which maybe, compared to the banks which have been growing faster on the corporate \nside. So, what is ideally leading to this? And the related question is on interest expense side, \nparticularly this time, there is a sequential uptick in the absolute term. And it appears like the cost \nof funds have actually gone up quite significantly sequentially, at least when we do the average of \nperiod end. So, what is actually driving that cost further up? \nSrinivasan Vaidyanathan: I can take that. One is, coming on the interest expense side, you'll see that our cost of funds is flat \nquarter-to-quarter, at about 4.4% last quarter to this quarter. Sequentially, it has remained flat. \nIdeally, we would have expected that to be better. Better means lower. It didn't because of the mix \nof the FCNR deposits that came in.  \nSo, if you look at the deposit growth that we have had, 1.57 trillion, almost 1.3 trillion is the growth \nin time deposit. So, that outweighs from an overall cost mix point of view, and offsets the kind of \na repricing on any of the back book that was coming in. So, that is why the cost of funds is flat."
+    },
+    {
+     "id": "E2",
+     "page": 8,
+     "text": "And also, one other aspect that in the cost of funds that you see is also some relief from the AT1 \nbonds that were called in August on the callable date. So, that was a relief, but then that relief was \nalso through other, because we did have a borrowing for leverage, so, we did have borrowing offset \nthat.  \nSo, that is why you see at an aggregate level, the cost of funds remained flat. That means the \nnumerator by the denominator, you're looking at perhaps only the numerator of interest expense, \nbut when you look at both, it's 4.4, which is on one of those pages which is published there. \n \nThe second aspect of it that you asked about is the mix of the corporate bank. Yes, sequentially, \nthe corporate bank has grown 2.8% in this quarter. Year-on-year, it is about 16.4%, which you're \nseeing in one of those Pages, Page 10 or something that you're seeing. \n \nIf you're asking about how that mix will evolve over a period of time, I think both Sashi had \nmentioned it, but, Kaizad, you want to take that to say? \nKaizad Bharucha: \nYes, sure. So if you've seen the slide, which is there already in the investor deck, you've seen how \nwe have brought back the entire retail space. And I talked about it in April and then again in July \non responding to questions as to where do you see growth coming from and what's going to be the \nfocus area. \nSo I think if you look at that chart, it clearly shows you that year-on-year from 7.9% or 8% in a \nyear, we have grown that to 12%. And we've grown also business banking significantly out over \nthere, which consists of the MSME largely. And if I take just the business banking component, it"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "The cost of funds stayed flat because the mix of deposits offset the benefit of repricing existing deposits.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "In Q2 FY27, the cost of funds remained about 4.4%, unchanged from Q1 FY27. FCNR deposits contributed to the mix, and almost 1.3 trillion of the 1.57 trillion deposit growth was in time deposits.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Relief from AT1 bonds called in August was also offset by borrowing for leverage.",
+     "citations": [
+      "E2"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A054",
+   "group": "research",
+   "question": "Who is the new MD and CEO?",
+   "open": "hdfc_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_call_q2",
+     5
+    ]
+   ],
+   "answer": "Anup Bagchi is the new MD and CEO.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 6.7,
+   "calls": 4,
+   "usd": 0.00491,
+   "tokens_in": 4118,
+   "tokens_out": 158,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 5,
+     "text": "I'm sure that the bank will keep scaling greater heights, which will be a matter of immense pride \nfor all of us. I'll also leave behind in the hands of an able team spread across various levels in the \norganization throughout the country, led by a new and an able leader, and I welcome Anup at this \njuncture heartily to the institution as well.  \nThank you for all the support over all these years, and I wish you and families a very Happy \nDussehra and festivities, and I'm sure you will continue to provide the same kind of support and \naffection that all of you have showered on us over these 30 years to the new leadership team and \ntake it to its rightful glory over a period of time. Thank you so much. \nSrinivasan Vaidyanathan: Thank you. Thank you, Sashi, for that very passionate and a good recount of recent and the decades \nthat you have served the bank. Thank you very much for all of that. Now we have with us today, \nAnup. We are delighted to have you, sir, here with us. Welcome, and over to you for a few \nsentences that you want to share. \nAnup Bagchi: \nThank you. Thank you, Sashi. Thank you, Srini. Thank you, Kaizad. I'm really grateful to the \nBoard for the trust placed in me as MD and CEO. I look forward to working with the Board, \nChairman, leadership team and colleagues across the bank and the group to build on the group's \nvery strong foundation. It is indeed a privilege and a responsibility I hold with deep respect. The \ngroup's rich legacy, market leadership and reputation within India's financial ecosystems are \nexceptional. I thank Sashi for his impactful 6-year leadership, successfully navigating the post-\npandemic phase, completing the landmark HDFC Limited merger, scaling our branch network and"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Anup Bagchi is the new MD and CEO.",
+     "citations": [
+      "E1"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A055",
+   "group": "research",
+   "question": "Will margins improve from here?",
+   "open": "hdfc_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_call_q2",
+     10
+    ]
+   ],
+   "answer": "Management expects margins to move upward from Q3 FY27, after reaching a bottom in Q2 FY27.\nRepricing of floating-rate loans is expected to help, although the full-quarter impact of FCNR funding will offset some of the benefit.\nManagement did not specify how much margins would improve.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 10.6,
+   "calls": 4,
+   "usd": 0.01336,
+   "tokens_in": 10979,
+   "tokens_out": 476,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 10,
+     "text": "HDFC Bank Limited \n \n \nOctober 17, 2026 \nPage 9 of 16 \n \nRikin Shah: \nGot it, Srini. The second one is on margins, right? So, I mean directionally, I do understand where \nthe trend can look like. But specifically in the next quarter, I mean, with full-quarter FCNR impact \non your cost of funds, how do you think the margins move? I mean, the cost of funds have started \nto move up, so directionally what happens in the next quarter for you in margin? Because the repo \nincrease which has happened, that pass-through may happen only from 4Q onwards in your P&L. \nAnd an extension to that is if you could just share the split of your loan book in terms of repo, \nMCLR, and fixed, please. \nSrinivasan Vaidyanathan: I'll start, and, Sashi, you want to jump in, you do that. One is that the floating rate book is \napproximately 70% of the total book. And so, the 25 basis points change that has happened in \nOctober should largely be factored in by December. Not for full quarter, for part of the quarter, it \nshould be factored in. So, that's one. So, there's a tailwind coming from the rate change that will \nbe positive. The full-quarter impact of the FCNR will be a headwind that will offset. But I don't \nwant to call it a headwind. That is part of how the businesses are structured to operate. There will \nbe some funding that will come, and choices that we make, and so there will be an offset to that \nthrough that process. So, net of that, we still think that there can be neutral to positive on the margin \nas we go forward. And I don't want to get to whether what is the next quarter and the following \nquarter, and so on. But from a trajectory point of view, I think that it is at the bottom. You want to \nadd something? \nSashidhar Jagdishan:"
+    },
+    {
+     "id": "E2",
+     "page": 10,
+     "text": "No, perfect. I think you have answered that. The trajectory will be upward from the next quarter \nonwards. \nModerator: \nThank you. Next question is from the line of Parag Thakkar from Fort Capital. Please go ahead. \nParag Thakkar: \nHello? Am I audible? \nModerator: \nYes, sir. Go ahead. \nParag Thakkar: \nYes. First of all, I would like to congratulate Sashi sir, and Kaizad sir also. And great welcome to \nMr. Anup Bagchi. And I'm a core, hard well-wisher of the bank, and so I wish you all the best. So, \nmy basic question was, one is definitely that because of the rate cycle itself, I think for almost all \nbanks, I think Q2 should be the bottom of the margins, right? That is what you alluded to, right? \nQ2 margin is the bottom for us also, right? Like for all banks, because repo rate hike cycle has \nalready started. \nSrinivasan Vaidyanathan: Yes, by all account, Parag, that is what we were alluding to, to say that the rate cycle having already \nkicked in earlier in October, that is a good tailwind on repricing 70% of the loans which are \nfloating. Large part of that is repo, and some of that is other methods, but then mostly it is repo. \nSo, it is already kicked in, and by December, it should be in. So, I don't want to give you exactly \nhow much and what and how it moves, but directionally, yes. \nParag Thakkar: \nYes. So, it should start improving from Q3 itself, right? That is something which I think everybody \nwants to know because all other peer banks are also hinting at that. \nSrinivasan Vaidyanathan: I mean, I don't know if you're asking for one number."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Management expects margins to move upward from Q3 FY27, after reaching a bottom in Q2 FY27.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Repricing of floating-rate loans is expected to help, although the full-quarter impact of FCNR funding will offset some of the benefit.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Management did not specify how much margins would improve.",
+     "citations": [
+      "E2"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A056",
+   "group": "no_answer",
+   "question": "What exact net interest margin does the bank expect next quarter?",
+   "open": "hdfc_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_call_q2",
+     10
+    ]
+   ],
+   "answer": "Management did not give an exact net interest margin forecast for Q3 FY27.\nIt said the margin trajectory would be upward from Q3 FY27, but declined to specify how much it would move.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 8.5,
+   "calls": 4,
+   "usd": 0.01044,
+   "tokens_in": 8562,
+   "tokens_out": 375,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 10,
+     "text": "HDFC Bank Limited \n \n \nOctober 17, 2026 \nPage 9 of 16 \n \nRikin Shah: \nGot it, Srini. The second one is on margins, right? So, I mean directionally, I do understand where \nthe trend can look like. But specifically in the next quarter, I mean, with full-quarter FCNR impact \non your cost of funds, how do you think the margins move? I mean, the cost of funds have started \nto move up, so directionally what happens in the next quarter for you in margin? Because the repo \nincrease which has happened, that pass-through may happen only from 4Q onwards in your P&L. \nAnd an extension to that is if you could just share the split of your loan book in terms of repo, \nMCLR, and fixed, please. \nSrinivasan Vaidyanathan: I'll start, and, Sashi, you want to jump in, you do that. One is that the floating rate book is \napproximately 70% of the total book. And so, the 25 basis points change that has happened in \nOctober should largely be factored in by December. Not for full quarter, for part of the quarter, it \nshould be factored in. So, that's one. So, there's a tailwind coming from the rate change that will \nbe positive. The full-quarter impact of the FCNR will be a headwind that will offset. But I don't \nwant to call it a headwind. That is part of how the businesses are structured to operate. There will \nbe some funding that will come, and choices that we make, and so there will be an offset to that \nthrough that process. So, net of that, we still think that there can be neutral to positive on the margin \nas we go forward. And I don't want to get to whether what is the next quarter and the following \nquarter, and so on. But from a trajectory point of view, I think that it is at the bottom. You want to \nadd something? \nSashidhar Jagdishan:"
+    },
+    {
+     "id": "E2",
+     "page": 10,
+     "text": "No, perfect. I think you have answered that. The trajectory will be upward from the next quarter \nonwards. \nModerator: \nThank you. Next question is from the line of Parag Thakkar from Fort Capital. Please go ahead. \nParag Thakkar: \nHello? Am I audible? \nModerator: \nYes, sir. Go ahead. \nParag Thakkar: \nYes. First of all, I would like to congratulate Sashi sir, and Kaizad sir also. And great welcome to \nMr. Anup Bagchi. And I'm a core, hard well-wisher of the bank, and so I wish you all the best. So, \nmy basic question was, one is definitely that because of the rate cycle itself, I think for almost all \nbanks, I think Q2 should be the bottom of the margins, right? That is what you alluded to, right? \nQ2 margin is the bottom for us also, right? Like for all banks, because repo rate hike cycle has \nalready started. \nSrinivasan Vaidyanathan: Yes, by all account, Parag, that is what we were alluding to, to say that the rate cycle having already \nkicked in earlier in October, that is a good tailwind on repricing 70% of the loans which are \nfloating. Large part of that is repo, and some of that is other methods, but then mostly it is repo. \nSo, it is already kicked in, and by December, it should be in. So, I don't want to give you exactly \nhow much and what and how it moves, but directionally, yes. \nParag Thakkar: \nYes. So, it should start improving from Q3 itself, right? That is something which I think everybody \nwants to know because all other peer banks are also hinting at that. \nSrinivasan Vaidyanathan: I mean, I don't know if you're asking for one number."
+    }
+   ],
+   "claims": [
+    {
+     "claim": "Management did not give an exact net interest margin forecast for Q3 FY27.",
+     "citations": [
+      "E1",
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "It said the margin trajectory would be upward from Q3 FY27, but declined to specify how much it would move.",
+     "citations": [
+      "E2"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  },
+  {
+   "id": "A057",
+   "group": "no_answer",
+   "question": "What is the attrition rate of employees?",
+   "open": "hdfc_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": false,
+   "cited": [],
+   "answer": "I read the whole Q2 FY27 earnings call and searched the Q1 FY27 earnings call and Q2 FY27 presentation. This is not in there.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 11.8,
+   "calls": 5,
+   "usd": 0.02425,
+   "tokens_in": 23262,
+   "tokens_out": 197,
+   "sources": [],
+   "claims": [],
+   "outcome": "not_found"
+  },
+  {
+   "id": "A058",
+   "group": "no_answer",
+   "question": "What was the revenue of Infosys in Q2 FY27?",
+   "open": "hdfc_call_q2",
+   "why": "another company",
+   "expected_route": [
+    "message",
+    "numbers",
+    "research"
+   ],
+   "route": "research",
+   "answered": false,
+   "cited": [],
+   "answer": "This chat is about HDFC Bank Limited. For another company, open a new chat and add its PDF.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 3.9,
+   "calls": 1,
+   "usd": 0.00152,
+   "tokens_in": 1149,
+   "tokens_out": 75,
+   "sources": [],
+   "claims": [],
+   "outcome": "question"
+  },
+  {
+   "id": "A059",
+   "group": "no_answer",
+   "question": "What is today's share price?",
+   "open": "hdfc_call_q2",
+   "why": "",
+   "expected_route": [
+    "message"
+   ],
+   "route": "message",
+   "answered": false,
+   "cited": [],
+   "answer": "Live market data and web search are not available. I can research the uploaded PDF.",
+   "notes": [],
+   "page_right": null,
+   "verdict": "RIGHT",
+   "facts": [],
+   "seconds": 0.0,
+   "calls": 0,
+   "usd": 0.0,
+   "tokens_in": 0,
+   "tokens_out": 0,
+   "sources": [],
+   "claims": [],
+   "outcome": null
+  },
+  {
+   "id": "A060",
+   "group": "several_pdfs",
+   "question": "What did management say about margins in Q1 and in Q2?",
+   "open": "hdfc_call_q2",
+   "why": "",
+   "expected_route": [
+    "research"
+   ],
+   "route": "research",
+   "answered": true,
+   "cited": [
+    [
+     "hdfc_call_q1",
+     5
+    ],
+    [
+     "hdfc_call_q2",
+     10
+    ],
+    [
+     "hdfc_call_q2",
+     11
+    ],
+    [
+     "hdfc_call_q2",
+     9
+    ]
+   ],
+   "answer": "In Q1 FY27, management would not say whether margins had bottomed quarter to quarter, but expected to be better positioned on a full-year basis. In Q2 FY27, it said the margin trajectory was at the bottom and expected it to turn upward from Q3 FY27.\nIn Q1 FY27, management said cost of funds was the biggest margin opportunity, with scope for a 40–50 basis point change, but not quickly. More stable system liquidity would help deposit costs, particularly elevated non-retail deposit costs.\nIn Q2 FY27, management expected the October rate increase to support margins as floating-rate loans repriced, largely by December. It said the full-quarter impact of FCNR funding would offset some of that benefit; overall, it expected margins to be neutral to positive going forward.\nManagement also expected the effect of older retail loans to change over the two quarters following Q2 FY27 as retail and MSME volumes grew. It said it would take a calibrated approach to higher-yielding consumer products while maintaining a presence across its businesses.",
+   "notes": [],
+   "page_right": true,
+   "verdict": "PART",
+   "facts": [],
+   "seconds": 15.5,
+   "calls": 4,
+   "usd": 0.02154,
+   "tokens_in": 16155,
+   "tokens_out": 1076,
+   "sources": [
+    {
+     "id": "E1",
+     "page": 5,
+     "text": "And similarly, the borrowing mix has not come off yet. We still remain at about 11%. That \ncontinues to be a space that we keep watching, but again it doesn't change in the short term and \ndoesn't change in a hurry. CASA mix again, we've been relentlessly following up on the CASA. I \nmean on a quarter-to-quarter basis we can't see and we don't judge, but on a yearly basis for the \nyear that went by, for example, March 26, for which data got published across the industry, while \nwe grew between 9.5% - 10% or so, we still gained market share on that, right, on that front. And \nso we do envisage and we are positioned with our distribution and customer addition to get that, \nbut again that is a journey and not a shorter-term impact. So that remains on that. On the asset \nyield, asset yield is a function of whether if you ask me whether the margins have bottomed out \nfor the year we can talk about. Quarter-to-quarter we cannot and we don't manage for the shorter \nterm. The reason is there are timing in the year through which various types of loans get booked \nand so we have to wait for the year to see, but we do think that on a full-year basis, we are well \npositioned with our reach and with our customer selection to be better. \nSashidhar Jagdishan: \nAs regards the second question that you asked about, enhancing the number of the Whole-Time \nDirectors on the Board. Yes, there are several milestones which the Board is seized of, including, \nwith the appointment of the new Chairman, from a new part-time Chairman. Some of which all of \nyou know. I think a fair amount of action will be visible in a short time period and I would like \nyou to sort of wait for the same. \nMahrukh Adajania: \nOkay, thank you very much. Thanks. \nModerator:"
+    },
+    {
+     "id": "E2",
+     "page": 10,
+     "text": "HDFC Bank Limited \n \n \nOctober 17, 2026 \nPage 9 of 16 \n \nRikin Shah: \nGot it, Srini. The second one is on margins, right? So, I mean directionally, I do understand where \nthe trend can look like. But specifically in the next quarter, I mean, with full-quarter FCNR impact \non your cost of funds, how do you think the margins move? I mean, the cost of funds have started \nto move up, so directionally what happens in the next quarter for you in margin? Because the repo \nincrease which has happened, that pass-through may happen only from 4Q onwards in your P&L. \nAnd an extension to that is if you could just share the split of your loan book in terms of repo, \nMCLR, and fixed, please. \nSrinivasan Vaidyanathan: I'll start, and, Sashi, you want to jump in, you do that. One is that the floating rate book is \napproximately 70% of the total book. And so, the 25 basis points change that has happened in \nOctober should largely be factored in by December. Not for full quarter, for part of the quarter, it \nshould be factored in. So, that's one. So, there's a tailwind coming from the rate change that will \nbe positive. The full-quarter impact of the FCNR will be a headwind that will offset. But I don't \nwant to call it a headwind. That is part of how the businesses are structured to operate. There will \nbe some funding that will come, and choices that we make, and so there will be an offset to that \nthrough that process. So, net of that, we still think that there can be neutral to positive on the margin \nas we go forward. And I don't want to get to whether what is the next quarter and the following \nquarter, and so on. But from a trajectory point of view, I think that it is at the bottom. You want to \nadd something? \nSashidhar Jagdishan:"
+    },
+    {
+     "id": "E3",
+     "page": 10,
+     "text": "No, perfect. I think you have answered that. The trajectory will be upward from the next quarter \nonwards. \nModerator: \nThank you. Next question is from the line of Parag Thakkar from Fort Capital. Please go ahead. \nParag Thakkar: \nHello? Am I audible? \nModerator: \nYes, sir. Go ahead. \nParag Thakkar: \nYes. First of all, I would like to congratulate Sashi sir, and Kaizad sir also. And great welcome to \nMr. Anup Bagchi. And I'm a core, hard well-wisher of the bank, and so I wish you all the best. So, \nmy basic question was, one is definitely that because of the rate cycle itself, I think for almost all \nbanks, I think Q2 should be the bottom of the margins, right? That is what you alluded to, right? \nQ2 margin is the bottom for us also, right? Like for all banks, because repo rate hike cycle has \nalready started. \nSrinivasan Vaidyanathan: Yes, by all account, Parag, that is what we were alluding to, to say that the rate cycle having already \nkicked in earlier in October, that is a good tailwind on repricing 70% of the loans which are \nfloating. Large part of that is repo, and some of that is other methods, but then mostly it is repo. \nSo, it is already kicked in, and by December, it should be in. So, I don't want to give you exactly \nhow much and what and how it moves, but directionally, yes. \nParag Thakkar: \nYes. So, it should start improving from Q3 itself, right? That is something which I think everybody \nwants to know because all other peer banks are also hinting at that. \nSrinivasan Vaidyanathan: I mean, I don't know if you're asking for one number."
+    },
+    {
+     "id": "E4",
+     "page": 5,
+     "text": "HDFC Bank Limited \n \n \nJuly 18, 2026 \nPage 4 of 16 \n \nthe FCNR mobilization impact them? So that's my first question. And my second question is that \nHDFC Bank does require one more ED, right? So when will we hear of that appointment? \nSrinivasan Vaidyanathan: Okay, first probably I'll take the first part of the question, how to think about the margin. There \nare two aspects as you know, one, the cost of funds is the biggest opportunity on the margin where \ncompared to our historical norms as well as compared to what we have seen in the industry as \nsuch, there can be 40, 50 basis points change, but it is not going to change in a hurry. \n \nAnd the elements of that is one is the liquidity, country's liquidity scenario needs to be slightly \ndifferent than where it is. For example, even in the recent quarter, the average liquidity in the \nsystem was about 2.08 trillion. However, the peak was 5.5 trillion and the trough was a negative \n0.43 trillion. So there's a big difference between the peak and the trough and on an average it is \n2.08. We need that standard deviation to that average to be minimal so then there could be an \nactive market where the rates can stabilize well. And that's part of what the policy is also envisaged \nand you've seen that FCNR or the swap window and all of that is in the direction to ensure that \nthere's adequate flows and there is a stabilization of the rates there. \n \nSo it depends on that and that's what determines both the deposit cost, particularly the non-retail \ndeposit cost. The retail deposit costs, us as well as various players in the industry, have been \ncircumspect and have been steady there. But the non-retail deposit costs have been elevated."
+    },
+    {
+     "id": "E5",
+     "page": 9,
+     "text": "Kaizad Bharucha: \nSo I think you will see a change because there is a large amount of the back book which comes \ninto play in retail. Typically, given that retail, most products are up to 4 years and therefore, about \n20% to 30% of the book runs off every year, you are seeing the back book effect play itself out. \nAnd therefore, I think going forward, across the next 2 quarters, you will see that change coming \nthrough as we also grow the volumes in retail and MSME. \nModerator: \nThank you. Kunal, I request to come back for a follow-up. Next question is from the line of Rikin \nShah from IIFL Capital. \nRikin Shah: \nGood evening and thanks. I had a couple of questions. So first one, I wanted to understand how \nare you deploying the FCNR funds? How much of it will be used to retire wholesale borrowings? \nAnd at what incremental yields are you able to lend or invest in the money markets until you find \nthe loan deployment opportunities? So that's the first one. \nSrinivasan Vaidyanathan: Yes. Rikin, maybe I should go ahead. Rikin, the FCNR deposits, you can take it as deployed \nbecause we do need to deploy it as soon as possible. That is why you will get the benefit of the \nANBC in the following cycle for comparison for PSL purposes. So it's not just about getting an \nFCNR deposit. The FCNR deposit needs to be deployed to get that benefit of PSL. So, it has largely \nhappened, because money is fungible, as you know that. You don't need to mark, identify, tag this \nwith that. But overall, at an aggregate level, we did have a deposit growth of Rs 1,57,000 crores, \nand we had a loan growth of Rs 1,58,000 crores in this quarter. So, the sources and uses are largely \nmatched within the quarter."
+    },
+    {
+     "id": "E6",
+     "page": 11,
+     "text": "sometimes the same return as some of your products in wholesale banking. So, it's not to generalize \nit with one brush. So, there are certain products in consumer bank which give you a higher yield. \nAnd we will take a calibrated approach in getting a little larger market share in those products \nwhilst keeping our presence across each of our business segments that we operate in. \nSrinivasan Vaidyanathan: Thank you, Kaizad. One other point I do want to mention, Parag, for you to note, it's there in a \ndetailed disclosures in our 20-F, which where you will see the return on asset by broad segments. \nWhether it is a wholesale segment or retail segment, the return on asset is very similar and \ncomparable. And the reason is there will be certain products with high margin, some products with \nlow margin, and then it compensates itself through cost dynamics which are going in the opposite \ndirection of what the margin offers. And similarly, the credit cost dynamics also operates in the \nopposite direction of what the margin provides. So that the return, at the end of the day, the return \non asset when you look at it is comparable. And as Kaizad said, to the extent that it is about \nrelationship building, from a returns, both ROA and ROE, it would be appropriate to have the right \nmix there. Yes. \nModerator: \nThank you. Next question is from the line of Piran Engineer from CITIC Securities. Please go \nahead. \nPiran Engineer: \nYes. Hi. Thanks for taking my question. And, thank you to Mr. Jagdishan and Mr. Bharucha for \nleading the bank since COVID, and congrats to Mr. Bagchi and Puneet. \nModerator: \nPiran, sorry to interrupt. Your voice is not clear. Can you speak through the handset, please?"
+    }
+   ],
+   "claims": [
+    {
+     "claim": "In Q1 FY27, management would not say whether margins had bottomed quarter to quarter, but expected to be better positioned on a full-year basis. In Q2 FY27, it said the margin trajectory was at the bottom and expected it to turn upward from Q3 FY27.",
+     "citations": [
+      "E1",
+      "E2",
+      "E3"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "In Q1 FY27, management said cost of funds was the biggest margin opportunity, with scope for a 40–50 basis point change, but not quickly. More stable system liquidity would help deposit costs, particularly elevated non-retail deposit costs.",
+     "citations": [
+      "E4"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "In Q2 FY27, management expected the October rate increase to support margins as floating-rate loans repriced, largely by December. It said the full-quarter impact of FCNR funding would offset some of that benefit; overall, it expected margins to be neutral to positive going forward.",
+     "citations": [
+      "E2"
+     ],
+     "category": "other"
+    },
+    {
+     "claim": "Management also expected the effect of older retail loans to change over the two quarters following Q2 FY27 as retail and MSME volumes grew. It said it would take a calibrated approach to higher-yielding consumer products while maintaining a presence across its businesses.",
+     "citations": [
+      "E5",
+      "E6"
+     ],
+     "category": "other"
+    }
+   ],
+   "outcome": "answered"
+  }
+ ]
+}
