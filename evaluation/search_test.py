@@ -42,12 +42,12 @@ def orders(source, desk, question):
     import numpy as np
     from app.retrieval.service import financial_tokenize
     from research import research_graph as rg
-    from research.planner import THIS_ONE, engine, per_call_question
+    from research.planner import THIS_ONE, engine, filing_words, per_call_question
     phrase = " ".join(engine.tidy(THIS_ONE.sub(" ", per_call_question(question)[1].replace("in this call", " "))).split()) or question      # as in planner.interpret
-    both = source.rank(desk, [phrase])
+    both = source.rank(desk, [phrase, *filing_words(question)])
     v = np.asarray(desk.embed([phrase], "retrieval")[0], dtype="float32")
     word, meaning = source.service._bm25.get_scores(financial_tokenize(phrase)), source.service._vectors @ (v / np.linalg.norm(v))
-    read = source.pick(both, rg.topic(question), 10)
+    read = source.pick(both, rg.topic(" ".join([question, *filing_words(question)])), 10, question)
     return dict(words=[int(i) for i in np.argsort(-word, kind="stable")], meaning=[int(i) for i in np.argsort(-meaning, kind="stable")], both=both), read
 
 

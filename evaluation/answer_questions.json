@@ -595,7 +595,7 @@
   },
   "after": null,
   "refuse": false,
-  "why": "the report says 2,187 on p.29: 860 employees and 1,327 workers on p.31"
+  "why": "the report says 2,187 on p.29: 860 employees and 1,327 workers on p.31. Both are needed"
  },
  {
   "id": "A017",
@@ -873,7 +873,9 @@
   "say": [
    "(?:below|less than|under|lower than) 0\\.5"
   ],
-  "never": [],
+  "never": [
+   "(?:above|over|more than|higher than|greater than) 0\\.5"
+  ],
   "pages": {
    "imfa_rating": [
     4
@@ -1191,7 +1193,10 @@
   "say": [
    "\\bno (?:joint venture|JV)\\b|^no\\b"
   ],
-  "never": [],
+  "never": [
+   "^\\W*yes\\b",
+   "(?:there is|has|have) a (?:joint venture|JV) with Texas"
+  ],
   "pages": {
    "tempsens_call_q2": [
     11

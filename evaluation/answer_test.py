@@ -257,7 +257,7 @@ def report(rows):
     for g in [*dict.fromkeys(r["group"] for r in rows), None]:
         some = [r for r in rows if g in (None, r["group"])]
         print(f"{g or 'ALL':18}{len(some):10}" + "".join(f"{count(some, v):{w}}" for v, w in (("RIGHT", 8), ("PART", 7), ("SILENT", 8), ("WRONG", 7), ("ERROR", 7))))
-    low, high = metrics.interval([float(r["verdict"] == "RIGHT") for r in rows])
+    low, high = metrics.wilson(count(rows, "RIGHT"), len(rows))
     print(f"\nRight: {count(rows, 'RIGHT') / len(rows):.0%}, 95% range {low:.0%} to {high:.0%}")
     print("PART = something is right, but not everything that was needed. SILENT = no answer although the PDF has it. WRONG = the worst kind.")
     facts = [f for r in rows for f in r["facts"]]
@@ -296,7 +296,7 @@ def main():
         questions = [x for x in questions if x["id"] in only]
     from start.backend import paying_client
     from start.rehearsal import stop
-    print(f"{len(questions)} questions. This is a paid run. The first time {len(DOCUMENTS)} PDFs are summarised too. Expected: about $0.50 to $1.20 the first time, less later. It stops itself above ${MOST:.2f}.")
+    print(f"{len(questions)} questions. This is a paid run: about 1.5 cents for a question that needs research, nothing for a number question. PDFs without a summary are read first, about 5 to 10 cents each. It stops itself above ${MOST:.2f}.")
     if input("Type yes: ").strip().lower() != "yes":
         return
     app, rows = open_app(DOCUMENTS, paying_client(ROOT)), []

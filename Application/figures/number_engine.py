@@ -172,7 +172,10 @@ def understand(question, company="", frame=None):
         when = dict(when, periods=[tuple(p) for p in frame["periods"]])
     if not basis and frame and not re.search(r"\bwhat (?:was|is|were|are)\b", tidy(question)):      # a follow-up keeps talking about the same accounts
         basis = frame.get("basis")
-    return dict(metrics=metrics, basis=basis, growth=growth or when["last_year"], headline=headline, other_name=other_name, quote=bool(QUOTE.search(question)), **when)
+    # "And in the same quarter last year?" after a figure asks for that older figure. "Compare it with last year" asks for both
+    back = bool(frame) and when["last_year"] and not growth and bool(re.match(r"\W*(?:and|what about|how about)\b", tidy(question)))
+    when = dict(when, last_year=when["last_year"] and not back)
+    return dict(metrics=metrics, basis=basis, back=back, growth=growth or when["last_year"], headline=headline, other_name=other_name, quote=bool(QUOTE.search(question)), **when)
 
 
 def resolve(r, active, quarters):
@@ -196,6 +199,8 @@ def resolve(r, active, quarters):
         out = [active]
     if r["prev"] and len(set(out)) == 1 and out[0][0][0] == "Q":
         out = [before(out[0])] + (out if r["growth"] or r["periods"] else [])
+    if r.get("back"):
+        out = [(kind, year - 1) for kind, year in out]
     return sorted(set(out), key=order)
 
 
@@ -206,6 +211,10 @@ def exact(v):
 
 def same(a, b):
     return abs(a - b) <= max(abs(b) / 200, Decimal("0.011"))
+
+
+def at_page(f):
+    return f" (p. {f['page']})" if f.get("page") else ""
 
 
 def slip(a, b):
@@ -475,7 +484,7 @@ def answer(r, facts, active, quarters):
         gone = {(x["metric"], x["period"]) for x, _ in said}
         book.facts = [f for f in book.facts if f.get("spoken") or (f["metric"], f["period"]) not in gone]
     claims, rows, missing, notes = [], [], [], [f"You asked about {r['other_name']}. This is {'the revenue figure' if r['metrics'] != ['pat'] else 'the profit after tax'}."] if r.get("other_name") else []
-    notes += [f"This is what the {x['source']} says. The {f['source']} prints {show(f['value'], f['unit'])}{'' if f['basis'] == 'unspecified' else ' (' + f['basis'] + ')'}, so the spoken figure looks like a slip of the decimal point." for x, f in said]
+    notes += [f"This is what the {x['source']}{at_page(x)} says. The {f['source']} prints {show(f['value'], f['unit'])}{'' if f['basis'] == 'unspecified' else ' (' + f['basis'] + ')'}, so the two sources do not agree. The PDFs do not explain the difference." for x, f in said]
     for metric in r["metrics"]:
         bases = {r["basis"]} if r["basis"] else book.bases(metric, periods)
         known = sorted(b for b in bases if b != "unspecified")
@@ -511,7 +520,7 @@ def answer(r, facts, active, quarters):
             got = [(p, f) for p, f in zip(periods, cells) if f]
             notes += [f["note"] for _, f in got if f["note"]]
             for p, f in got:                         # a call that is wrong by a factor of ten is named, never shown as the answer
-                notes += [f"The {x['source']} says {show(x['value'], x['unit'])}, which looks like a slip of the decimal point. The {f['source']} prints {show(f['value'], f['unit'])}, so that is what you see."
+                notes += [f"The two sources do not agree: the {x['source']}{at_page(x)} says {show(x['value'], x['unit'])}, the {f['source']} prints {show(f['value'], f['unit'])}. You see the printed figure. The PDFs do not explain the difference."
                           for x in book.facts if x.get("spoken") and x["metric"] == metric and x["period"] == p and not f["how"] and slip(x, f)]
             hows = [(p, f["how"]) for p, f in got if f["how"]]
             if len(periods) == 1:

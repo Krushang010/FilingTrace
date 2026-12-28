@@ -114,6 +114,23 @@ def ebitda_proof(cites, snap, b, basis):
     return cites.find(snap, table["rows"][0]["pages"], 0, line)
 
 
+def swapped_headings(snapshot, m):
+    """The directors' report repeats the profit of the group and of the company side by side. If the audited group profit stands under the
+    heading of the other one, the reader must know. By code, free. -> a sentence, or "" """
+    other, want = {"consolidated": "standalone", "standalone": "consolidated"}.get(m["basis"]), [m["value"], m.get("prior")]
+    for c in snapshot["chunks"] if other and None not in want else ():
+        text = " ".join(c["text"].split())
+        heads = {b: text.lower().find(b) for b in (m["basis"], other)}
+        row = re.search(r"profit(?:/\(loss\))? after tax\s+((?:[\d,]+\.\d+\s+){3}[\d,]+\.\d+)", text, re.I)
+        if not row or min(heads.values()) < 0 or max(heads.values()) > row.start():
+            continue
+        v = [float(x.replace(",", "")) for x in row[1].split()]
+        side = {b: v[2 * n:2 * n + 2] for n, b in enumerate(sorted(heads, key=heads.get))}
+        if side[other] == want != side[m["basis"]]:
+            return f"The directors' table on p. {c['metadata'].get('page')} has the headings the other way round: it prints {side[m['basis']][0]:,.2f} as {m['basis']} and {m['value']:,.2f} as {other}. This is the figure of the audited {m['basis']} statement"
+    return ""
+
+
 def number_answer(research, store, chat, pkg, question, snapshot, asked, more=None):
     """Exact figures from every PDF of this company in the chat. Free when the PDFs were summarised before.
     more: summaries made a moment ago, not yet part of the chat. Then no call is ever paid here."""
@@ -136,7 +153,7 @@ def number_answer(research, store, chat, pkg, question, snapshot, asked, more=No
                     m = dict(m, conflict=". ".join(x for x in ((m.get("conflict") or "").rstrip("."), "The company measures it against total income, not against revenue") if x))
                 old = ids if "seen" in m else cites.find(snapshots[p], m["pages"], m["prior"], m.get("line")) if m.get("prior") is not None else []
                 facts.append(dict(metric=m["metric"], basis=m["basis"], period=when, value=m["value"], unit=m.get("unit") or "", prior=m["prior"] if old else None, prior_ids=old,
-                                  stated=m.get("yoy_pct"), source=source, quarter=quarter, ids=ids, special=special, sheet=bool(b and b.get("kind") == "results"), conflict=(m.get("conflict") or "").rstrip("."), rates=m.get("rates") or []))
+                                  stated=m.get("yoy_pct"), source=source, quarter=quarter, ids=ids, special=special, page=m["pages"][0], sheet=bool(b and b.get("kind") == "results"), conflict=(m.get("conflict") or "").rstrip("."), rates=m.get("rates") or []))
         for f in facts[start:]:
             f.update(spoken=p in calls, filed=bool(b and b.get("kind") in ("results", "annual_report")))
     unread, unseen, ebitda, own_way = {}, False, [], {}
@@ -159,11 +176,16 @@ def number_answer(research, store, chat, pkg, question, snapshot, asked, more=No
         elif b and snapshots.get(p) and company_key(snapshots[p]["document"].get("company")) == company_key(company):
             kind = "results PDF" if b.get("kind") == "results" else KINDS.get(snapshots[p]["document"].get("document_type"), "document")
             ebitda += [(e["basis"], engine.period(e["period"]), e["with"], e["without"], ebitda_proof(cites, snapshots[p], b, e["basis"])) for e in b.get("ebitda") or []]
-            for e in b.get("ebitda") or []:          # does the company print its EBITDA in the same PDF, and with or without other income?
-                for c in snapshots[p]["chunks"]:
-                    if "ebitda" in c["text"].lower() and {round(e["with"], 2), round(e["without"], 2)} & text_tools.numbers(c["text"]) == {round(e["without"], 2)} != {round(e["with"], 2)}:
-                        own_way.setdefault((e["basis"], engine.period(e["period"])), (p, c))
-            add(p, numbers_of(b, None, None), engine.period(b.get("period")), f"{b.get('period') or ''} {kind}".strip())
+            if b.get("ebitda"):                      # does the company print its EBITDA in the same PDF, and with or without other income?
+                named = [(c, text_tools.numbers(c["text"])) for c in snapshots[p]["chunks"] if "ebitda" in c["text"].lower()]
+                for e in b["ebitda"]:
+                    for c, printed in named:
+                        if {round(e["with"], 2), round(e["without"], 2)} & printed == {round(e["without"], 2)} != {round(e["with"], 2)}:
+                            own_way.setdefault((e["basis"], engine.period(e["period"])), (p, c))
+            found = numbers_of(b, None, None)
+            if b.get("kind") == "annual_report" and "pat" in asked["metrics"]:
+                found = [dict(m, conflict=swapped_headings(snapshots[p], m) or m.get("conflict")) if m["metric"] == "pat" else m for m in found]
+            add(p, found, engine.period(b.get("period")), f"{b.get('period') or ''} {kind}".strip())
             code_read(p, engine.period(b.get("period")), f"{b.get('period') or ''} {kind}".strip())
         else:
             unseen = True

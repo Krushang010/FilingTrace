@@ -18,6 +18,7 @@ GOOD = [("A001", "Profit after tax (consolidated) in Q2 FY27: ₹147.76 crore, u
         ("A013", "The audited consolidated statement gives a profit after tax of ₹424.72 crore for FY26.\nThe directors' table labels ₹424.36 crore as consolidated."), ("A013", "Consolidated profit after tax for the year ended 31 March 2026 was ₹424.72 crore."),
         ("A035", "Revenue (consolidated) in Q2 FY27: ₹137 crore. This is calculated: H1 FY27 ₹255 crore minus Q1 FY27 ₹118 crore."), ("A046", "Profit after tax (standalone) in Q2 FY27: ₹195.10 billion, up 4.7% from ₹186.40 billion a year earlier."),
         ("A046", "Net profit in Q2 FY27 was ₹19,510 crore."), ("A048", "The gross NPA ratio excluding farm loans was 0.87% in Q2 FY27."), ("A050", "Net interest income rose from ₹335.3 billion in Q1 FY27 to ₹346.2 billion in Q2 FY27."),
+        ("A002", "Profit after tax (consolidated) in Q2 FY26: ₹97.56 crore."), ("A029", "The rating could be upgraded if total debt to OPBDITA is less than 0.5 times on a sustained basis."), ("A039", "No. Management said there is no joint venture with Texas Instruments."),
         ("A026", "Management does not give any guidance on cost."), ("A042", "The order book was 4\u20134.5 months in Q1 and 3\u20134 months in Q2."), ("A016", "860 permanent employees and 1,327 permanent workers.")]
 BAD = [("A001", "Consolidated profit after tax in Q2 FY27 was a loss of ₹(147.76) crore.", "sign"), ("A001", "Consolidated profit before tax in Q2 FY27 was ₹147.76 crore.", "metric"), ("A001", "Standalone profit after tax in Q2 FY27 was ₹147.76 crore.", "basis"),
        ("A001", "Consolidated profit after tax in H1 FY27 was ₹147.76 crore.", "period"), ("A001", "Consolidated profit after tax in Q2 FY27 was ₹147.76 lakh.", "unit"), ("A002", "Profit after tax (consolidated) in Q2 FY27 was ₹97.56 crore.", "period"),
@@ -39,7 +40,7 @@ def main():
         check(verdict == "RIGHT", f"{i} right answer -> {verdict}: {text[:90]!r}")
     for i, text, why in BAD:
         verdict = a.grade(KEY[i], [text], "", "answered")[0]
-        check(verdict != "RIGHT", f"{i} bad answer ({why}) -> {verdict}: {text[:90]!r}")
+        check(verdict == "WRONG", f"{i} bad answer ({why}) -> {verdict}: {text[:90]!r}")
     check(a.price([dict(endpoint="llm", input_tokens=None, output_tokens=None)]) > 0, "a call without a token count is not free")
 
     from shared import spending_gate as g               # Windows can refuse to replace a file for a moment

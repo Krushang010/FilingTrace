@@ -203,7 +203,7 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
 
     def pick(asked):
         sources, others, how = choose(asked, books, pkg)
-        return sources, others, dict(how, broad=how["broad"] or bool(found.get("broad")))
+        return sources, others, dict(how, broad=how["broad"] or bool(found.get("broad")), also=found.get("also"))
     worker = rg.ResearchAgent(desk, research.app.resources.prompts, lambda asked: interpret(asked, plan.get("history") or (), chat, books, company, pkg, snapshot, desk, frame, found), pick)
     try:
         state = worker.run(AS_TABLE.sub("", question))

@@ -41,6 +41,9 @@ look_for   Only if something is missing: up to 2 short search phrases that could
 - Keep words such as about, expects, plans, if. A plan or a target is not a result.
 - Name the period of every figure and write it as Q2 FY27, not "this quarter".
 - Include a condition, deadline or denial that changes the answer.
+- If the documents count the same thing in more than one way (employees alone, or employees and workers together), give each
+  number with its own words.
+- A figure can stand next to a person's name while another passage says which post that person holds. Name both, cite both.
 - The reader sees the PDFs, not your input. Never mention passages, excerpts, evidence, context or a supplied text.
   Write "the Q2 FY27 call" or "management".
 - Answer in the language and the letters of the question. English gets English. Hindi in Latin letters ("kitna badha")
@@ -127,7 +130,7 @@ class Source:
             here = [i for i, p in enumerate(self.pieces) if p["metadata"].get("page") == t["page"]]
             self.where.append({i for i in here if any(m and m in solid[i] for m in marks)})
             self.opens.append(next((i for i in here if marks[0] and marks[0] in solid[i]), None))
-        self.service = None
+        self.service = self.joined = None
 
     def has(self, i, word):
         return any(w.startswith(word) for w in self.words[i])
@@ -183,8 +186,20 @@ class Source:
             out += [k for m in range(a, b + 1) for k in sorted(self.where[m])]
         return [k for k in dict.fromkeys(out) if k != i]
 
-    def pick(self, ranked, words, room):
-        """The best five, each finished if it was cut, then every other mention of the rare words."""
+    def exact(self, question):
+        """The pieces with two words of the question side by side, such as "permanent employees", if only a few have them. Free."""
+        low, out = tokens(question), []
+        if self.joined is None:
+            self.joined = [" " + " ".join(tokens(p["text"])) + " " for p in self.pieces]
+        for a, b in zip(low, low[1:]):
+            if a in STOP or b in STOP or min(len(a), len(b)) < 4 or a.isdigit() or b.isdigit():
+                continue
+            hits = [i for i, t in enumerate(self.joined) if f" {a} {b} " in t]
+            out += hits if len(hits) <= 6 else []
+        return out
+
+    def pick(self, ranked, words, room, question=""):
+        """The best five, each finished if it was cut, then every other mention of the rare words, then up to three pieces with the exact words."""
         rare, take = self.rare(words), []
 
         def add(pieces):
@@ -197,7 +212,8 @@ class Source:
             add(self.rest_of(i, rare or words[:3]))
         for i in sorted((i for i in range(len(self.pieces)) if any(self.has(i, w) for w in rare)), key=lambda i: (-sum(self.has(i, w) for w in rare), ranked.index(i) if i in ranked else 99)):
             add([i] + self.rest_of(i, rare))
-        return sorted(take)
+        more = [i for i in sorted(set(self.exact(question)), key=lambda i: ranked.index(i) if i in ranked else 99) if i not in take]
+        return sorted(take + more[:3])
 
     def text(self, i):
         """The piece as the model reads it: spaces cleaned, and every speaker marked as management or analyst."""
@@ -322,10 +338,11 @@ class ResearchAgent:
             elif whole:
                 pieces = list(range(len(x.pieces)))
             else:
-                pieces = x.pick(x.rank(self.desk, s["phrases"], self.how.get("basis")), words, 14 if self.how.get("broad") else 10 if len(self.sources) == 1 else 8)
+                pieces = x.pick(x.rank(self.desk, s["phrases"], self.how.get("basis")), words, 14 if self.how.get("broad") else 10 if len(self.sources) == 1 else 8, s["question"])
             chosen += [(x, i) for i in pieces]
         if whole:
             self.whole = list(self.sources)
+        chosen += [(x, i) for x, i in self.how.get("also") or () if (x, i) not in chosen]      # the page that says who holds the post
         chosen += [(x, i) for x, i in self.later_mentions(words) + self.newer_word(words) if (x, i) not in chosen]
         self.searched = list(self.sources)
         return dict(evidence=self.numbered(chosen), trace=["read_whole" if whole else "search"])

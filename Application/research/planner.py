@@ -157,6 +157,7 @@ def choose(question, books, pkg):
     named = [(last_call.get(p[0], p[0]), p[1]) for p in engine.resolve(dict(when, growth=True, each=None, prev=False, last_year=False), active.quarter, list(calls))] if when["periods"] else []
     named = [calls[p] for p in dict.fromkeys(named) if p in calls]
     kind = next((k for k, rx in NAMED.items() if re.search(rf"\b(?:in|from|per|to|does|did|of) (?:the |this |that |its |their )?(?:{rx})\b", question, re.I)), None)
+    same = [active] if named and active.quarter is None and engine.period(active.label) in {x.quarter for x in named} else []      # the open results or presentation of that same quarter
     picked = [active]
     if how["pages"]:
         pass
@@ -164,7 +165,7 @@ def choose(question, books, pkg):
         wanted = engine.resolve(dict(engine.take_periods(engine.tidy(span))[1], growth=True), active.quarter, list(calls))
         picked = [calls[p] for p in wanted if p in calls] or picked
     elif named:
-        picked = named
+        picked = named + same
     elif re.search(r"\b(?:all|every|both|these) (?:the |my |these |uploaded )*(?:documents?|docs|pdfs?|files)\b", question, re.I):
         picked = list(books)
     elif kind and kind != active.kind:
@@ -176,12 +177,49 @@ def choose(question, books, pkg):
     return picked, [x for x in reversed(books) if x not in picked], how
 
 
+# everyday words, and the words that Indian filings use for the same thing. General words only, never a name or a project
+FILING_WORDS = [(r"pay|salary|salaries|wages", "remuneration"), (r"rise|rose|raise|hike|go up|went up", "increase"), (r"staff|headcount", "employees"), (r"bad loans?", "NPA"), (r"gross NPAs?", "GNPA"),
+                (r"farm(?:ing)? loans?", "agri"), (r"farm(?:ing)?", "agriculture"), (r"(?:poor |weak |low )?rains?", "monsoon"), (r"capital spending", "capital expenditure"), (r"loan book", "advances"), (r"court (?:case|fight|battle)s?", "litigation")]
+
+
+def filing_words(question):
+    """The question once more in the words of a filing, as a second search phrase. [] if nothing changes. Free."""
+    other = question
+    for rx, word in FILING_WORDS:
+        other = re.sub(rf"\b(?:{rx})\b", word, other, flags=re.I)
+    return [other] if other != question else []
+
+
+POSTS = {"managing director": r"managing director|\bMD\b", "chief executive officer": r"chief executive(?: officer)?|\bCEO\b", "chief financial officer": r"chief financial officer|\bCFO\b", "company secretary": r"company secretary", "chairman": r"chair(?:man|person)"}
+
+
+def holder(question, source):
+    """"The pay of the managing director": a table often gives only the name. Code looks up who holds the post in this PDF. -> (name, piece) or None"""
+    post = next(((k, rx) for k, rx in POSTS.items() if re.search(rx, question, re.I)), None)
+    if not post or re.match(r"\W*(?:who|when)\b", question, re.I):      # "who is the CEO?" is a question about the post itself
+        return None
+    seen = {}
+    for i, p in enumerate(source.pieces):
+        for m in re.finditer(rf"\b(?:Mr|Mrs|Ms|Dr|Shri|Smt)\.?\s+([A-Z][a-z]+(?:\s[A-Z][a-z.]*){{1,3}})\s*(?:[,(\u2013-]\s*)?(?i:(?:the )?{post[0]})\b", " ".join(p["text"].split())):
+            seen.setdefault(m[1], []).append(i)
+    ranked = sorted(seen.items(), key=lambda x: -len(x[1]))
+    return (ranked[0][0], ranked[0][1][0]) if ranked and (len(ranked) == 1 or len(ranked[0][1]) > len(ranked[1][1])) else None      # two names equally often: do not guess
+
+
 def interpret(question, history, chat, books, company, pkg, snapshot, desk, frame, found):
     """A clear question costs nothing here. An unclear one goes to the app's planner, which may also name another engine."""
     bare = lambda x: " ".join(engine.tidy(THIS_ONE.sub(" ", per_call_question(x)[1].replace("in this call", " "))).split()) or x
     known = set().union(*(w for x in books for w in x.words))
     if "plan_q12" not in live.planner_home or is_clear(question, company, known, history):
-        return dict(question=question, phrases=[bare(question)])
+        source = next(x for x in books if x.package == pkg)
+        who = holder(question, source)
+        if who:
+            post = next(rx for rx in POSTS.values() if re.search(rx, question, re.I))
+            about = rg.topic(re.sub(post, " ", " ".join(filing_words(question) or [question]), flags=re.I))      # "remuneration", "increase"
+            both = [i for i, p in enumerate(source.pieces) if who[0] in " ".join(p["text"].split()) and about and all(source.has(i, w) for w in about)]
+            found["also"] = [(source, who[1])] + [(source, i) for i in both[:3] if i != who[1]]
+        named = re.sub(rf"(?:the )?(?:{post})", who[0], question, flags=re.I) if who else question
+        return dict(question=question, phrases=[bare(question)] + (filing_words(named) or ([named] if who else [])))
     extra = {}
 
     def generate(prompt, payload):
@@ -214,4 +252,4 @@ def interpret(question, history, chat, books, company, pkg, snapshot, desk, fram
         return dict(say, message="Ask me anything about the PDFs in this chat, for example why profit changed or what is new.")
     leans = bool(plan.get("context")) and bool(rg.REFERS.search(question)) or not is_clear(question, company, known, ())
     found["broad"] = extra.get("whole")
-    return dict(question=meant if leans else question, phrases=list(dict.fromkeys([bare(meant if leans else question)] + [r["query"] for r in p.get("requirements") or []]))[:4], planned=True)
+    return dict(question=meant if leans else question, phrases=list(dict.fromkeys([bare(meant if leans else question)] + [r["query"] for r in p.get("requirements") or []]))[:4] + filing_words(meant), planned=True)

@@ -27,3 +27,12 @@ def interval(values, rounds=2000):
     draw = random.Random(7)
     means = sorted(sum(draw.choices(values, k=len(values))) / len(values) for _ in range(rounds))
     return means[int(rounds * .025)], means[int(rounds * .975)]
+
+
+def wilson(right, count, z=1.96):
+    """The 95% range of a share. Honest for few questions too: 16 of 16 is 81% to 100%, not 100% to 100%."""
+    if not count:
+        return 0.0, 0.0
+    share, k = right / count, z * z / count
+    middle, half = (share + k / 2) / (1 + k), z / (1 + k) * (share * (1 - share) / count + k / count / 4) ** .5
+    return max(0.0, middle - half), min(1.0, middle + half)
