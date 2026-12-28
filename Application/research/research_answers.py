@@ -1,0 +1,314 @@
+"""Answers why, how and what questions: prepares the PDFs, runs the LangGraph agent, adds notes.
+
+In:  a question and the PDFs of a company
+Out: a checked answer with page links
+"""
+import logging
+import re
+import threading
+import traceback
+from pathlib import Path
+from types import SimpleNamespace
+
+from app import research_quality_v1 as core
+from app.research_report_backend_v2 import authorized_pdf
+
+from figures import number_engine as engine
+from figures.number_answers import Cites
+from reading import pdf_reader
+from research import research_graph as rg
+from research.planner import AS_TABLE, choose, interpret, same_source
+from shared import checks, live, text_tools
+from shared.budget import NeedCalls, PER_QUESTION, calls_left, patient
+from shared.chat_pdfs import KINDS, same_company, saved_summaries
+from summaries import company_brief
+
+LOG = logging.getLogger(__name__)
+OUR_FILES = {p.name for p in Path(__file__).resolve().parent.parent.rglob("*.py")}
+QUARTER_END = {"Q1": "{y0}-06-30", "Q2": "{y0}-09-30", "Q3": "{y0}-12-31", "Q4": "{y1}-03-31"}
+EMBED = 256                                          # pieces of about 500 tokens. One request may hold 300,000 tokens
+
+
+class Desk:
+    """The model calls of one question. All go through the app's own spending gate, its one retry, and its usage records."""
+
+    def __init__(self, research, chat):
+        from app.generation.cached_embeddings import CachedEmbeddingService
+        from app.resilience import RequestRetryProvider
+        self.app, self.lines, self.stages, self.lock = research.app, [], [], threading.Lock()
+        self.provider, self.settings = self.app._provider_factory(), self.app.resources.settings
+        self.transport = RequestRetryProvider(self.provider, wait=self.app._retry_wait)
+        self.cached = CachedEmbeddingService(self.transport, self.settings, research._cache(chat))
+        self.cached.batch_size = EMBED                # the API takes far more than 64 pieces at once: 10 calls become 3
+
+    def embed(self, texts, stage):
+        texts = list(texts)
+        new = sum(self.cached.cache.get(t) is None for t in texts) if len(texts) > 64 else 0
+        batches, left = -(-new // EMBED), calls_left(self.app)
+        if new > EMBED and left < batches + 6:          # a long PDF is prepared for search once. Say so before anything is spent
+            raise NeedCalls(f"This PDF is long. Preparing it for search takes {batches} small calls once (about 1 cent), and {left} calls are approved.")
+        return self.cached.embed(texts, stage=stage)
+
+    def embedded(self, pieces):
+        """Is this PDF ready to be searched, or small enough to be prepared with one cheap call?"""
+        return sum(self.cached.cache.get(p["text"]) is None for p in pieces) <= 64
+
+    def ask(self, prompt, payload, stage, valid=None, effort=None):
+        """One JSON answer. A reply in the wrong shape is asked for once more."""
+        from app.generation.gateway import ModelGateway
+        from app.resilience import RequestRetryProvider
+        for last in (False, True):
+            transport = RequestRetryProvider(self.provider, wait=self.app._retry_wait)      # one line per call, so two checks can run side by side
+            create = patient(transport.responses.create)
+            gateway = ModelGateway(SimpleNamespace(responses=SimpleNamespace(create=(lambda **kw: create(**kw, reasoning={"effort": effort})) if effort else create)), self.settings)
+            with self.lock:
+                self.lines.append((gateway, transport))
+                self.stages.append(stage)
+            try:
+                answer = gateway.call_json(prompt, payload, stage=stage)[0]
+                if valid and not valid(answer):
+                    raise ValueError("The model's reply had the wrong shape.")
+                return answer
+            except ValueError:
+                if last:
+                    raise
+
+    def steps(self):
+        """What the calls were for, in plain words. Shown under the answer."""
+        names, out = dict(conversation_semantic="rewrite", answer_generation="write", claim_verification="check", claim_correction="repair"), {}
+        n = self.app._execution_telemetry(SimpleNamespace(gateway=self.cached.gateway), self.transport)["total_attempts"] if self.cached.gateway.telemetry() else 0
+        if n:
+            out["search"] = n
+        for stage in self.stages:
+            out[names.get(stage, stage)] = out.get(names.get(stage, stage), 0) + 1
+        return out
+
+    def account(self):
+        out = dict(llm_tokens=0, embedding_tokens=0, provider_attempts=0, unknown_usage_attempts=0)
+        for gateway, transport in [(self.cached.gateway, self.transport)] + self.lines:
+            if not gateway.telemetry():
+                continue
+            t = self.app._execution_telemetry(SimpleNamespace(gateway=gateway), transport)
+            out["provider_attempts"] += t["total_attempts"]
+            out["unknown_usage_attempts"] += t["unknown_usage_attempts"]
+            out["llm_tokens"] += t["known_llm_tokens"]
+            out["embedding_tokens"] += t["known_embedding_tokens"]
+            if not t["unknown_usage_attempts"]:
+                self.app._validate_accounting(dict(llm_tokens=t["known_llm_tokens"], embedding_tokens=t["known_embedding_tokens"]), t)
+        if out["unknown_usage_attempts"]:
+            out.update(llm_tokens=None, embedding_tokens=None)
+        return out
+
+
+class NeedSummary(Exception):
+    """A scanned results PDF must be read from its pictures once, before questions about it can be trusted."""
+
+
+def langgraph(research, store, chat, pkg, question, snapshot, plan=None, view=None):
+    """One question, one PDF, in the user's own words, through the verified LangGraph path."""
+    left = calls_left(research.app)
+    if left < PER_QUESTION:
+        r = core.cited_response(snapshot, question, [], [])
+        r.update(final_action="execution_failed", verification_status="not_completed", failure_code="NeedApprovedCalls",
+                 message=f"This question can use up to {PER_QUESTION} model calls and {left} are approved. Nothing was spent. Type 60 in the black window of the app and press Enter, then ask again.")
+        return r
+    asked, question = question, AS_TABLE.sub("", question)      # its planner refuses "in a table", so ask for the content
+    if asked != question or not (plan or {}).get("validated_q1_v2"):
+        plan = dict(action="retrieve", question=question, validated_q1_v2=True, _legacy=dict(action="retrieve", question=question))
+    r = live.prior(research, store, chat, pkg, same_source(question, snapshot["document"].get("document_type") or "unknown"), plan, view, snapshot)
+    r.update(answered_by="langgraph", question=asked) if "question" in r else r.update(answered_by="langgraph")
+    if r.get("final_action") == "execution_failed" and calls_left(research.app) < 1:
+        r.update(failure_code="NeedApprovedCalls", message="The approved model calls ran out before this answer was finished. Type 60 in the black window of the app and press Enter, then ask again.")
+    return r
+
+
+def shelf(research, chat, company, pkg, snapshot):
+    """Every readable PDF of this company in the chat, as the research agent sees it."""
+    from app.report_dialogue_final import company_key
+    saved, mine, out = store_of(chat), company_key(company), []
+    read = {p: b.get("period") or "" for p, b in saved_summaries(saved["history"]).items()}
+    for d in saved["documents"]:
+        p = d.get("package_sha256")
+        if d.get("research_ready") is not True or not p:
+            continue
+        try:
+            snap = snapshot if p == pkg else research.evidence.load(chat, p)
+            other, kind = company_key(snap["document"].get("company")), snap["document"].get("document_type")
+            if not same_company(other, mine) or not snap["chunks"]:
+                continue
+            call, b = None, saved_summaries(saved["history"]).get(p) or {}
+            if b.get("read_texts"):              # a scan that was read from its pictures: search that, never the machine text
+                kind, snap = "quarterly_results", from_pictures(snap, b["read_texts"])
+            elif kind not in ("earnings_transcript", "annual_report", "investor_presentation", "rating_update") and scanned_results(research, chat, snap):
+                if p == pkg:
+                    raise NeedSummary()
+                continue
+            if kind in (None, "earnings_transcript"):
+                try:
+                    call = pdf_reader.read_call(authorized_pdf(research, chat, snap))
+                except Exception:                # not a call after all, or a layout nobody knows
+                    LOG.info("A PDF in this chat could not be read as a call")
+            if call:
+                n, y = engine.period(call["quarter"])
+                out.append(rg.Source(p, f"{call['quarter']} earnings call", snap, call["passages"].values(), (n, y), QUARTER_END[n].format(y0=1999 + y, y1=2000 + y), "earnings_transcript", pdf_reader.call_day(call["passages"], call["quarter"], call.get("front") or "") or company_brief.doc_day("call", dict(quarter=call["quarter"]))[0]))
+            else:
+                out.append(rg.Source(p, f"{read.get(p, '')} {KINDS.get(kind, 'document')}".strip(), snap, kind=kind or "document", day=company_brief.doc_day(b.get("kind") or "document", b)[0] if b else None))
+        except Exception as error:
+            if p == pkg:
+                raise
+            LOG.info("A PDF in this chat was skipped: %s", type(error).__name__)
+    return out
+
+
+def from_pictures(snap, texts):
+    chunks, done = [], set()
+    for c in snap["chunks"]:
+        n = str(c["metadata"].get("page"))
+        if n not in texts:
+            chunks.append(c)
+        elif n not in done and texts[n].strip():
+            done.add(n)
+            parts = [texts[n][i:i + 3000] for i in range(0, len(texts[n]), 3000)]
+            chunks += [dict(c, chunk_id=f"{c['chunk_id']}#picture{i}", text=x) for i, x in enumerate(parts)]
+    return dict(snap, chunks=chunks)
+
+
+def scanned_results(research, chat, snap):
+    try:
+        d = pdf_reader.read_doc(authorized_pdf(research, chat, snap))
+        return d["kind"] == "results" and bool(d.get("scans"))
+    except Exception:
+        return False
+
+
+def store_of(chat):
+    return live.q.store.load(chat)
+
+
+def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
+    """The research agent: one answer from one or several PDFs, every claim checked."""
+    left = calls_left(research.app)
+    if left < PER_QUESTION:
+        r = core.cited_response(snapshot, question, [], [])
+        r.update(final_action="execution_failed", verification_status="not_completed", failure_code="NeedApprovedCalls",
+                 message=f"This question can use up to {PER_QUESTION} model calls and {left} are approved. Nothing was spent. Type 60 in the black window of the app and press Enter, then ask again.")
+        return r
+    company, desk = snapshot["document"].get("company"), Desk(research, chat)
+    try:
+        books = shelf(research, chat, company, pkg, snapshot)
+    except NeedSummary:
+        r = core.cited_response(snapshot, question, [], [])
+        r.update(final_action="clarification_response", message="This results PDF is a scan, and its hidden text has wrong numbers. Ask me to summarise it first. Then its pages are read as pictures, the numbers are checked, and your questions can be answered. Nothing was spent.")
+        return r
+
+    def pick(asked):
+        sources, others, how = choose(asked, books, pkg)
+        return sources, others, dict(how, broad=how["broad"] or bool(found.get("broad")))
+    worker = rg.ResearchAgent(desk, research.app.resources.prompts, lambda asked: interpret(asked, plan.get("history") or (), chat, books, company, pkg, snapshot, desk, frame, found), pick)
+    try:
+        state = worker.run(AS_TABLE.sub("", question))
+    except NeedCalls:
+        raise
+    except Exception as error:
+        at = [f" at {Path(f.filename).name}:{f.lineno}" for f in traceback.extract_tb(error.__traceback__) if Path(f.filename).name in (OUR_FILES)][-1:]
+        broke = f"{type(error).__name__}: {error}"[:200] + "".join(at)
+        LOG.warning("The research agent stopped: %s", broke)
+        r = core.cited_response(snapshot, question, [], [])
+        spent = desk.account()
+        if isinstance(error, (ValueError, KeyError, TypeError, IndexError, AttributeError, AssertionError, ImportError)) and calls_left(research.app) >= PER_QUESTION:
+            r = langgraph(research, live.q.store, chat, pkg, question, snapshot)      # my fault, not the connection: the older LangGraph answers
+            r["integration_diagnostics"] = dict(r.get("integration_diagnostics") or {}, fell_back=broke)
+            return live.q.dialogue.add_usage(r, spent)
+        r.update(spent, final_action="execution_failed", verification_status="not_completed", answered_by="langgraph", integration_diagnostics=dict(engine="research_graph_v1", error_type=broke))
+        if calls_left(research.app) < 1:
+            r.update(failure_code="NeedApprovedCalls", message="The approved model calls ran out before this answer was finished. Type 60 in the black window of the app and press Enter, then ask again.")
+        else:
+            r["message"] = "Something went wrong on my side, such as a dropped connection. It was not your question. Nothing is lost, please ask again."
+        return r
+    found["handoff"], plan["question"] = state.get("handoff"), state.get("question") or question
+    about = dict(engine="research_graph_v1", trace=state["trace"], resolved_question=state.get("question"), planner_error=found.get("planner_error"), pieces=len(state.get("evidence") or []),
+                 read_whole=[x.label for x in worker.whole], searched=list(dict.fromkeys(x.label for x in worker.searched)), left_out=len(state["flagged"]))
+    if state.get("message") or state.get("handoff"):
+        r = core.cited_response(snapshot, question, [], [])
+        r.update(desk.account(), final_action="clarification_response", answered_by="langgraph", message=state.get("message") or "", integration_diagnostics=about)
+        return r
+    at, cites, claims = {e["id"]: e for e in state["evidence"]}, Cites(), []
+    mark = lambda i: cites.add(at[i]["source"].pieces[at[i]["piece"]], at[i]["source"].package)
+    dates = []
+    for c in state["proven"]:
+        c = dict(c, claim=only_printed_years(c["claim"], [at[i]["source"].pieces[at[i]["piece"]] for i in c["citations"]], at[c["citations"][0]]["source"], dates))
+        claims.append(dict(claim=c["claim"], citations=[mark(i) for i in c["citations"]], category="other"))
+    gaps = rg.difference_notes(state) if claims else []
+    for g in gaps:
+        for side in g["sides"]:
+            side["id"] = mark(side["id"])
+    missing = state["draft"]["missing"] + (["One point is left out because I could not prove it."] if state["flagged"] and claims else [])
+    r = core.cited_response(snapshot, question, cites.evidence, claims, missing, verification="synthesis_claims_verified")
+    extra = [e for e in cites.evidence if e["evidence_id"] not in {x["evidence_id"] for x in r["evidence"]}] if claims else []
+    r["evidence"] += extra                       # the pages behind a difference are shown too
+    r.update(desk.account(), cache={}, answered_by="langgraph", call_steps=desk.steps(), differences=gaps, integration_diagnostics=about,
+             evidence_packages={e["evidence_id"]: cites.package[e["evidence_id"]] for e in r["evidence"]}, number_notes=said_by(claims, r["evidence"], cites.package, books) + list(dict.fromkeys(dates if claims else [])))
+    r["answer_packages"] = list(dict.fromkeys(r["evidence_packages"].values())) or [x.package for x in worker.sources]
+    if worker.how.get("count") and claims:
+        r["number_notes"].append("The order is my judgement. Management did not rank these.")
+        r["ranked"] = True
+    if not claims:
+        r.update(message=nothing(state, worker, books), outcome="not_proven" if state["flagged"] or state["draft"]["claims"] else "not_found")
+    if found.get("spent"):
+        live.q.dialogue.add_usage(r, found["spent"])
+    return r
+
+
+def only_printed_years(claim, pieces, source, notes):
+    """Management said "19th of January", the model wrote "January 19, 2027". The answer keeps what is printed; the year moves to a note."""
+    pages = {p["metadata"].get("page") for p in pieces}
+    printed = " ".join([p["text"] for p in pieces] + [t["text"] for t in source.turns if t["page"] in pages])
+    first = " ".join(" ".join(p["text"] for p in source.pieces if (p["metadata"].get("page") or 9) <= 2).split())
+    held = re.search(r"\bheld on (?:\w+day,? )?(.{8,40})", first)      # the date of the call, not of the letter in front of it
+    said = text_tools.spoken_date(held[1]) if held else text_tools.spoken_date(first)
+
+    def spelled(m):                                    # 19/01/2027 -> 19 January 2027, unless it is printed like that
+        d, mo, y = (m[1], m[2], m[3]) if m[1] else (m[6], m[5], m[4])
+        return m[0] if m[0] in printed or not 1 <= int(mo) <= 12 else f"{int(d)} {text_tools.MONTHS[int(mo) - 1].capitalize()} {y}"
+
+    def fix(m):
+        short = m["month"][:3]
+        if re.search(rf"\b{short}[a-z]*\b\W+(?:\d{{1,2}}(?:st|nd|rd|th)?\W+)?{m['year']}\b", printed, re.I):      # a year in the page header proves nothing
+            return m[0]
+        month, year = next(n for n, x in enumerate(text_tools.MONTHS, 1) if x.startswith(short.lower())), int(m["year"])
+        sure = said and year == said.year + (month < said.month)
+        notes.append(f"Management did not say the year for {m['date']}. " + (f"The call was in {text_tools.MONTHS[said.month - 1].capitalize()} {said.year}, so {year} is meant." if sure else "I left it out."))
+        return m["date"]
+    claim = re.sub(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d\d)\b|\b(20\d\d)-(\d\d)-(\d\d)\b", spelled, claim)
+    return re.sub(rf"(?P<date>(?:\b\d{{1,2}}(?:st|nd|rd|th)? (?:of )?)?\b(?P<month>{'|'.join(text_tools.MONTHS)}|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\b\.?(?: \d{{1,2}}(?:st|nd|rd|th)?\b)?),? (?P<year>20\d\d)\b,?", fix, claim, flags=re.I)
+
+
+def nothing(state, worker, books):
+    """An honest "not there": exactly what was read."""
+    if state["flagged"] or state["draft"]["claims"]:
+        return "I found something about this, but could not prove an answer from the PDFs, so I am not guessing. Try asking for one part of it."
+    if worker.how.get("pages"):
+        return "That page does not say this."
+    whole, rest = [x.label for x in worker.whole], [x.label for x in worker.searched if x not in worker.whole]
+    listed = lambda names: ", ".join(names[:-1]) + " and " * (len(names) > 1) + names[-1]
+    did = "I read the whole " + listed(whole) if whole else ""
+    did += (" and searched the " if whole else "I searched the ") + listed(list(dict.fromkeys(rest))) if rest else ""
+    return did + ". This is not in there." + ("" if len(books) > 1 else " It may be in another document, such as the results or the investor presentation. You can add it with the + below.")
+
+
+def said_by(claims, evidence, owner, books):
+    """After the answer: who said each number, and is it printed at all? Code only, free. It adds a note, never a new fact."""
+    at, turns, notes = {e["evidence_id"]: e for e in evidence}, {x.package: x.turns for x in books}, []
+    for c in claims:
+        found = [at[i] for i in c["citations"] if i in at]
+        here = [t for e in found for t in turns.get(owner[e["evidence_id"]], []) if t["page"] == e["metadata"].get("page")]
+        asked, loose = checks.who_said(c["claim"], dict(enumerate(here)), {t["page"] for t in here}, " ".join(e["text"] for e in found))
+        for ns, who in asked:
+            if "analyst" not in c["claim"].casefold():
+                notes.append(f"{' and '.join(f'{n:,g}' for n in ns)} {'comes' if len(ns) == 1 else 'come'} from the question of analyst {who}. Management answered without repeating {'it' if len(ns) == 1 else 'them'}.")
+        for n, how in loose:
+            if n == int(n) and 1990 <= n <= 2100:      # a year is not an amount: "19 January" said in November 2026 is in 2027
+                notes.append(f"Please check the year {n:.0f}: it is not printed there.")
+                continue
+            notes.append(f"{n:,g} is calculated ({how})." if how else f"Please check {n:,g} on the page: it is not printed there.")
+    return list(dict.fromkeys(notes))

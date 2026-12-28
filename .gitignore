@@ -1,0 +1,22 @@
+# Everything is private unless it is named here.
+# So a key, a chat or a PDF can never slip in by accident.
+/*
+
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/git_check.py
+!/.env.example
+!/app/
+!/Application/
+
+# inside the two code folders: only code
+/app/**
+!/app/**/
+!/app/**/*.py
+/Application/**
+!/Application/**/
+!/Application/**/*.py
+!/Application/How_a_question_is_answered.png
+
+**/__pycache__/
