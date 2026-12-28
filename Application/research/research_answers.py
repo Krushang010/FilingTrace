@@ -126,7 +126,7 @@ def shelf(research, chat, company, pkg, snapshot):
     """Every readable PDF of this company in the chat, as the research agent sees it."""
     from app.report_dialogue_final import company_key
     saved, mine, out = store_of(chat), company_key(company), []
-    read = {p: b.get("period") or "" for p, b in saved_summaries(saved["history"]).items()}
+    read = {p: b["period"] if re.fullmatch(r"(?:(?:Q[1-4]|H[12]|9M) ?)?FY ?\d\d", str(b.get("period") or "")) else "" for p, b in saved_summaries(saved["history"]).items()}
     for d in saved["documents"]:
         p = d.get("package_sha256")
         if d.get("research_ready") is not True or not p:
@@ -152,7 +152,7 @@ def shelf(research, chat, company, pkg, snapshot):
                 n, y = engine.period(call["quarter"])
                 out.append(rg.Source(p, f"{call['quarter']} earnings call", snap, call["passages"].values(), (n, y), QUARTER_END[n].format(y0=1999 + y, y1=2000 + y), "earnings_transcript", pdf_reader.call_day(call["passages"], call["quarter"], call.get("front") or "") or company_brief.doc_day("call", dict(quarter=call["quarter"]))[0]))
             else:
-                out.append(rg.Source(p, f"{read.get(p, '')} {KINDS.get(kind, 'document')}".strip(), snap, ends=ended(snap, read.get(p, "")), kind=kind or "document", day=company_brief.doc_day(b.get("kind") or "document", b)[0] if b else None))
+                out.append(rg.Source(p, f"{read.get(p, '')} {KINDS.get(kind, 'company notice')}".strip(), snap, ends=ended(snap, read.get(p, "")), kind=kind or "document", day=company_brief.doc_day(b.get("kind") or "document", b)[0] if b else None))
         except Exception as error:
             if p == pkg:
                 raise

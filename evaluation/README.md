@@ -98,6 +98,10 @@ After reading every answer, five marks were changed, in both directions. With th
 
 The fresh set is tuning data from now on.
 
+## Traps
+
+`trap_questions.json`: 12 questions that the PDFs cannot answer, some with a false premise ("Why did the finance director resign?"). **First run, 28 December 2026: 12 of 12 refused, no number invented** (95% range 76 to 100%). $0.0238 per question: a refusal costs more, because the app reads whole documents before it says no.
+
 ## Results on the tuning set, 28 December 2026
 
 | 60 questions | Before | After |
