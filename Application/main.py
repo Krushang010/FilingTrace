@@ -1,9 +1,9 @@
-"""Starts the Financial Research app.
+"""Starts FilingTrace.
 
     python main.py --check     free rehearsal on a copy, nothing of yours is touched
     python main.py             the real app on your chats
 
-In:  your chats folder and the API key in notebooks/.env
+In:  your chats (made at the first start) and the API key in .env
 Out: the chat screen in your browser
 """
 import argparse
@@ -19,15 +19,15 @@ from start.backend import build, paying_client, serve
 from start.rehearsal import rehearse, stop
 
 HERE = Path(__file__).resolve().parent
-USUAL = Path(r"D:\Gen AI\Agentic_RAG")
-CHATS = Path("data") / "release1_validation" / "189f3b_e3jkpbrp"      # the live chats, PDFs and vectors
+CHATS = Path("data") / "chats"                                       # chats, PDFs and vectors
+EARLIER = Path("data") / "release1_validation" / "189f3b_e3jkpbrp"     # where the owner's first chats are
 
 
 def project(given):
-    for place in ([Path(given)] if given else [HERE, HERE.parent, USUAL]):
+    for place in ([Path(given)] if given else [HERE, HERE.parent]):
         if (place / "app" / "bootstrap.py").is_file():
             return place.resolve()
-    raise SystemExit("I cannot find the project folder. Run: python main.py --project \"D:\\Gen AI\\Agentic_RAG\"")
+    raise SystemExit("I cannot find the project folder. Run: python main.py --project <the folder that holds app and Application>")
 
 
 def notebook_running(chats):
@@ -42,11 +42,10 @@ def notebook_running(chats):
 
 def real(root, chats, calls):
     if notebook_running(chats):
-        raise SystemExit("The app is already running (Notebook 10, or another window) on these chats. Close that one first. Nothing was changed.")
-    if not (chats / "app_running.json").exists() and input("Is Notebook 10 closed? Two apps must not use the same chats. Type yes: ").strip().lower() != "yes":
-        raise SystemExit("Nothing was started.")
+        raise SystemExit("The app is already running in another window on these chats. Close that one first. Nothing was changed.")
     print("Starting. This takes about a minute.")
     client = paying_client(root)
+    chats.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(root))
     connection = server = thread = None
     try:
@@ -103,9 +102,7 @@ def main():
         raise SystemExit("--calls must be between 0 and 150")
     os.environ["LANGSMITH_TRACING"] = os.environ["LANGCHAIN_TRACING_V2"] = "false"
     root = project(a.project)
-    chats = Path(a.data).resolve() if a.data else root / CHATS
-    if not (chats / "research.db").is_file():
-        raise SystemExit(f"The chats were not found here: {chats}")
+    chats = Path(a.data).resolve() if a.data else root / (EARLIER if (root / EARLIER / "research.db").is_file() else CHATS)
     return rehearse(root, chats, a.keep) if a.check else real(root, chats, a.calls)
 
 

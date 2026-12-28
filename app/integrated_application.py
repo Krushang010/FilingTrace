@@ -9,7 +9,6 @@ import numpy as np
 from app.cached_application import CachedResilientFinancialResearchApplication
 from app.application import page_clarification_176
 from app.retrieval.knowledge_access import SourceScope
-from app.retrieval.multi_company import MultiCompanyResearch
 from app.retrieval.service import EvidenceIntegrityError
 from app.financial.scoped_financial import FinancialUnavailable
 from app.financial.service import financial_key_167, calculate_financial_167
@@ -25,7 +24,7 @@ class IntegratedResearchApplication(
 
         super().__init__(*args, **kwargs)
 
-        self.research = MultiCompanyResearch(self.resources)
+        self.research = None             # nothing to compare without PDFs; the chats use Application/research
 
     @staticmethod
     def _source_scope(scope):

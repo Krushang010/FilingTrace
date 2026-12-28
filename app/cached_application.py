@@ -10,15 +10,8 @@ from pathlib import Path
 from time import sleep
 from types import SimpleNamespace
 
-from app.bootstrap import (
-    ModelGateway,
-    RoutingService,
-    VerificationService,
-    GenerationService,
-    RecoveryService,
-    IntegratedNodeService,
-    HybridWorkflow
-)
+from app.generation.gateway import ModelGateway
+from app.verification.service import VerificationService
 
 from app.resilience import (
     ResilientFinancialResearchApplication
@@ -110,52 +103,13 @@ class CachedRequestResources:
 
         # Preserve the validated bootstrap wiring.
 
-        router = RoutingService(
-            self.knowledge_base,
-            gateway,
-            self.prompts
-        )
-
         verifier = VerificationService(
             gateway,
             self.prompts,
             self.knowledge_base.trusted_chunk_hashes
         )
 
-        generator = GenerationService(
-            gateway,
-            verifier,
-            self.prompts
-        )
-
-        recovery = RecoveryService(
-            self.recovery_indexes,
-            self.retrieval,
-            self.context,
-            gateway,
-            verifier,
-            generator.validate_state
-        )
-
-        nodes = IntegratedNodeService(
-            self.retrieval,
-            recovery,
-            self.recovery_indexes,
-            verifier,
-            generator,
-            self.prompts,
-            self.page_registry()
-        )
-
-        return SimpleNamespace(
-            gateway=gateway,
-            router=router,
-            verifier=verifier,
-            generator=generator,
-            recovery=recovery,
-            nodes=nodes,
-            workflow=HybridWorkflow(nodes)
-        )
+        return SimpleNamespace(gateway=gateway, verifier=verifier)
 
 
 class CachedResilientFinancialResearchApplication(

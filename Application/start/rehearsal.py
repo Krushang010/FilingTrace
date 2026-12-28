@@ -39,9 +39,23 @@ def copy_of(root, chats, to):
         with closing(sqlite3.connect(Path(source).resolve().as_uri() + "?mode=ro", uri=True)) as a, closing(sqlite3.connect(target)) as b:
             a.backup(b)
         return target
+    if not (chats / "research.db").is_file():        # the very first start
+        return there
     copy_file(chats / "research.db", there / "research.db")
-    shutil.copytree(chats / "documents", there / "documents", ignore=leave, copy_function=copy_file)
+    if (chats / "documents").is_dir():
+        shutil.copytree(chats / "documents", there / "documents", ignore=leave, copy_function=copy_file)
     return there
+
+
+def small_pdf(path):
+    """For a first start, when there is no PDF to upload again."""
+    import pymupdf
+    with pymupdf.open() as d:
+        page = d.new_page()
+        page.insert_textbox((50, 50, 550, 750), "Rehearsal Limited. Earnings conference call for the quarter ended September 30, 2026.\n\n"
+                            + "Moderator: Good afternoon and welcome to the call.\n\n" + "Chairman: Revenue for the quarter was Rs. 100 crore against Rs. 90 crore last year. " * 6)
+        d.save(path)
+    return path
 
 
 class CannotPay:
@@ -106,11 +120,15 @@ def rehearse(root, chats, keep):
                 turns = sum(len(web.request("GET", f"/research/chats/{c['chat_id']}")["history"]) for c in listed)
                 box["listed"] = listed
                 if not listed:
-                    raise RuntimeError("no chats found")
+                    if (chats / "research.db").is_file() and saved:
+                        raise RuntimeError(f"{saved} chats are saved, but none is listed")
+                    return "none yet, this is a first start"
                 return f"{len(listed)} chats listed, {saved} saved, {turns} earlier answers open"
 
             def asking():
                 tried = 0
+                if not box["listed"]:
+                    return "nothing to ask yet"
                 for c in box["listed"]:
                     for d in store.load(c["chat_id"])["documents"]:
                         if d.get("research_ready") is not True or tried >= 40:
@@ -128,7 +146,7 @@ def rehearse(root, chats, keep):
                 known = [(c["chat_id"], d) for c in box["listed"] for d in store.load(c["chat_id"])["documents"] if d.get("research_ready") is True]
                 sources = sorted((p for p in (box["chats"] / "documents").rglob("*.pdf")), key=lambda p: p.stat().st_size)
                 if not sources:
-                    raise RuntimeError("no saved PDF found to upload again")
+                    sources = [small_pdf(to / "small.pdf")]
                 usual = backend.classify_session_document       # recognising a new company can need one paid call, so here the answer is given
                 backend.classify_session_document = lambda *_: dict(status="clarification_required", metadata=dict(company="Rehearsal Limited", document_type="earnings_transcript"),
                                                                     missing_fields=["document_period_end"], metadata_verified=False, llm_tokens=0)
@@ -140,7 +158,7 @@ def rehearse(root, chats, keep):
                     web.request("DELETE", f"/research/chats/{chat}")
                 finally:
                     backend.classify_session_document = usual
-                return f"a saved PDF was uploaded, read, saved in a new chat, and that chat was deleted ({len(known)} PDFs in your chats)"
+                return f"a PDF was uploaded, read, saved in a new chat, and that chat was deleted ({len(known)} PDFs in your chats)"
 
             def showing():
                 with contextlib.redirect_stdout(io.StringIO()):
@@ -177,8 +195,8 @@ def rehearse(root, chats, keep):
             results.append(False)
             print("  FAIL  API key:", str(error)[:150])
         passed = all(results)
-        print("\n" + ("REHEARSAL PASSED. The app can start without the notebook." if passed else "REHEARSAL FAILED. Nothing of yours changed. Send this whole output to Claude."))
-        print("Python to choose in PyCharm:", sys.executable)
+        print("\n" + ("REHEARSAL PASSED. The app can start." if passed else "REHEARSAL FAILED. Nothing of yours changed. Send this whole output to Claude."))
+        print("Python:", sys.executable)
         if keep and good:
             input("\nThe rehearsal app is open in the browser address above. Press Enter to close it. ")
         return 0 if passed else 1

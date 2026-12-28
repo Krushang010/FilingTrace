@@ -2,18 +2,13 @@
 
 from dataclasses import dataclass
 from types import MappingProxyType
-from pathlib import Path
 from time import perf_counter
 
 import hashlib
 import json
 import numpy as np
 
-from app.storage.frozen_data import (
-    DataIntegrityError,
-    sha256_file,
-    load_json
-)
+from app.storage.frozen_data import DataIntegrityError
 
 
 # -----------------------------------------------------
@@ -73,110 +68,7 @@ class PromptRegistry:
 
 
 # -----------------------------------------------------
-# C. Load verified configuration and prompts
-# -----------------------------------------------------
-
-def load_frozen_model_settings(root):
-
-    root = Path(root).resolve()
-
-    freeze = (
-        root
-        / "data/processed/evaluation/system_v2/freeze_178"
-    )
-
-    manifest_path = freeze / "manifest.json"
-
-    if sha256_file(manifest_path) != (
-        "46872d96895328b8942ddbfa6ababb512"
-        "c8f3717ea8897b65a86bb9acafd5c76"
-    ):
-        raise DataIntegrityError(
-            "Frozen model manifest mismatch"
-        )
-
-    manifest = load_json(manifest_path)
-
-    def verified_snapshot(relative):
-
-        path = freeze / relative
-
-        entry = manifest["files"][relative]
-
-        if (
-            path.stat().st_size != entry["size_bytes"]
-            or sha256_file(path) != entry["sha256"]
-        ):
-            raise DataIntegrityError(
-                f"Snapshot integrity mismatch: {relative}"
-            )
-
-        return load_json(path)
-
-    dependencies = verified_snapshot(
-        "configuration/data_dependency_manifest.json"
-    )
-
-    prompts = verified_snapshot(
-        "configuration/prompt_snapshot.json"
-    )
-
-    def verified_config(relative):
-
-        path = root / relative
-
-        entry = dependencies[
-            "original_v1_dependencies"
-        ][relative]
-
-        if sha256_file(path) != entry["sha256"]:
-
-            raise DataIntegrityError(
-                f"Configuration integrity mismatch: {relative}"
-            )
-
-        return load_json(path)
-
-    generation = verified_config(
-        "data/processed/generation/v1/config.json"
-    )
-
-    retrieval = verified_config(
-        "data/processed/retrieval/v5/retrieval_config.json"
-    )
-
-    settings = ModelSettings(
-
-        generation_model=generation["model"],
-
-        routing_model=retrieval["routing"]["model"],
-
-        assessment_model=retrieval["assessment"]["model"],
-
-        embedding_model=retrieval["embedding"]["model"],
-
-        embedding_dimensions=retrieval[
-            "embedding"
-        ]["dimensions"],
-
-        normalize_embeddings=retrieval[
-            "embedding"
-        ]["normalized"]
-    )
-
-    registry = PromptRegistry(prompts)
-
-    if len(registry) != 11:
-
-        raise DataIntegrityError(
-            "Unexpected frozen prompt count"
-        )
-
-    return settings, registry
-
-
-# -----------------------------------------------------
-# D. Request-scoped model gateway
+# C. Request-scoped model gateway
 # -----------------------------------------------------
 
 class ModelGateway:

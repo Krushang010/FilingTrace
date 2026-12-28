@@ -4,7 +4,7 @@
 
 Upload a company’s filings, compare quarters and open the PDF page behind an answer. FilingTrace uses Python for financial calculations and a retrieval agent for questions about what management said and why.
 
-**Project status** — A single-user application that runs locally and uses the OpenAI API for model calls. The public checkout still needs additional setup files to run. The [worked example](#a-comparison-that-looks-right) and [evaluation](#evaluation) can be reviewed without an API key.
+**Project status** — A single-user application that runs locally and uses the OpenAI API for model calls. A fresh clone starts with only an API key. The [worked example](#a-comparison-that-looks-right) and [evaluation](#evaluation) can be reviewed without an API key.
 
 ## A comparison that looks right
 
@@ -127,13 +127,11 @@ The table uses the per-question values recorded by the application. Questions 16
 
 The data layer uses SQLite, PyMuPDF and NumPy. The research workflow uses LangGraph, BM25, embeddings and the OpenAI API.
 
-## Running the configured workspace
-
-These commands assume the local setup files are already present. A fresh clone alone cannot start the application yet.
+## Run it
 
 1. Use Python 3.11 or newer in a virtual environment. From the project root, run `python -m pip install -r requirements.txt`.
-2. If you have no local configuration yet, copy `.env.example` to `.env`. Set `OPENAI_API_KEY` locally for live requests.
-3. Run `python Application/main.py --check` to rehearse on a copy of the local data with paid calls disabled.
+2. Copy `.env.example` to `.env` and set `OPENAI_API_KEY`.
+3. Run `python Application/main.py --check` for a free rehearsal. It builds the whole app in a temporary folder, uploads a small PDF and makes no paid calls.
 4. Run `python Application/main.py`. Set the provider-call allowance in the terminal, then open the displayed Streamlit address and upload a company PDF.
 
 Keep API keys, private PDFs, chat databases and local caches out of Git. Run `python git_check.py` after `git add`: it stops if a staged file looks like a key, a PDF or a database.

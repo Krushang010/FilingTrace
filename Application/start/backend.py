@@ -18,11 +18,11 @@ def free_port():
 def paying_client(root):
     from dotenv import dotenv_values
     from openai import OpenAI
-    for place in (root / "notebooks" / ".env", root / ".env"):
+    for place in (root / ".env", root / "notebooks" / ".env"):
         key = (dotenv_values(place).get("OPENAI_API_KEY") or "").strip() if place.is_file() else ""
         if key:
             return OpenAI(api_key=key, max_retries=0, timeout=120)
-    raise SystemExit("OPENAI_API_KEY was not found in notebooks/.env")
+    raise SystemExit("OPENAI_API_KEY was not found. Copy .env.example to .env in the project folder and put your key there")
 
 
 def build(root, chats, client):
