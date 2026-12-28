@@ -302,7 +302,7 @@ def said_by(claims, evidence, owner, books):
     for c in claims:
         found = [at[i] for i in c["citations"] if i in at]
         here = [t for e in found for t in turns.get(owner[e["evidence_id"]], []) if t["page"] == e["metadata"].get("page")]
-        asked, loose = checks.who_said(c["claim"], dict(enumerate(here)), {t["page"] for t in here}, " ".join(e["text"] for e in found))
+        asked, loose = checks.who_said(c["claim"], dict(enumerate(here)), {t["page"] for t in here}, " ".join(e["text"] for e in found), " ".join(x["claim"] for x in claims))
         for ns, who in asked:
             if "analyst" not in c["claim"].casefold():
                 notes.append(f"{' and '.join(f'{n:,g}' for n in ns)} {'comes' if len(ns) == 1 else 'come'} from the question of analyst {who}. Management answered without repeating {'it' if len(ns) == 1 else 'them'}.")

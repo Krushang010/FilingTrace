@@ -3,10 +3,16 @@
 In:  a call to the model
 Out: the reply, or a refusal when the approved number is used up
 """
-import threading,json
+import json
+import logging
+import threading
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 from types import SimpleNamespace
+
+LOG = logging.getLogger(__name__)
+
+
 class LiveBudgetProvider189F1D:
 
     max_retries = 0
@@ -55,12 +61,29 @@ class LiveBudgetProvider189F1D:
 
             temporary = self.ledger_path.with_suffix(".tmp")
 
-            temporary.write_text(
-                json.dumps(self.snapshot(), indent=2),
-                encoding="utf-8"
-            )
+            # Windows refuses to replace a file while a virus scanner or a backup tool
+            # looks at it. That lasts a moment, so wait and try the local write again.
+            # This never repeats a model call.
+            for pause in (.05, .1, .2, .4, .8, 1.5, None):
 
-            temporary.replace(self.ledger_path)
+                try:
+
+                    temporary.write_text(
+                        json.dumps(self.snapshot(), indent=2),
+                        encoding="utf-8"
+                    )
+
+                    temporary.replace(self.ledger_path)
+
+                    return
+
+                except PermissionError:
+
+                    if pause is None:
+
+                        raise
+
+                    sleep(pause)
 
     def enable(self):
 
@@ -132,7 +155,18 @@ class LiveBudgetProvider189F1D:
 
                 self.enabled = False
 
-            self.persist()
+            try:
+
+                self.persist()
+
+            except OSError:
+
+                # Not written down, so the call must not happen. Nothing was sent or paid.
+                self.attempts.remove(event)
+
+                self.enabled = len(self.attempts) < self.limit
+
+                raise
 
         started = perf_counter()
 
@@ -192,5 +226,13 @@ class LiveBudgetProvider189F1D:
                     2
                 )
 
-                self.persist()
+                try:
+
+                    self.persist()
+
+                except OSError as error:
+
+                    # The reply is already paid: keep it. The attempt stays counted here,
+                    # and it must be written down before the next call may start.
+                    LOG.warning("The list of calls could not be saved (%s). It is saved before the next call.", type(error).__name__)
 

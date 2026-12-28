@@ -32,6 +32,7 @@ OWN_LABEL = re.compile(r"\b(?:sales|turnover|total revenues?|revenues? from oper
 _SPECIAL = r"adjusted|underlying|normali[sz]ed|comparable|recurring|core|cash"
 SPECIAL = {"ebitda": (_SPECIAL + r"|operational|operating|op\.?|pro ?forma", r"ebitda|ebidta"), "pat": (_SPECIAL, r"pat|profits? after tax|net profits?|profits?"),
            "revenue": (r"adjusted|underlying|comparable|core|organic", r"revenues?|sales|turnover"), "eps": (r"adjusted|cash|diluted|basic", r"eps|earnings? per share")}
+QUOTE = re.compile(r"\b(?:say|says|said|state|states|stated|mention\w*|quote\w*)\b|\b(?:in|on|during) the (?:call|concall|transcript)\b", re.I)      # asks what was spoken, not what is true
 ORDER = {"Q1": 1, "Q2": 2, "H1": 2, "Q3": 3, "9M": 3, "Q4": 4, "H2": 4, "FY": 4}
 COUNT = {"two": 2, "2": 2, "both": 2, "three": 3, "3": 3, "four": 4, "4": 4, "five": 5, "5": 5}
 
@@ -162,15 +163,16 @@ def understand(question, company="", frame=None):
         return None
     asked = bool(when["periods"] or when["prev"] or when["last_year"] or when["each"] is not None)
     if not metrics:
-        if not frame or not (asked or growth):       # "what about Q1?" and "how much did it grow?" only make sense after a number answer
+        if not frame or not (asked or growth or basis):       # "what about Q1?", "what about standalone?" and "how much did it grow?" only make sense after a number question
             return None
         metrics = list(frame["metrics"])
         headline = bool(frame.get("headline"))
-    if not asked and frame and re.match(r"\W*(?:and|what about|how about|how much|what was it|did it)\b", tidy(question)):
+    if not asked and frame and re.match(r"\W*(?:and|what about|how about|how much|what was it|did it)\b", tidy(question)) or (
+            asked and frame and not when["periods"] and when["each"] is None and re.match(r"\W*(?:and|what about|how about)\b", tidy(question))):      # "And in the same quarter last year?"
         when = dict(when, periods=[tuple(p) for p in frame["periods"]])
     if not basis and frame and not re.search(r"\bwhat (?:was|is|were|are)\b", tidy(question)):      # a follow-up keeps talking about the same accounts
         basis = frame.get("basis")
-    return dict(metrics=metrics, basis=basis, growth=growth or when["last_year"], headline=headline, other_name=other_name, **when)
+    return dict(metrics=metrics, basis=basis, growth=growth or when["last_year"], headline=headline, other_name=other_name, quote=bool(QUOTE.search(question)), **when)
 
 
 def resolve(r, active, quarters):
@@ -204,6 +206,14 @@ def exact(v):
 
 def same(a, b):
     return abs(a - b) <= max(abs(b) / 200, Decimal("0.011"))
+
+
+def slip(a, b):
+    """The same digits, but 10 or 100 times apart: "19.5 billion" said for a printed 195.1 billion."""
+    if a["unit"] != b["unit"] or a["unit"] == "%" or not a["value"] or not b["value"]:
+        return False
+    big, small_ = sorted((abs(a["value"]), abs(b["value"])), reverse=True)
+    return any(abs(big / small_ / n - 1) <= Decimal("0.006") for n in (10, 100))
 
 
 GREW = re.compile(r"\b(?:grow|grew|grown|growth|up|down|increas|decreas|declin|ris|rose|fell|fall|drop|higher|lower|jump|improv)\w*", re.I)
@@ -347,9 +357,10 @@ class Table:
         """A figure as printed or spoken: first from the PDF of that very period, else from the newest PDF that repeats it."""
         rows = [f for f in self.facts if f["metric"] == metric and f["period"] == when and f["basis"] == basis]
         rows = [f for f in rows if not f["special"]] or rows      # plain EBITDA before adjusted EBITDA
-        rows.sort(key=lambda f: (f["quarter"] is not None and order(f["quarter"])[0] == order(when)[0], order(f["quarter"])[0] if f["quarter"] else 0), reverse=True)
+        rows.sort(key=lambda f: (f["quarter"] is not None and order(f["quarter"])[0] == order(when)[0], bool(f.get("filed")), order(f["quarter"])[0] if f["quarter"] else 0), reverse=True)
         if rows:
-            f = rows[0]
+            f = next((x for x in rows if not x.get("spoken") and slip(rows[0], x)), rows[0]) if rows[0].get("spoken") else rows[0]
+            rows = [f] + [x for x in rows if x is not f]
             clash = [x for x in rows[1:] if x["unit"] == f["unit"] and x["special"] == f["special"] and not same(x["value"], f["value"])]
             return dict(value=f["value"], unit=f["unit"], special=f["special"], ids=list(f["ids"]), prior=f["prior"], prior_ids=list(f["prior_ids"]), stated=f["stated"], source=f["source"], how="",
                         note=f"{NAMES[metric]} for {label(when)} is {show(f['value'], f['unit'])} in the {f['source']} but {show(clash[0]['value'], clash[0]['unit'])} in the {clash[0]['source']}." if clash else f"{NAMES[metric]}, {label(when)}: {f['conflict']}." if f.get("conflict") else "")
@@ -459,7 +470,12 @@ ROUNDED = "The change is worked out before rounding, so it can differ by 0.1 fro
 def answer(r, facts, active, quarters):
     """dict(claims, table, missing, notes, complete), or None when nothing that was asked is in the table of figures."""
     book, periods = Table(facts), resolve(r, active, quarters)
+    said = [(x, f) for x in book.facts for f in book.facts if r.get("quote") and x.get("spoken") and not f.get("spoken") and (x["metric"], x["period"]) == (f["metric"], f["period"]) and slip(x, f)]
+    if said:                                         # "what did they say in the call?": the spoken figure, with a warning next to it
+        gone = {(x["metric"], x["period"]) for x, _ in said}
+        book.facts = [f for f in book.facts if f.get("spoken") or (f["metric"], f["period"]) not in gone]
     claims, rows, missing, notes = [], [], [], [f"You asked about {r['other_name']}. This is {'the revenue figure' if r['metrics'] != ['pat'] else 'the profit after tax'}."] if r.get("other_name") else []
+    notes += [f"This is what the {x['source']} says. The {f['source']} prints {show(f['value'], f['unit'])}{'' if f['basis'] == 'unspecified' else ' (' + f['basis'] + ')'}, so the spoken figure looks like a slip of the decimal point." for x, f in said]
     for metric in r["metrics"]:
         bases = {r["basis"]} if r["basis"] else book.bases(metric, periods)
         known = sorted(b for b in bases if b != "unspecified")
@@ -494,6 +510,9 @@ def answer(r, facts, active, quarters):
             missing += [(metric, p) for p, f in zip(periods, cells) if not f]
             got = [(p, f) for p, f in zip(periods, cells) if f]
             notes += [f["note"] for _, f in got if f["note"]]
+            for p, f in got:                         # a call that is wrong by a factor of ten is named, never shown as the answer
+                notes += [f"The {x['source']} says {show(x['value'], x['unit'])}, which looks like a slip of the decimal point. The {f['source']} prints {show(f['value'], f['unit'])}, so that is what you see."
+                          for x in book.facts if x.get("spoken") and x["metric"] == metric and x["period"] == p and not f["how"] and slip(x, f)]
             hows = [(p, f["how"]) for p, f in got if f["how"]]
             if len(periods) == 1:
                 p, f = got[0]
@@ -526,6 +545,8 @@ def answer(r, facts, active, quarters):
                 ids = join(*(f["ids"] for _, f in got))
             for p, how in hows:
                 text += f" {label(p) if len(periods) > 1 else 'This'} is calculated: {how}."
+            if any(c["claim"] == text for c in claims):      # the same figure, found once for each basis
+                continue
             claims.append(dict(claim=text, ids=ids, metric=metric))
             rows.append(dict(name=name, metric=metric, how=[f"{name}, {label(p)}: {how}" for p, how in hows], unit=next(f["unit"] for _, f in got), change=None if x is None else round(float(x), 4), cells=[dict(text=show(f["value"], f["unit"]), ids=f["ids"], calculated=bool(f["how"])) if f else None for f in cells],
                              prior=dict(text=show(got[0][1]["prior"], got[0][1]["unit"]), ids=got[0][1]["prior_ids"]) if len(periods) == 1 and got[0][1]["prior"] is not None else None))

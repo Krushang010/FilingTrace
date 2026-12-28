@@ -10,8 +10,8 @@ from pathlib import Path
 
 import pymupdf
 
-from reading.annual_report import choose_pages, cut, statements
-from reading.pdf_text import is_scan, page_text
+from reading.annual_report import choose_pages, cut, from_halves, statements
+from reading.pdf_text import half_texts, is_scan, page_text
 from shared.text_tools import month_end, spoken_date, squash
 
 def find_quarter(front):
@@ -115,6 +115,13 @@ def find_kind(texts, landscape):
     return "other"
 
 
+def without_edges(texts):
+    """Drops the headers and footers that stand on most pages, and lines that are only a page number."""
+    edge = Counter(l for t in texts.values() for l in {*t.split("\n")[:4], *t.split("\n")[-3:]})
+    return {n: "\n".join(l for l in t.split("\n") if not (len(texts) > 5 and edge[l] > len(texts) * .4) and not re.fullmatch(r"\W*\d{0,3}\W*", l))
+            for n, t in texts.items()}
+
+
 def read_doc(data, name="document.pdf"):
     """PDF -> its type, period and numbered passages. Hidden text is dropped, unreadable pages are named."""
     with pymupdf.open(stream=data, filetype="pdf") as pdf:
@@ -129,19 +136,23 @@ def read_doc(data, name="document.pdf"):
             texts[n], hid = page_text(p)
             if hid:
                 hidden.append(n)
+        halves = {(n, side): t for n, p in enumerate(pdf, 1) for side, t in enumerate(half_texts(p))} if kind == "annual_report" and wide else {}
         images = [n for n, p in enumerate(pdf, 1) if len(texts[n]) < 60 and p.get_images()]
         scans = [n for n, p in enumerate(pdf, 1) if is_scan(p)]
     if sum(map(len, texts.values())) < 500:
         raise ValueError("Almost no readable text. This looks like a scanned PDF and needs OCR first.")
-    edge = Counter(l for t in texts.values() for l in {*t.split("\n")[:4], *t.split("\n")[-3:]})
-    texts = {n: "\n".join(l for l in t.split("\n") if not (len(texts) > 5 and edge[l] > len(texts) * .4) and not re.fullmatch(r"\W*\d{0,3}\W*", l))
-             for n, t in texts.items()}
+    texts = without_edges(texts)
     front = " ".join(texts[n] for n in list(texts)[:3])
     doc.update(company=company_guess(front), hidden=hidden, images=images, scans=scans, texts=texts, statements=None, calc=[])
     use = list(texts)
     if kind == "annual_report":
         use, where = choose_pages(texts)
         doc.update(statements=statements(texts, where))
+        if halves and not (doc["statements"] and where["basis"] == "consolidated"):      # two printed pages side by side: look at each one alone
+            st, sheets = from_halves(without_edges(halves))
+            if st and (not doc["statements"] or st["basis"] == "consolidated"):
+                doc.update(statements=st, halves=sheets)
+                use = sorted({*use, *st["sheets"]})
     return dict(doc, used=use, passages=cut(texts, use, (doc["statements"] or {}).get("calc", [])))
 
 

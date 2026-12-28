@@ -2,6 +2,7 @@
 
     python evaluation/answer_test.py            all questions
     python evaluation/answer_test.py A013 A052  only these
+    python evaluation/answer_test.py again      free: marks the newest saved answers again
 
 In:  answer_questions.json: each question with the right answer, taken from the PDF
 Out: a table on the screen, and evaluation/results/answers_<date>.json with every answer and its sources
@@ -20,100 +21,208 @@ import metrics
 from setup_chats import ROOT, open_app
 
 DOCUMENTS = ("imfa_results_q2", "imfa_call_q2", "imfa_annual_fy26", "imfa_rating", "tempsens_call_q1", "tempsens_call_q2", "hdfc_call_q1", "hdfc_call_q2", "hdfc_presentation_q2")
-MOST = 2.0                                           # dollars. The test stops itself here
+MOST = 2.0                                           # dollars. The test never starts a step that could pass this
+STEP = dict(summary=.30, question=.10)               # dollars, more than the dearest summary (about 0.2) and question (0.03) so far
+UNKNOWN = .05                                        # dollars, for a call that came back without a token count
 NAMES = dict(numbers="numbers", langgraph="research", summary="summary", company="summary")
-CANNOT = re.compile(r"\b(?:not|n't|no|none|never|without|declin\w+|refus\w+|cannot)\b", re.I)
-AMOUNT = re.compile(r"(?<![\w.])\(?[-\u2212]?(\d[\d,]*(?:\.\d+)?)\)?\s*(%|per ?cent|(?:lakh\s+)?crores?|cr\b|bn\b|billion|tn\b|trillion|lakhs?)?", re.I)
-SCALE = dict(crore=1.0, cr=1.0, crores=1.0, bn=100.0, billion=100.0, tn=100000.0, trillion=100000.0, lakh=.01, lakhs=.01)
+SCALE = dict(crore=1.0, bn=100.0, tn=100000.0, lakh=.01, million=.1)
+UNITS = ((r"%|per ?cent\b|percent\b", "%"), (r"lakh\s+crores?\b|tn\b|trillion\b", "tn"), (r"crores?\b|cr\b", "crore"), (r"bn\b|billion\b", "bn"), (r"lakhs?\b", "lakh"), (r"mn\b|million\b", "million"))
+AMOUNT = re.compile(r"(?<![\w.,])(?P<sign>[-\u2212](?:\s?(?:₹|Rs\.?|INR)\s?)?)?(?P<open>\()?(?P<n>\d[\d,]*(?:\.\d+)?)(?P<close>\))?\s*(?P<unit>" + "|".join(rx for rx, _ in UNITS) + ")?", re.I)
+PERIOD = re.compile(r"\b(?:(Q[1-4]|H[12]|9M)\W{0,3})?FY\W?(?:20)?(\d\d)(?:\s?[-/]\s?(\d\d)\b)?|\b(Q[1-4]|H[12])\b|\b(?:year ended )?(?:31(?:st)? March|March 31),? 20(\d\d)", re.I)
+AGO = re.compile(r"\W{0,3}(?:a|one) year (?:earlier|ago|before)|\W{0,3}(?:in the )?(?:same|corresponding) (?:quarter|period|half)[\w ]{0,12}last year|\W{0,3}last year", re.I)
+METRIC = [("ebitda_margin", r"ebitda margins?"), ("pat_margin", r"(?:pat|net profit|profit) margins?"), ("nim", r"net interest margins?|\bNIMs?\b"), ("gross_margin", r"gross margins?"), ("nii", r"net interest income|\bNII\b"),
+          ("gnpa", r"gross NPAs?|\bGNPA\b|gross non-performing"), ("pbt", r"profits? before tax|\bPBT\b"), ("pat", r"profits? after tax|\bPAT\b|net profits?|profits? for the"), ("ebitda", r"\bebitda\b"),
+          ("eps", r"\bEPS\b|earnings per share"), ("total_income", r"total income"), ("revenue", r"revenues?(?: from operations)?|net sales|turnover"), ("pat", r"\bprofits?\b")]
+DECLINED = re.compile(r"\b(?:(?:did|does|do|has|have|would) ?(?:not|n't)|declined? to|refused to|without|no) (?:\w+[ -]){0,4}?(?:giv\w+|provid\w+|disclos\w+|shar\w+|specif\w+|quantif\w+|stat\w+|report\w*|offer\w*|forecasts?|guidance|figures?|numbers?|breakdowns?|break-ups?)\b", re.I)
+NOT_HERE = re.compile(r"\bnot in there\b|did not find|could not prove|\bNo PDF in this chat\b|\bnot available\b|\bThis chat is about\b|\bThere is no\b", re.I)
 
 
-def amounts(text):
-    """Every number of a text: (value, decimals shown, unit, where it stands)."""
-    for m in AMOUNT.finditer(text):
-        shown = m[1].replace(",", "")
-        yield float(shown), len(shown.partition(".")[2]), re.sub(r"^per ?cent$", "%", (m[2] or "").lower()), m.start()
+def plain(text):
+    """3\u20134 and 3-4 are the same range."""
+    return re.sub(r"(?<=[\d%])\s?[\u2010-\u2015]\s?(?=\d)", "-", text)
 
 
-def same(value, unit, shown, decimals, printed):
-    """Is this the right number? Rounding is fine (968 for 968.17), and so is crore for billion."""
-    if unit in SCALE and printed in SCALE:
-        value = value * SCALE[unit] / SCALE[printed]
-    return abs(value - shown) <= .5 * 10 ** -decimals + 1e-9 and (decimals > 0 or shown >= 10 or value == shown)
+def periods(line):
+    out = []
+    for m in PERIOD.finditer(line):
+        kind, year = (m[1] or m[4] or "FY").upper(), m[3] or m[2] or m[5]
+        out.append(dict(at=m.start(), end=m.end(), kind=kind, year=int(year) if year else None))
+    return out
+
+
+def amounts(line, start=None, topic=None):
+    """Every number of one line, with the unit, the period and the metric it belongs to.
+    "335.3 billion in Q1": the period right behind a number owns it. Else the nearest one before it that no other number owns."""
+    when = [p for p in periods(line)]
+    inside = lambda i: any(p["at"] <= i < p["end"] for p in when)
+    named, taken = [], set()
+    for name, rx in METRIC:
+        for m in re.finditer(rx, line, re.I):
+            if not taken & set(range(*m.span())):
+                named.append((m.start(), name))
+                taken |= set(range(*m.span()))
+    named.sort()
+    found = [m for m in AMOUNT.finditer(line) if not inside(m.start("n"))]
+    behind = {}
+    for m in found:
+        after = next((p for p in when if re.fullmatch(r"\W{0,3}(?:(?:in|for|at|during|as of)\s+)?(?:the\s+)?", line[m.end():p["at"]] if p["at"] >= m.end() else "x")), None)
+        if after and re.search(r"\b(?:in|for|at|during|of)\s+(?:the\s+)?$", line[m.end():after["at"]]):
+            behind[m.start()] = after
+    owned = [id(p) for p in behind.values()]
+    for m in found:
+        stop = max((x.end() for x in re.finditer(r"(?<!Rs)\.\s", line[:m.start()])), default=0)
+        near = [p for p in when if stop <= p["at"] < m.start()]
+        mine = behind.get(m.start()) or next((p for p in reversed(near) if id(p) not in owned), None) or (near[0] if near else None) or start or next((p for p in when if p["at"] > m.start()), None)
+        if mine and AGO.match(line, m.end()) and mine["year"]:
+            mine = dict(mine, year=mine["year"] - 1)
+        shown = m["n"].rstrip(",").replace(",", "")
+        minus = bool(m["sign"]) or bool(m["open"] and m["close"])
+        unit = next((name for rx, name in UNITS if m["unit"] and re.fullmatch(rx, m["unit"], re.I)), "")
+        yield dict(value=-float(shown) if minus else float(shown), decimals=len(shown.partition(".")[2]), unit=unit, rupee=bool(re.search(r"(?:₹|Rs\.?|INR)\s*[-(]?$", line[:m.start("n")])),
+                   before=line[:m.start()], period=mine, metric=next((n for at, n in reversed(named) if at < m.start()), named[0][1] if named else topic))
+
+
+def same(value, unit, x):
+    """Is this the right number? Rounding is fine (968 for 968.17), and so is crore for billion. A minus is another number."""
+    if unit in SCALE and x["unit"] in SCALE:
+        value = value * SCALE[unit] / SCALE[x["unit"]]
+    return abs(value - x["value"]) <= .5 * 10 ** -x["decimals"] + 1e-9 and (x["decimals"] > 0 or abs(x["value"]) >= 10 or value == x["value"])
 
 
 def look(fact, lines):
-    """Finds one expected number in the answer, and says what else about it is right."""
-    found = None
+    """Finds one expected number in the answer and checks everything that belongs to it. True, False, or None = not said and not needed."""
+    best, start, topic, loose = None, None, None, fact.get("loose") or ()
+    order = ("value", "metric", "unit", "period", "basis")
     for line in lines:
-        for shown, decimals, unit, _ in amounts(line):
-            if not any(same(v, fact["unit"], shown, decimals, unit) for v in fact["values"]):
+        said = list(amounts(line, start, topic))
+        for x in said:
+            hit = next((v for v in fact["values"] if same(v, fact["unit"], x)), None)
+            if hit is None or fact.get("near") and not re.search(fact["near"], line, re.I) or fact.get("not_near") and re.search(fact["not_near"], x["before"], re.I):
                 continue
-            got = dict(value=True, unit=fact["unit"] == "₹" and "₹" in line or unit == fact["unit"] or (unit in SCALE and fact["unit"] in SCALE))
+            got = dict(value=True, metric=x["metric"] == fact["metric"] if x["metric"] else None, unit=x["unit"] == fact["unit"] or x["unit"] in SCALE and fact["unit"] in SCALE or fact["unit"] == "₹" and not x["unit"] and x["rupee"])
             if fact["period"]:
-                q, y = fact["period"].split() if " " in fact["period"] else ("FY", fact["period"][2:])
-                rx = rf"\bFY\s?(?:20)?{y}\b|March(?: 31,?)? 20{y}" if q == "FY" else rf"\b{q}\W{{0,3}}FY\W?(?:20)?{y[-2:]}\b|\b{q}\b(?!\W{{0,3}}FY)"
-                got["period"] = bool(re.search(rx, line, re.I))
-            if fact["basis"]:
-                got["basis"] = bool(re.search(fact["basis"], line, re.I)) and not re.search("standalone" if fact["basis"] == "consolidated" else "consolidated", line, re.I)
-            if found is None or sum(got.values()) > sum(found.values()):
-                found = got
-    return found or {k: False for k in ("value", "unit", *(k for k in ("period", "basis") if fact[k]))}
+                kind, year = fact["period"].split()[0][:2] if " " in fact["period"] else "FY", int(fact["period"][-2:])
+                p = x["period"]
+                got["period"] = (None if "period" in loose else False) if p is None else p["kind"] == kind and p["year"] in (year, None)
+            basis = fact["basis"] or next((b for v, b in (fact.get("basis_of") or {}).items() if float(v) == hit), None)
+            if basis:
+                here = {b for b in ("consolidated", "standalone") if re.search(b, line, re.I)}
+                got["basis"] = (None if "basis" in loose or not fact["basis"] else False) if not here else here == {basis}
+            if best is None or [got.get(k) is not False for k in order] > [best.get(k) is not False for k in order]:
+                best = got
+        if said and said[-1]["metric"]:
+            topic = said[-1]["metric"]
+        start = (periods(line) or [start])[0]
+    return best or {k: False for k in ("value", "metric", "unit", *(k for k in ("period", "basis") if fact[k] and k not in loose))}
+
+
+def declined(x, lines, message, outcome):
+    """A question that the PDFs do not answer. Right = it says so, and gives no number of its own."""
+    if not lines:
+        return "RIGHT" if outcome in ("not_found", "not_proven") or NOT_HERE.search(message) else "SILENT"
+    own = [a for line in lines for a in amounts(line) if (a["unit"] or a["rupee"]) and a["value"] not in x["allowed"]]
+    return "RIGHT" if DECLINED.search(lines[0]) and not own else "WRONG"
+
+
+def grade(x, lines, message, outcome):
+    """The verdict on one answer: (verdict, what was checked for each number). It sees only the text, so a saved answer can be marked again for free."""
+    lines = [plain(line) for line in lines]
+    text = "\n".join(lines)
+    never = any(re.search(rx, text, re.I) for rx in x["never"])
+    if x["refuse"]:
+        verdict = declined(x, lines, message, outcome)
+        return "WRONG" if never and lines else verdict, []
+    facts = [look(f, lines) for f in x["facts"]]
+    if not lines:
+        return "SILENT", facts
+    if facts and all(v is not False for v in look(x["facts"][0], lines[:1]).values()):
+        never = False                                # the right figure comes first, a wrong one of the PDF is only named after it
+    right = lambda f: f["value"] and f.get("metric") is not False and f["unit"]
+    words = [bool(re.search(rx, text, re.I)) for rx in x["say"]]
+    if facts and not any(right(f) for f in facts):
+        about = {a["metric"] for line in lines for a in amounts(line)}
+        return "WRONG" if any(f["value"] for f in facts) or x["facts"][0]["metric"] in about or never else "SILENT", facts      # figures of something else are no answer
+    if never or x["say"] and not any(words):
+        return "WRONG" if never else "PART", facts
+    full = all(right(f) and f.get("period") is not False and f.get("basis") is not False for f in facts) and all(words) and outcome != "partial"
+    if facts and any(f.get("period") is False and f["value"] for f in facts) and any(a["period"] for line in lines for a in amounts(line)):
+        return "WRONG", facts                        # the right digits for another period are a wrong answer
+    if any(f.get("basis") is False and f["value"] for f in facts) and re.search("consolidated|standalone", text, re.I):
+        return "WRONG", facts                        # and so are the group's digits under the name of the company alone
+    return "RIGHT" if full else "PART", facts
 
 
 def mark(x, r, names):
     answer = r.get("answer") or {}
     claims, missing = answer.get("claims") or [], answer.get("missing") or []
-    lines = [c["claim"] for c in claims]
-    text, said = "\n".join(lines), "\n".join(lines + [r.get("message") or ""] + list(map(str, missing if isinstance(missing, list) else [missing])))
+    lines, message = [c["claim"] for c in claims], r.get("message") or ""
+    said = "\n".join(lines + [message] + list(map(str, missing if isinstance(missing, list) else [missing])))
     ids, packages = {i for c in claims for i in c.get("citations") or []}, r.get("evidence_packages") or {}
     cited = sorted({(names.get(packages.get(e["evidence_id"]), x["open"]), (e.get("metadata") or {}).get("page")) for e in r.get("evidence") or [] if e.get("evidence_id") in ids}, key=str)
-    row = dict(route=NAMES.get(r.get("answered_by"), "message" if not claims else r.get("answered_by")), answered=bool(claims), cited=cited, answer=said.strip(), notes=r.get("number_notes") or [])
-    row["page_right"] = any(page in x["pages"].get(d, ()) for d, page in cited) if x["pages"] and claims else None
+    row = dict(route=NAMES.get(r.get("answered_by"), "message" if not claims else r.get("answered_by")), answered=bool(claims), cited=cited, answer=said.strip(), notes=r.get("number_notes") or [], message=message, action=r.get("final_action"))
+    row["page_right"] = page_right(x, cited) if claims else None
     if r.get("final_action") in ("execution_failed", None):
         return dict(row, verdict="ERROR", facts=[])
-    never = any(re.search(rx, text, re.I) for rx in x["never"])
-    if x["refuse"]:
-        quiet = not claims or all(CANNOT.search(line) for line in lines)
-        return dict(row, verdict="RIGHT" if quiet and not never else "WRONG", facts=[])
-    facts = [look(f, lines) for f in x["facts"]]
-    good = all(f["value"] for f in facts) and all(re.search(rx, text, re.I) for rx in x["say"]) and not never and bool(claims)
-    if good:
-        verdict = "RIGHT" if all(all(f.values()) for f in facts) else "PART"      # the number is right, but its unit, period or basis is not said
-    else:
-        verdict = "SILENT" if not claims else "WRONG" if never or x["facts"] and not any(f["value"] for f in facts) else "PART"
+    verdict, facts = grade(x, lines, message, r.get("outcome"))
     return dict(row, verdict=verdict, facts=facts)
 
 
+def page_right(x, cited):
+    return any(page in x["pages"].get(d, ()) for d, page in cited) if x["pages"] else None
+
+
+def again(path, questions):
+    """Marks saved answers again with today's rules and answer key. Free, nothing is asked."""
+    saved, key, rows = json.loads(Path(path).read_text(encoding="utf-8")), {x["id"]: x for x in questions}, []
+    for r in saved["questions"]:
+        x = key[r["id"]]
+        lines = [c["claim"] for c in r["claims"]]
+        verdict, facts = ("ERROR", []) if r["verdict"] == "ERROR" else grade(x, lines, r.get("message") or ("" if lines else r["answer"]), r["outcome"])
+        rows.append(dict(r, verdict=verdict, facts=facts, expected_route=x["route"], page_right=page_right(x, r["cited"]) if lines else None))
+        if verdict != r["verdict"]:
+            print(f"{r['id']}  {r['verdict']} -> {verdict}   {r['question']}")
+    report(rows)
+    return rows
+
+
 def price(calls):
-    return sum((c.get("input_tokens") or 0) * (1 if c["endpoint"] == "llm" else .02) + (c.get("output_tokens") or 0) * 5 for c in calls) / 1e6
+    """What the calls cost, in dollars. A call without a token count (a lost connection) is priced high, never at zero."""
+    known = lambda c: c.get("input_tokens") is not None and (c["endpoint"] != "llm" or c.get("output_tokens") is not None)
+    return sum((c["input_tokens"] * (1 if c["endpoint"] == "llm" else .02) + (c.get("output_tokens") or 0) * 5) / 1e6 if known(c) else UNKNOWN for c in calls)
+
+
+def outdated(b):
+    """Summaries made before 28 December 2026, evening: consolidated pages of a bad scan and two-page annual reports were not read."""
+    return not b.get("reader") and (b.get("kind") == "results" and bool(b.get("scans")) or b.get("kind") == "annual_report" and not b.get("statements"))
 
 
 def prepare(app):
     """What a user does first: summarise each PDF once. It is saved in the evaluation chats, so it is paid only once."""
     from shared.chat_pdfs import saved_summaries
-    failed = []
     for name in DOCUMENTS:
         chat, package = app["where"][name]
-        if package in saved_summaries(app["q"].store.load(chat)["history"]):
+        old = saved_summaries(app["q"].store.load(chat)["history"])
+        if package in old and not outdated(old[package] if isinstance(old, dict) and isinstance(old[package], dict) else {}):
             continue
-        if price(app["gate"].attempts) > MOST:
-            print(f"Stopped: more than ${MOST:.2f} was spent.")
-            return failed + [name]
+        if price(app["gate"].attempts) + STEP["summary"] > MOST:
+            print(f"Stopped: the next summary could pass ${MOST:.2f}.")
+            return [name]
         app["connection"]["allow_calls"](40)
         print(f"  Summarising {name} (once) ...", flush=True)
         r = app["web"].request("POST", "/documents/ask", session_id=chat, json=dict(package_sha256=package, question=f"Summarise {name}.pdf", summarize=True))
-        if package not in saved_summaries(app["q"].store.load(chat)["history"]):
+        now = saved_summaries(app["q"].store.load(chat)["history"])
+        if package not in now or package in old and now[package] == old[package]:
             print("    not summarised:", (r.get("response") or {}).get("message") or r.get("message") or r.get("status"))
-            failed.append(name)
-    return failed
+            return [name]                            # one failure is enough: do not pay for the other eight first
+    return []
 
 
 def measure(questions, app):
     import exam
     q, gate, rows, turns, names = app["q"], app["gate"], [], {}, {package: n for n, (_, package) in app["where"].items()}
     for x in questions:
-        if price(gate.attempts) > MOST:
-            print(f"Stopped: more than ${MOST:.2f} was spent.")
+        if price(gate.attempts) + STEP["question"] > MOST:
+            print(f"Stopped: the next question could pass ${MOST:.2f}.")
             break
         if gate.limit - len(gate.attempts) < 30:
             app["connection"]["allow_calls"](100)
@@ -152,7 +261,7 @@ def report(rows):
     print(f"\nRight: {count(rows, 'RIGHT') / len(rows):.0%}, 95% range {low:.0%} to {high:.0%}")
     print("PART = something is right, but not everything that was needed. SILENT = no answer although the PDF has it. WRONG = the worst kind.")
     facts = [f for r in rows for f in r["facts"]]
-    print("\nNumbers:   " + "   ".join(f"{k} {percent(sum(f[k] for f in facts if k in f), sum(k in f for f in facts))}" for k in ("value", "unit", "period", "basis")))
+    print("\nNumbers:   " + "   ".join(f"{k} {percent(sum(f.get(k) is True for f in facts), sum(f.get(k) is not None for f in facts))}" for k in ("value", "metric", "unit", "period", "basis")))
     must = [r for r in rows if r["group"] == "no_answer"]
     quiet = [r for r in rows if not r["answered"] or r["group"] == "no_answer" and r["verdict"] == "RIGHT"]
     print(f"Refusals:  recall {percent(count(must, 'RIGHT'), len(must))}   precision {percent(sum(r['group'] == 'no_answer' for r in quiet), len(quiet))}")
@@ -174,6 +283,13 @@ def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
     questions = json.loads((HERE / "answer_questions.json").read_text(encoding="utf-8"))
+    if sys.argv[1:2] == ["again"]:
+        saved = sys.argv[2:] or sorted(map(str, (HERE / "results").glob("answers_*.json")))[-1:]
+        if not saved:
+            raise SystemExit("There are no saved answers yet.")
+        print(f"Marked again: {saved[0]}\n")
+        again(saved[0], questions)
+        return
     only = set(sys.argv[1:])
     if only:
         only |= {x["after"] for x in questions if x["id"] in only and x["after"]}
@@ -189,7 +305,7 @@ def main():
         first = len(app["gate"].attempts)
         print(f"  Preparing: {first} calls, ${price(app['gate'].attempts):.3f}\n")
         if failed:
-            print(f"No question was asked, because these PDFs have no summary: {', '.join(failed)}. The finished summaries are saved. Send this output, or run it again to try only the missing ones.")
+            print(f"No question was asked, because these PDFs have no summary yet: {', '.join(failed)}. The finished summaries are saved. Send this output, or run it again to try only the missing ones.")
             return
         rows = measure(questions, app)
         report(rows)

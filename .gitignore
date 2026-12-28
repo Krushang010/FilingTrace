@@ -27,3 +27,6 @@
 !/evaluation/**/*.md
 
 **/__pycache__/
+
+# saved answers hold passages of the PDFs
+/evaluation/results/

@@ -129,7 +129,7 @@ def statements(texts, where):
         for key, rx in wanted.items():
             found = []
             for i, l in enumerate(lines):
-                label = re.sub(r"^\s*(?:[IVX]+\s*\|\s*|\([a-zivx]+\)\s*|[a-z]\)\s*)", "", l)
+                label = re.sub(r"^\s*(?:[IVX]+\s*\|\s*|\([a-zivx]+\)\s*|[a-z]\)\s*|\d{1,2}\.\s+)", "", l)
                 if not re.match(rx, label, re.I) or re.search(r"proceeds", label, re.I):
                     continue
                 for near in (l, *lines[i + 1:i + 2], *lines[i - 1:i]):
@@ -145,10 +145,11 @@ def statements(texts, where):
                 page[key] = n
     if "revenue" not in got or "pat" not in got:
         return None
-    unit = re.search(r"(?:₹|Rs\.?|INR|rupees|in)\W{0,4}(?:in\s+)?(lakh|crore|million)", " ".join(texts[where["profit"]].split("\n")[:12]), re.I)
+    unit = re.search(r"(?:₹|Rs\.?|INR|rupees|in)\W{0,4}(?:H\s+)?(?:in\s+)?(lakh|crore|million)", " ".join(texts[where["profit"]].split("\n")[:12]), re.I)      # "in H crore": the font shows ₹ as H
     unit = unit[1].lower() if unit else ""
     scale = {"lakh": .01, "million": .1}.get(unit, 1)
-    years = re.findall(r"(?:March|December|June|September)\W+\d{1,2}\W+20(\d\d)", " ".join(texts[where["profit"]].split("\n")[:12]))
+    front = " ".join(texts[where["profit"]].split("\n")[:12])
+    years = re.findall(r"(?:March|December|June|September)\W+\d{1,2}\W+20(\d\d)", front) or re.findall(r"\b\d{1,2}(?:st|nd|rd|th)?\W+(?:March|December|June|September)\W+20(\d\d)", front)      # "March 31, 2026" or "31 March 2026"
     now = max(map(int, years)) if years else None
     for k in got:
         if k != "eps":
@@ -188,6 +189,19 @@ def statements(texts, where):
         gap = f", change {a - b:+.2f} percentage points" if u == "%" else f", change {(a / b - 1) * 100:+.1f}%" if b > 0 and a >= 0 and u in (" crore", "₹") else ""
         calc.append((f"{NAMES[k]} ({where['basis']}): {cols[0]} {f(a)}, {cols[1]} {f(b)}{gap}", page[k]))
     return dict(rows=show, pages=page, cols=cols, basis=where["basis"], calc=calc, sheets=[n for k, n in where.items() if k != "basis" and n])
+
+
+def from_halves(halves):
+    """The three statements of a report that shows two printed pages on one PDF page. halves: {(page, 0 or 1): text}
+    -> (statements with the PDF's own page numbers, [(page, text of that half)]), or (None, None)"""
+    texts = {2 * n + side: t for (n, side), t in halves.items()}
+    where = choose_pages(texts)[1]
+    st = statements(texts, where)
+    if not st:
+        return None, None
+    sheets = [(n // 2, texts[n]) for n in sorted(set(st["sheets"]))]
+    st.update(pages={k: n // 2 for k, n in st["pages"].items()}, sheets=sorted({n for n, _ in sheets}), calc=[(line, n // 2) for line, n in st["calc"]])
+    return st, sheets
 
 
 AMOUNT = re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?|[-\u2013\u2014]")
@@ -234,15 +248,14 @@ def statement_rows(text):
 def full_statements(doc):
     """The balance sheet, the profit and loss statement and the cash flow statement of an annual report, row by row, by code."""
     st, out = doc.get("statements") or {}, []
-    for n in sorted(set(st.get("sheets", []))):
-        text = doc["texts"][n]
+    for n, text in doc.get("halves") or [(n, doc["texts"][n]) for n in sorted(set(st.get("sheets", [])))]:
         head = " ".join(text.split("\n")[:12])
         rows, complete = statement_rows(text)
         title = next((t for rx, t in ((r"cash flow", "Cash flow statement"), (r"profit (?:and|&) loss", "Profit and loss statement"), (r"balance sheet", "Balance sheet")) if re.search(rx, head, re.I)), "Statement")
         years = [int(y) for y in re.findall(r"20\d\d", head) if 2000 < int(y) < 2100][-2:]
         if len(years) == 2 and years[0] < years[1]:      # printed with last year first
             rows = [(a, b, y, x) for a, b, x, y in rows]
-        unit = re.search(r"(?:₹|Rs\.?|INR|rupees|in)\W{0,4}(?:in\s+)?(lakh|crore|million)", head, re.I)
+        unit = re.search(r"(?:₹|Rs\.?|INR|rupees|in)\W{0,4}(?:H\s+)?(?:in\s+)?(lakh|crore|million)", head, re.I)
         if rows:
             out.append(dict(title=title, page=n, unit=f"₹ {unit[1].lower()}" if unit else "as printed", basis=st["basis"], columns=st["cols"], rows=[list(r) for r in rows], complete=complete))
     return out

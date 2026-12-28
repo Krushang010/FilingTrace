@@ -136,7 +136,7 @@ def number_passages(passages):
     return {i for i, p in passages.items() if p["side"] == "MGMT" and MONEY.search(p["text"]) and re.search(r"revenue|ebit|ebid|profit|margin|\bPAT\b|\bPBT\b|sales", p["text"], re.I)}
 
 
-def who_said(text, passages, pages, evidence=""):
+def who_said(text, passages, pages, evidence="", also=""):
     """Code, no model: which numbers of an answer were only said by an analyst, and which are printed nowhere in its sources.
     Returns ([(numbers, analyst)], [(number, how it can be calculated or '')])."""
     told, asked = set(), {}
@@ -148,6 +148,8 @@ def who_said(text, passages, pages, evidence=""):
             else:
                 told |= numbers(p["text"])
     mine, printed = numbers(text), numbers(evidence) | told | set(asked)
+    printed |= numbers(re.sub(r"(?<![\d,])(\d\d),(\d\d)(?![\d,])", r"\1 \2", evidence))      # a split said as "60,40" is two numbers
+    near = mine | numbers(also)                      # the two amounts of a difference can stand in the next sentence of the answer
     by, loose = {}, []
     for n in sorted(mine):
         if n in asked and n not in told and (n > 12 or n != int(n)):
@@ -155,7 +157,7 @@ def who_said(text, passages, pages, evidence=""):
         elif n not in printed and n > 12 or n not in printed and n != int(n):
             if any(round(n * f, 4) in printed for f in (10, 100, 1000, .1, .01, .001)):
                 continue                             # the same amount in another unit
-            pairs = [(a, b) for a in sorted(mine & printed, reverse=True) for b in sorted(mine & printed) if a != b and b]
+            pairs = [(a, b) for a in sorted(near & printed, reverse=True) for b in sorted(near & printed) if a != b and b]
             how = next((f"{a:g} {sign} {b:g}" for a, b in pairs for sign, v in (("-", a - b), ("+", a + b), ("÷", a / b * 100), ("growth from", (a / b - 1) * 100)) if abs(abs(v) - n) <= max(.006 * n, .0051)), "")
             loose.append((n, how.replace(" growth from ", " compared with ")))
     return [(ns, who) for who, ns in by.items()], loose

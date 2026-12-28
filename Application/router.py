@@ -68,14 +68,24 @@ def ending(r, where):
     return r
 
 
+def number_frame(history, company):
+    """What was the last question about, if it was about a company figure? It counts also when no answer was found:
+    "And last year?" after an unanswered "What was the profit in Q2?" still means the profit in Q2."""
+    frame = None
+    for question, turn in history[-4:]:
+        saved = ((turn or {}).get("response") or {}).get("number_frame")
+        asked = None if saved or SUMMARY_WORD.search(question) else engine.understand(question, company, frame)
+        frame = saved or (dict(metrics=asked["metrics"], periods=[list(p) for p in asked["periods"]], basis=asked["basis"], headline=asked["headline"]) if asked else None)
+    return frame
+
+
 def route(question, history, package, company, summarize=False):
     """Which engine? Decided by code, for free. No word of the question is ever dropped."""
     if about_company(question):
         return dict(action="retrieve", question=question, whole_company=True, history=tuple(history[-4:]), _legacy=dict(action="retrieve", question=question))
     whole = whole_document(question, company)
     old = live.prior_route(same_source(question), history, package, company, whole and not SEVERAL.search(question))
-    last = ((history[-1][1] or {}).get("response") or {}) if history else {}
-    asked = None if SUMMARY_WORD.search(question) else engine.understand(question, company, last.get("number_frame"))
+    asked = None if SUMMARY_WORD.search(question) else engine.understand(question, company, number_frame(history, company))
     if asked:
         return dict(action="retrieve", question=question, asked=asked, legacy=old, history=tuple(history[-4:]))
     # Every other question about the PDFs goes to the research agent, in the user's own words. The older routes are only

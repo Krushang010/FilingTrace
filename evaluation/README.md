@@ -45,9 +45,32 @@ An AI judge scores faithfulness. A person checks a sample of its verdicts, and t
 
 | Mark | Meaning |
 |---|---|
-| RIGHT | Everything that was needed, with the right unit, period and basis |
+| RIGHT | Every number has the right value, sign, metric, unit, period and basis, or every needed point is there |
 | PART | Something is right, something is missing or not said |
-| SILENT | No answer, although the PDF has it |
-| WRONG | Another number, or an answer where the PDF has none |
+| SILENT | No answer to what was asked, although the PDF has it |
+| WRONG | Another number, or the right digits for another metric, period, unit or basis, or a number where the PDFs give none |
 
-Two questions are traps made by the companies themselves: an annual report with swapped headings, and a transcript that says 19.5 billion instead of 195.
+Three commands:
+
+| Command | Cost |
+|---|---|
+| `python evaluation/check.py` | free: good and bad answers on purpose, is the examiner right? |
+| `python evaluation/answer_test.py again` | free: marks the newest saved answers again |
+| `python evaluation/answer_test.py A001 A021` | paid: asks only these |
+
+Prose is marked with word patterns. They catch a wrong direction, not every wrong nuance. Faithfulness needs a judge that is checked against a human: next.
+
+## Changes to the answer key after the first run, 28 December 2026
+
+The key was read against the PDFs again, for every question that was not RIGHT and for those with a weak pattern.
+
+| Question | Change | Reason |
+|---|---|---|
+| A012 | call p. 12 and 13 count as a right page | the wording stays strict: higher production must be named, so it stays PART |
+| A013, A026, A043 | no change to the key, the rule changed | a right answer was punished for naming the wrong figure, or for adding a true fact |
+| A016 | 860 and 1,327 together count | the 2,187 of p. 29 is their sum. 860 alone stays PART |
+| A041 | "grew" is needed, an answer marked incomplete by the app is never RIGHT | it was RIGHT and should not have been |
+| A060 | the levels 3.4 and 3.32 are no longer needed | analysts said them, the question asks for management |
+| all numbers | metric and period on all 33, basis on 18, more pages that prove the answer | sign, metric and period were not checked before |
+
+Same saved answers: 45 of 60 with the first rules, 49 of 60 with these.

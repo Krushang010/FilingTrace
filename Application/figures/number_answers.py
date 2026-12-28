@@ -125,15 +125,29 @@ def number_answer(research, store, chat, pkg, question, snapshot, asked, more=No
     cites, facts = Cites(), []
 
     def add(p, metrics, quarter, source):
+        start = len(facts)
         for m in metrics:
             when = engine.period(m.get("period"))
             ids = cites.find(snapshots[p], m["pages"], m.get("seen", m["value"]), m.get("line")) if when and not m.get("calculated") else []
             if ids:
-                special = engine.own_name(m["metric"], m["value"], next(e["text"] for e in cites.evidence if e["evidence_id"] == ids[0]))
+                text = next(e["text"] for e in cites.evidence if e["evidence_id"] == ids[0])
+                special = engine.own_name(m["metric"], m["value"], text)
+                if m["metric"].endswith("_margin") and re.search(rf"(?<![\d.]){m['value']:g}\s*(?:%|per ?cent)\s+(?:of|on)\s+total\s+income", text, re.I):
+                    m = dict(m, conflict=". ".join(x for x in ((m.get("conflict") or "").rstrip("."), "The company measures it against total income, not against revenue") if x))
                 old = ids if "seen" in m else cites.find(snapshots[p], m["pages"], m["prior"], m.get("line")) if m.get("prior") is not None else []
                 facts.append(dict(metric=m["metric"], basis=m["basis"], period=when, value=m["value"], unit=m.get("unit") or "", prior=m["prior"] if old else None, prior_ids=old,
                                   stated=m.get("yoy_pct"), source=source, quarter=quarter, ids=ids, special=special, sheet=bool(b and b.get("kind") == "results"), conflict=(m.get("conflict") or "").rstrip("."), rates=m.get("rates") or []))
-    unread, unseen, ebitda = {}, False, []
+        for f in facts[start:]:
+            f.update(spoken=p in calls, filed=bool(b and b.get("kind") in ("results", "annual_report")))
+    unread, unseen, ebitda, own_way = {}, False, [], {}
+
+    def code_read(p, quarter, source):
+        """The plain tables of a presentation, by code. Only what its summary did not bring."""
+        if snapshots[p]["document"].get("document_type") != "investor_presentation":
+            return
+        have = {(f["metric"], f["period"], f["basis"]) for f in facts if not f.get("spoken")}
+        found = document_summary.printed_metrics([(c["metadata"].get("page"), c["text"]) for c in snapshots[p]["chunks"]])
+        add(p, [m for m in found if (m["metric"], engine.period(m["period"]), m["basis"]) not in have], quarter, source)
     for d in documents:
         p = d["package_sha256"]
         b = known.get(p)
@@ -145,9 +159,16 @@ def number_answer(research, store, chat, pkg, question, snapshot, asked, more=No
         elif b and snapshots.get(p) and company_key(snapshots[p]["document"].get("company")) == company_key(company):
             kind = "results PDF" if b.get("kind") == "results" else KINDS.get(snapshots[p]["document"].get("document_type"), "document")
             ebitda += [(e["basis"], engine.period(e["period"]), e["with"], e["without"], ebitda_proof(cites, snapshots[p], b, e["basis"])) for e in b.get("ebitda") or []]
+            for e in b.get("ebitda") or []:          # does the company print its EBITDA in the same PDF, and with or without other income?
+                for c in snapshots[p]["chunks"]:
+                    if "ebitda" in c["text"].lower() and {round(e["with"], 2), round(e["without"], 2)} & text_tools.numbers(c["text"]) == {round(e["without"], 2)} != {round(e["with"], 2)}:
+                        own_way.setdefault((e["basis"], engine.period(e["period"])), (p, c))
             add(p, numbers_of(b, None, None), engine.period(b.get("period")), f"{b.get('period') or ''} {kind}".strip())
+            code_read(p, engine.period(b.get("period")), f"{b.get('period') or ''} {kind}".strip())
         else:
             unseen = True
+            if snapshots.get(p) and company_key(snapshots[p]["document"].get("company")) == company_key(company):
+                code_read(p, None, KINDS.get(snapshots[p]["document"].get("document_type"), "document"))
     own = engine.period((known.get(pkg) or {}).get("period") or "") if pkg not in calls else calls[pkg][0]
     active = own if own and own[0][0] == "Q" else None
     quarters = [c[0] for c in calls.values()] or sorted({f["quarter"] for f in facts if f["quarter"] and f["quarter"][0][0] == "Q"}, key=engine.order)      # a chat with only a results PDF
@@ -156,6 +177,12 @@ def number_answer(research, store, chat, pkg, question, snapshot, asked, more=No
     for basis, when, full, bare, ids in ebitda:      # no call gives EBITDA for this period: the results PDF is enough to work it out
         if ids and when and (when not in have or basis == asked["basis"] and not any(f["metric"] == "ebitda" and f["period"] == when and f["basis"] == basis for f in facts)):
             old = next((x for x in ebitda if x[0] == basis and x[1] == (when[0], when[1] - 1)), None)
+            if own_way:                              # the company prints its own EBITDA, without other income: use its way
+                at = own_way.get((basis, when))
+                facts.append(dict(metric="ebitda", basis=basis, period=when, value=bare, unit="INR crore", prior=old and old[3], prior_ids=ids if old else [], stated=None, source="results PDF", quarter=when if when[0][0] == "Q" else None,
+                                  ids=[cites.add(at[1], at[0]), *ids] if at else ids, special="", sheet=True, filed=True, rates=[],
+                                  conflict=("The company prints this EBITDA itself, without" if at else "Worked out the way the company does it, without") + f" other income. With other income it is {full:,.2f} crore ({basis})"))
+                continue
             facts.append(dict(metric="ebitda", basis=basis, period=when, value=full, unit="INR crore", prior=old and old[2], prior_ids=ids if old else [], stated=None, source="results PDF", quarter=when if when[0][0] == "Q" else None, ids=ids, special="", sheet=True, rates=[],
                               conflict=f"The filing does not print EBITDA. It is worked out from its rows and includes other income. Without it: {bare:,.2f} crore" + (f" against {old[3]:,.2f} a year earlier" if old else "") + f" ({basis})"))
     if "net_sales" in asked["metrics"] and not any(f["metric"] == "net_sales" for f in facts):

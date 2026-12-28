@@ -164,6 +164,17 @@ def page_text(page):
     return words_text(flat, blocks, hid)
 
 
+def half_texts(page):
+    """An annual report often shows two printed pages side by side. The text of the left one and of the right one."""
+    flat, blocks, hid = page_words(page)
+    blocks = sorted(blocks, key=lambda b: min(w[1] for l in b for w in l))      # the heading can be stored last in the file
+    middle, out = (page.rect.x0 + page.rect.x1) / 2, []
+    for left in (True, False):
+        mine = lambda w: ((w[0] + w[2]) / 2 < middle) == left
+        out.append(words_text([w for w in flat if mine(w)], [[k for l in b for k in [[w for w in l if mine(w)]] if k] for b in blocks], hid)[0])
+    return out
+
+
 def words_text(flat, blocks, hid):
     icon = lambda ws: [w for w in ws if not re.fullmatch(r"[\ue000-\uf8ff]+", w[4])]      # bullets drawn as symbols
     flat, blocks = icon(flat), [[icon(l) for l in b if icon(l)] for b in blocks]

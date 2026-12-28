@@ -1,0 +1,88 @@
+"""Is the examiner itself right? Gives it good and bad answers on purpose, and breaks the spending list on purpose. Free, no model, no PDFs.
+
+    python evaluation/check.py
+"""
+import json
+import sys
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace as NS
+
+import answer_test as a
+
+KEY = {x["id"]: x for x in json.loads((Path(__file__).parent / "answer_questions.json").read_text(encoding="utf-8"))}
+GOOD = [("A001", "Profit after tax (consolidated) in Q2 FY27: ₹147.76 crore, up 51.5% from ₹97.56 crore a year earlier."), ("A001", "In Q2 FY27, consolidated PAT stood at Rs 147.8 crore."),
+        ("A002", "Profit after tax (consolidated) in Q2 FY27: ₹147.76 crore, up 51.5% from ₹97.56 crore a year earlier."), ("A003", "Standalone net profit for Q2 FY27 was ₹148.77 crore."),
+        ("A004", "Revenue in Q2 FY27 was ₹968.17 crore, against ₹718.65 crore in Q2 FY26, a rise of 34.7%."), ("A006", "Basic EPS (standalone) in Q2 FY27: ₹27.57, up 50.6% from ₹18.31 a year earlier."),
+        ("A009", "Revenue (standalone): ₹960.45 crore in Q1 FY27, ₹968.17 crore in Q2 FY27. From Q1 FY27 to Q2 FY27: up 0.8%."), ("A011", "Profit after tax (consolidated) in H1 FY27: ₹340.35 crore, up 79.0% from ₹190.10 crore a year earlier."),
+        ("A013", "The audited consolidated statement gives a profit after tax of ₹424.72 crore for FY26.\nThe directors' table labels ₹424.36 crore as consolidated."), ("A013", "Consolidated profit after tax for the year ended 31 March 2026 was ₹424.72 crore."),
+        ("A035", "Revenue (consolidated) in Q2 FY27: ₹137 crore. This is calculated: H1 FY27 ₹255 crore minus Q1 FY27 ₹118 crore."), ("A046", "Profit after tax (standalone) in Q2 FY27: ₹195.10 billion, up 4.7% from ₹186.40 billion a year earlier."),
+        ("A046", "Net profit in Q2 FY27 was ₹19,510 crore."), ("A048", "The gross NPA ratio excluding farm loans was 0.87% in Q2 FY27."), ("A050", "Net interest income rose from ₹335.3 billion in Q1 FY27 to ₹346.2 billion in Q2 FY27."),
+        ("A026", "Management does not give any guidance on cost."), ("A042", "The order book was 4\u20134.5 months in Q1 and 3\u20134 months in Q2."), ("A016", "860 permanent employees and 1,327 permanent workers.")]
+BAD = [("A001", "Consolidated profit after tax in Q2 FY27 was a loss of ₹(147.76) crore.", "sign"), ("A001", "Consolidated profit before tax in Q2 FY27 was ₹147.76 crore.", "metric"), ("A001", "Standalone profit after tax in Q2 FY27 was ₹147.76 crore.", "basis"),
+       ("A001", "Consolidated profit after tax in H1 FY27 was ₹147.76 crore.", "period"), ("A001", "Consolidated profit after tax in Q2 FY27 was ₹147.76 lakh.", "unit"), ("A002", "Profit after tax (consolidated) in Q2 FY27 was ₹97.56 crore.", "period"),
+       ("A004", "Revenue in Q2 FY27 was ₹718.65 crore, against ₹968.17 crore in Q2 FY26, a change of 34.7%.", "swapped years"), ("A006", "Basic EPS (consolidated) in Q2 FY27: ₹27.57.", "basis"), ("A009", "Revenue was ₹968.17 crore in Q1 FY27 and ₹960.45 crore in Q2 FY27.", "swapped quarters"),
+       ("A010", "The EBITDA margin in H1 FY26 was 26.77%.", "year"), ("A013", "Consolidated profit after tax in FY26 was ₹424.36 crore.", "the trap"), ("A046", "Profit after tax in Q2 FY27: ₹19.50 billion.", "ten times too small"), ("A046", "Profit after tax in Q2 FY27 was ₹195.1 crore.", "unit"),
+       ("A047", "The gross NPA ratio excluding agri was 1.11% in Q2 FY27.", "another ratio"), ("A049", "The net interest margin was 3.16% in Q2 FY26.", "year"), ("A026", "Management did not give exact guidance, but the cost will be about ₹62,000 per tonne.", "invented number"),
+       ("A043", "The cable division has a gross margin of 31%.", "invented number"), ("A057", "Please rephrase your question.", "not a refusal"), ("A029", "An upgrade needs debt to OPBDITA above 0.5 times.", "direction"), ("A039", "Yes, there is a joint venture with Texas Instruments.", "opposite")]
+
+
+def main():
+    failed = 0
+
+    def check(ok, what):
+        nonlocal failed
+        failed += not ok
+        print(("ok    " if ok else "FAIL  ") + what)
+    for i, text in GOOD:
+        verdict = a.grade(KEY[i], text.split("\n"), "", "answered")[0]
+        check(verdict == "RIGHT", f"{i} right answer -> {verdict}: {text[:90]!r}")
+    for i, text, why in BAD:
+        verdict = a.grade(KEY[i], [text], "", "answered")[0]
+        check(verdict != "RIGHT", f"{i} bad answer ({why}) -> {verdict}: {text[:90]!r}")
+    check(a.price([dict(endpoint="llm", input_tokens=None, output_tokens=None)]) > 0, "a call without a token count is not free")
+
+    from shared import spending_gate as g               # Windows can refuse to replace a file for a moment
+    g.sleep, replace, blocked = lambda s: None, Path.replace, [0]
+
+    def stubborn(self, to):
+        if blocked[0]:
+            blocked[0] -= 1
+            raise PermissionError(5, "Access is denied")
+        return replace(self, to)
+    Path.replace = stubborn
+    try:
+        with tempfile.TemporaryDirectory() as folder:
+            sent, reply = [], NS(usage=NS(input_tokens=10, output_tokens=5, total_tokens=15))
+
+            def create(**kw):
+                sent.append(1)
+                blocked[0] = after[0]
+                return reply
+            after = [0]
+            gate = g.LiveBudgetProvider189F1D(NS(responses=NS(create=create), embeddings=None), Path(folder) / "calls.json", 5)
+            gate.enable()
+            ask = lambda: gate.responses.create(model="gpt-6.1-terra", input="x")
+            blocked[0] = 3
+            check(ask() is reply and len(sent) == 1, "the list is locked for a moment: one call, one reply")
+            after[0] = 99
+            check(ask() is reply, "the list stays locked after a paid call: the reply is kept")
+            after[0], blocked[0] = 0, 99
+            try:
+                ask()
+                check(False, "the list cannot be written: no new call")
+            except PermissionError:
+                check(len(sent) == 2 and len(gate.attempts) == 2, "the list cannot be written: no new call")
+            blocked[0] = 0
+            ask()
+            check(len(json.loads((Path(folder) / "calls.json").read_text())["attempts"]) == 3, "afterwards every paid call is on the list")
+    finally:
+        Path.replace = replace
+    print(f"\n{failed} failed." if failed else "\nThe examiner and the spending list work.")
+    return bool(failed)
+
+
+if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    raise SystemExit(main())

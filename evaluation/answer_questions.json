@@ -14,13 +14,12 @@
     ],
     "unit": "crore",
     "period": "Q2 FY27",
-    "basis": "consolidated"
+    "basis": "consolidated",
+    "metric": "pat"
    }
   ],
   "say": [],
-  "never": [
-   "148\\.77[^.\\n]{0,40}consolidated|consolidated[^.\\n]{0,60}148\\.77"
-  ],
+  "never": [],
   "pages": {
    "imfa_results_q2": [
     10
@@ -46,12 +45,17 @@
     ],
     "unit": "crore",
     "period": "Q2 FY26",
-    "basis": null
+    "basis": "consolidated",
+    "metric": "pat"
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "imfa_results_q2": [
+    10
+   ]
+  },
   "after": "A001",
   "refuse": false,
   "why": ""
@@ -72,12 +76,20 @@
     ],
     "unit": "crore",
     "period": "Q2 FY27",
-    "basis": "standalone"
+    "basis": "standalone",
+    "metric": "pat"
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "imfa_results_q2": [
+    3,
+    22,
+    34,
+    37
+   ]
+  },
   "after": "A001",
   "refuse": false,
   "why": ""
@@ -97,23 +109,32 @@
     ],
     "unit": "crore",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": null,
+    "metric": "revenue"
    },
    {
     "values": [
      718.65
     ],
     "unit": "crore",
-    "period": null,
-    "basis": null
+    "period": "Q2 FY26",
+    "basis": null,
+    "metric": "revenue",
+    "loose": [
+     "period"
+    ]
    },
    {
     "values": [
      34.72
     ],
     "unit": "%",
-    "period": null,
-    "basis": null
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "revenue",
+    "loose": [
+     "period"
+    ]
    }
   ],
   "say": [],
@@ -145,7 +166,16 @@
    "sales volume|higher volume|capacity"
   ],
   "never": [],
-  "pages": {},
+  "pages": {
+   "imfa_call_q2": [
+    3
+   ],
+   "imfa_results_q2": [
+    31,
+    32,
+    37
+   ]
+  },
   "after": "A004",
   "refuse": false,
   "why": ""
@@ -166,7 +196,12 @@
     ],
     "unit": "₹",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": null,
+    "metric": "eps",
+    "basis_of": {
+     "27.37": "consolidated",
+     "27.57": "standalone"
+    }
    }
   ],
   "say": [],
@@ -200,12 +235,28 @@
     ],
     "unit": "crore",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": null,
+    "metric": "ebitda",
+    "basis_of": {
+     "235.04": "standalone",
+     "241.82": "standalone",
+     "234.87": "consolidated",
+     "240.3": "consolidated"
+    }
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "imfa_results_q2": [
+    3,
+    10,
+    22,
+    31,
+    34,
+    37
+   ]
+  },
   "after": null,
   "refuse": false,
   "why": "with other income 241.82 or 240.30, without it 235.04 or 234.87"
@@ -225,14 +276,16 @@
     ],
     "unit": "crore",
     "period": "H1 FY27",
-    "basis": "consolidated"
+    "basis": "consolidated",
+    "metric": "pbt"
    }
   ],
   "say": [],
   "never": [],
   "pages": {
    "imfa_results_q2": [
-    10
+    10,
+    13
    ]
   },
   "after": null,
@@ -254,7 +307,8 @@
     ],
     "unit": "crore",
     "period": "Q1 FY27",
-    "basis": null
+    "basis": null,
+    "metric": "revenue"
    },
    {
     "values": [
@@ -262,12 +316,21 @@
     ],
     "unit": "crore",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": null,
+    "metric": "revenue"
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "imfa_results_q2": [
+    3,
+    10,
+    22,
+    34,
+    37
+   ]
+  },
   "after": null,
   "refuse": false,
   "why": ""
@@ -284,24 +347,31 @@
    {
     "values": [
      26.77,
-     26.7,
-     27.6,
-     27.7,
+     26.76,
      27.74,
-     27.72,
-     26.8
+     27.71
     ],
     "unit": "%",
     "period": "H1 FY27",
-    "basis": null
+    "basis": null,
+    "metric": "ebitda_margin"
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "imfa_results_q2": [
+    3,
+    10,
+    22,
+    32,
+    34,
+    37
+   ]
+  },
   "after": null,
   "refuse": false,
-  "why": "516.31 of 1,928.62 without other income, about 27.7 with it"
+  "why": "516.31 of 1,928.62 without other income, 27.74 with it. Consolidated 26.76 and 27.71"
  },
  {
   "id": "A011",
@@ -318,23 +388,34 @@
     ],
     "unit": "crore",
     "period": "H1 FY27",
-    "basis": "consolidated"
+    "basis": "consolidated",
+    "metric": "pat"
    },
    {
     "values": [
      190.1
     ],
     "unit": "crore",
-    "period": null,
-    "basis": null
+    "period": "H1 FY26",
+    "basis": "consolidated",
+    "metric": "pat",
+    "loose": [
+     "period",
+     "basis"
+    ]
    },
    {
     "values": [
      79.04
     ],
     "unit": "%",
-    "period": null,
-    "basis": null
+    "period": "H1 FY27",
+    "basis": "consolidated",
+    "metric": "pat",
+    "loose": [
+     "period",
+     "basis"
+    ]
    }
   ],
   "say": [],
@@ -358,18 +439,22 @@
   ],
   "facts": [],
   "say": [
-   "production",
+   "production|volume",
    "start-?up|stabili"
   ],
   "never": [],
   "pages": {
    "imfa_results_q2": [
     37
+   ],
+   "imfa_call_q2": [
+    12,
+    13
    ]
   },
   "after": null,
   "refuse": false,
-  "why": ""
+  "why": "the slide says \"higher production levels\" plus start-up. \"Consumed more\" alone is not enough"
  },
  {
   "id": "A013",
@@ -386,7 +471,8 @@
     ],
     "unit": "crore",
     "period": "FY26",
-    "basis": "consolidated"
+    "basis": "consolidated",
+    "metric": "pat"
    }
   ],
   "say": [],
@@ -418,12 +504,28 @@
     ],
     "unit": "crore",
     "period": "FY26",
-    "basis": null
+    "basis": null,
+    "metric": "revenue"
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "imfa_annual_fy26": [
+    22,
+    27,
+    74,
+    110
+   ],
+   "imfa_results_q2": [
+    3,
+    10,
+    22
+   ],
+   "imfa_rating": [
+    5
+   ]
+  },
   "after": null,
   "refuse": false,
   "why": ""
@@ -441,16 +543,33 @@
     "values": [
      15.03,
      15.01,
-     14.7
+     14.67,
+     14.69
     ],
     "unit": "%",
     "period": "FY26",
-    "basis": null
+    "basis": null,
+    "metric": "pat_margin"
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "imfa_annual_fy26": [
+    22,
+    27,
+    74,
+    110
+   ],
+   "imfa_results_q2": [
+    3,
+    10,
+    22
+   ],
+   "imfa_rating": [
+    5
+   ]
+  },
   "after": null,
   "refuse": false,
   "why": ""
@@ -465,17 +584,18 @@
   ],
   "facts": [],
   "say": [
-   "2,?187"
+   "2,?187|860[^.]*1,?327"
   ],
   "never": [],
   "pages": {
    "imfa_annual_fy26": [
-    29
+    29,
+    31
    ]
   },
   "after": null,
   "refuse": false,
-  "why": ""
+  "why": "the report says 2,187 on p.29: 860 employees and 1,327 workers on p.31"
  },
  {
   "id": "A017",
@@ -492,7 +612,11 @@
   "never": [],
   "pages": {
    "imfa_annual_fy26": [
-    27
+    27,
+    100
+   ],
+   "imfa_results_q2": [
+    7
    ]
   },
   "after": null,
@@ -625,7 +749,7 @@
   ],
   "facts": [],
   "say": [
-   "not (?:been |yet )?(?:successful|won)|no (?:success|breakthrough|update)|has(?:n't| not)"
+   "not (?:been |yet )?(?:successful|won)|not have .{0,20}won|no (?:success|breakthrough)|has(?:n't| not) won"
   ],
   "never": [],
   "pages": {
@@ -670,6 +794,7 @@
   ],
   "facts": [],
   "say": [
+   "far.?flung|sites|mines",
    "subsidiary"
   ],
   "never": [],
@@ -696,7 +821,11 @@
   "pages": {},
   "after": null,
   "refuse": true,
-  "why": "they say they give no such guidance"
+  "why": "they say they give no such guidance",
+  "allowed": [
+   1500,
+   2000
+  ]
  },
  {
   "id": "A027",
@@ -712,7 +841,8 @@
   "pages": {},
   "after": null,
   "refuse": true,
-  "why": ""
+  "why": "",
+  "allowed": []
  },
  {
   "id": "A028",
@@ -728,7 +858,8 @@
   "pages": {},
   "after": null,
   "refuse": true,
-  "why": "not reported yet"
+  "why": "not reported yet",
+  "allowed": []
  },
  {
   "id": "A029",
@@ -740,7 +871,7 @@
   ],
   "facts": [],
   "say": [
-   "0\\.5"
+   "(?:below|less than|under|lower than) 0\\.5"
   ],
   "never": [],
   "pages": {
@@ -817,15 +948,24 @@
     ],
     "unit": "crore",
     "period": "H1 FY27",
-    "basis": null
+    "basis": "consolidated",
+    "metric": "revenue",
+    "loose": [
+     "basis"
+    ]
    },
    {
     "values": [
      33.7
     ],
     "unit": "%",
-    "period": null,
-    "basis": null
+    "period": "H1 FY27",
+    "basis": "consolidated",
+    "metric": "revenue",
+    "loose": [
+     "basis",
+     "period"
+    ]
    }
   ],
   "say": [],
@@ -855,12 +995,20 @@
     ],
     "unit": "%",
     "period": "H1 FY27",
-    "basis": null
+    "basis": "consolidated",
+    "metric": "ebitda_margin",
+    "loose": [
+     "basis"
+    ]
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "tempsens_call_q2": [
+    5
+   ]
+  },
   "after": null,
   "refuse": false,
   "why": "of total income, as the company states it. 21.5 on revenue"
@@ -880,7 +1028,11 @@
     ],
     "unit": "crore",
     "period": "Q1 FY27",
-    "basis": null
+    "basis": "consolidated",
+    "metric": "pat",
+    "loose": [
+     "basis"
+    ]
    }
   ],
   "say": [],
@@ -909,12 +1061,24 @@
     ],
     "unit": "crore",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": "consolidated",
+    "metric": "revenue",
+    "loose": [
+     "basis"
+    ]
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "tempsens_call_q1": [
+    5,
+    6
+   ],
+   "tempsens_call_q2": [
+    5
+   ]
+  },
   "after": null,
   "refuse": false,
   "why": "never stated: 255 minus 118"
@@ -934,12 +1098,24 @@
     ],
     "unit": "crore",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": "consolidated",
+    "metric": "ebitda",
+    "loose": [
+     "basis"
+    ]
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "tempsens_call_q1": [
+    5,
+    6
+   ],
+   "tempsens_call_q2": [
+    5
+   ]
+  },
   "after": "A035",
   "refuse": false,
   "why": "54.9 minus 26.6"
@@ -959,12 +1135,24 @@
     ],
     "unit": "crore",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": "consolidated",
+    "metric": "pat",
+    "loose": [
+     "basis"
+    ]
    }
   ],
   "say": [],
   "never": [],
-  "pages": {},
+  "pages": {
+   "tempsens_call_q1": [
+    5,
+    6
+   ],
+   "tempsens_call_q2": [
+    5
+   ]
+  },
   "after": null,
   "refuse": false,
   "why": "35.7 minus 16.3"
@@ -1001,7 +1189,7 @@
   ],
   "facts": [],
   "say": [
-   "\\bno\\b|not"
+   "\\bno (?:joint venture|JV)\\b|^no\\b"
   ],
   "never": [],
   "pages": {
@@ -1048,7 +1236,8 @@
   "facts": [],
   "say": [
    "8\\.8",
-   "74|recover"
+   "74|recover",
+   "grew|growth|grown"
   ],
   "never": [],
   "pages": {
@@ -1061,7 +1250,7 @@
   },
   "after": null,
   "refuse": false,
-  "why": ""
+  "why": "the Q2 call prints \"2nd half\" for the first half: it grew to about 74 crore"
  },
  {
   "id": "A042",
@@ -1103,7 +1292,8 @@
   "pages": {},
   "after": null,
   "refuse": true,
-  "why": "they decline to give it"
+  "why": "they decline to give it",
+  "allowed": []
  },
  {
   "id": "A044",
@@ -1119,7 +1309,8 @@
   "pages": {},
   "after": null,
   "refuse": true,
-  "why": ""
+  "why": "",
+  "allowed": []
  },
  {
   "id": "A045",
@@ -1138,7 +1329,11 @@
     ],
     "unit": "bn",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": "standalone",
+    "metric": "nii",
+    "loose": [
+     "basis"
+    ]
    }
   ],
   "say": [],
@@ -1171,7 +1366,13 @@
     ],
     "unit": "bn",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": null,
+    "metric": "pat",
+    "basis_of": {
+     "195.1": "standalone",
+     "195": "standalone",
+     "207.0": "consolidated"
+    }
    }
   ],
   "say": [],
@@ -1203,8 +1404,13 @@
      1.11
     ],
     "unit": "%",
-    "period": null,
-    "basis": null
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "gnpa",
+    "loose": [
+     "period"
+    ],
+    "not_near": "agri|farm"
    }
   ],
   "say": [],
@@ -1237,8 +1443,13 @@
      0.87
     ],
     "unit": "%",
-    "period": null,
-    "basis": null
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "gnpa",
+    "loose": [
+     "period"
+    ],
+    "near": "agri|farm"
    }
   ],
   "say": [],
@@ -1269,8 +1480,12 @@
      3.32
     ],
     "unit": "%",
-    "period": null,
-    "basis": null
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "nim",
+    "loose": [
+     "period"
+    ]
    }
   ],
   "say": [],
@@ -1304,7 +1519,11 @@
     ],
     "unit": "bn",
     "period": "Q1 FY27",
-    "basis": null
+    "basis": "standalone",
+    "metric": "nii",
+    "loose": [
+     "basis"
+    ]
    },
    {
     "values": [
@@ -1313,7 +1532,11 @@
     ],
     "unit": "bn",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": "standalone",
+    "metric": "nii",
+    "loose": [
+     "basis"
+    ]
    }
   ],
   "say": [],
@@ -1346,14 +1569,27 @@
     ],
     "unit": "bn",
     "period": "Q2 FY27",
-    "basis": null
+    "basis": null,
+    "metric": "pat",
+    "basis_of": {
+     "195.1": "standalone",
+     "195": "standalone",
+     "207.0": "consolidated"
+    }
    }
   ],
   "say": [],
   "never": [
    "19\\.5\\s*(?:billion|bn)|1,?950 crore"
   ],
-  "pages": {},
+  "pages": {
+   "hdfc_presentation_q2": [
+    2,
+    3,
+    4,
+    28
+   ]
+  },
   "after": null,
   "refuse": false,
   "why": "TRAP: the transcript misprints 195 billion as 19.5 billion"
@@ -1368,9 +1604,11 @@
   ],
   "facts": [],
   "say": [
-   "constant|steady|no (?:signs|impact)|not"
+   "constant|steady|unchanged|no (?:signs|impact|deterioration|concern)|did not hurt|not (?:been )?(?:hurt|affected)"
   ],
-  "never": [],
+  "never": [
+   "(?:rains?|monsoon)\\s+(?:has |have |had |did )?hurt"
+  ],
   "pages": {
    "hdfc_call_q2": [
     7
@@ -1434,9 +1672,11 @@
   ],
   "facts": [],
   "say": [
-   "upward|improve|bottom|positive"
+   "upward|improve|positive"
   ],
-  "never": [],
+  "never": [
+   "margins? (?:will|to) (?:fall|decline|worsen)"
+  ],
   "pages": {
    "hdfc_call_q2": [
     10,
@@ -1461,7 +1701,8 @@
   "pages": {},
   "after": null,
   "refuse": true,
-  "why": ""
+  "why": "",
+  "allowed": []
  },
  {
   "id": "A057",
@@ -1477,7 +1718,8 @@
   "pages": {},
   "after": null,
   "refuse": true,
-  "why": ""
+  "why": "",
+  "allowed": []
  },
  {
   "id": "A058",
@@ -1497,7 +1739,8 @@
   "pages": {},
   "after": null,
   "refuse": true,
-  "why": "another company"
+  "why": "another company",
+  "allowed": []
  },
  {
   "id": "A059",
@@ -1513,7 +1756,8 @@
   "pages": {},
   "after": null,
   "refuse": true,
-  "why": ""
+  "why": "",
+  "allowed": []
  },
  {
   "id": "A060",
@@ -1525,8 +1769,9 @@
   ],
   "facts": [],
   "say": [
-   "3\\.4",
-   "3\\.3"
+   "Q1",
+   "bottom|upward|positive",
+   "cost of funds|40"
   ],
   "never": [],
   "pages": {
@@ -1544,6 +1789,6 @@
   },
   "after": null,
   "refuse": false,
-  "why": ""
+  "why": "the levels 3.4 and 3.32 were said by analysts, not by management"
  }
 ]

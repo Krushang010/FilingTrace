@@ -6,6 +6,7 @@ Out: numbers that add up
 import base64
 import re
 from collections import Counter
+from difflib import SequenceMatcher
 
 import pymupdf
 
@@ -16,7 +17,7 @@ from shared.text_tools import period_index, signed
 from summaries.prompts import PICTURE
 
 RESULT_LINES = [("other_income", r"other income"), ("total_income", r"total (?:income|revenue)"), ("revenue", r"(?:total )?(?:revenue|income|sales).{0,8}from operations?"), ("total_expenses", r"total expenses"),
-         ("share", r"share of .{0,30}(?:profit|loss).{0,40}(?:joint|associate)"), ("before_items", r"profit.{0,10}before .{0,30}exceptional"), ("pbt", r"profit.{0,10}before tax"),
+         ("share", r"share of .{0,30}(?:profit|loss).{0,40}(?:joint|associate)"), ("before_items", r"profit.{0,10}before .{0,30}exceptional"), ("before_share", r"profit.{0,10}before share"), ("pbt", r"profit.{0,10}before tax"),
          ("current_tax", r"current tax"), ("deferred_tax", r"deferred tax"), ("tax", r"total tax|tax expenses? ?\(?[ivx]*\)?$"), ("pat", r"(?:net )?profit.{0,10}(?:for the (?:period|quarter|year)|after tax)"),
          ("finance", r"finance costs?"), ("depreciation", r"depreciation"), ("eps", r"basic")]
 PROVEN = ("sum", "near")
@@ -48,10 +49,44 @@ def needs_pictures(data):
 
 
 def line_name(label):
-    text = re.sub(r"^\W*(?:\(?[ivxlIVXL\d]{1,5}\)|[IVX]+\b|[a-z]\))\W*", "", str(label)).strip()
+    text = re.sub(r"^\W*(?:\(?[ivxlIVXL\d]{1,5}\)|[IVX]+\b|[a-z]\)|\d{1,2}\.(?=\s))\W*", "", str(label)).strip()
     if re.search(r"comprehensive|relating to|adjustment", text, re.I):
         return None
     return next((k for k, rx in RESULT_LINES if re.match(rx, text, re.I)), None)
+
+
+SHEET_LINES = dict(
+    results=("revenue from operations", "other income", "total income", "cost of materials consumed", "employee benefits expenses", "finance costs", "depreciation and amortisation expenses", "total expenses",
+             "profit before tax", "current tax", "deferred tax", "total tax expenses", "profit for the period"),
+    balance_sheet=("total non current assets", "total current assets", "total assets", "inventories", "trade receivables", "cash and cash equivalents", "total equity", "borrowings", "total non current liabilities", "total current liabilities"),
+    cash_flow=("cash flow from operating activities", "net cash generated from operating activities", "cash flow from investing activities", "cash flow from financing activities", "net cash used in investing activities"))
+LOOKS_LIKE = str.maketrans("01345678|!$", "oieasgtbiis")
+
+
+def almost(line, phrase):
+    """Is this the phrase, with letters misread by the scanner? "Re.venur rrorn op,m1ttons" is "revenue from operations"."""
+    a, b = re.sub(r"[^a-z]", "", line.lower().translate(LOOKS_LIKE)), phrase.replace(" ", "")
+    return any(len(a) > n + 3 and SequenceMatcher(None, a[n:n + len(b)], b, False).ratio() >= .7 for n in (0, 1, 2))
+
+
+def kind_of_page(text):
+    """Which statement is on this page? The hidden text of a scan can be so bad that no word is right, so several lines must almost fit."""
+    if re.search(r"revenue from operations", text, re.I) and re.search(r"total (?:expenses|income)", text, re.I):
+        return "results"
+    for kind, rx in (("balance_sheet", r"total (?:current|non.?current) (?:assets|liabilities)"), ("cash_flow", r"operating activities"), ("notes", r"notes? to the .{0,60}resu"), ("segments", r"segment (?:revenue|result|assets)")):
+        if re.search(rx, text, re.I):
+            return kind
+    if len(re.findall(r"\d[\d,]*\.\d\d\b", text)) < 15:
+        return ""
+    names = [re.split(r" \| ", l)[0] for l in text.split("\n")]
+    score = {kind: sum(any(almost(l, x) for l in names) for x in lines) for kind, lines in SHEET_LINES.items()}
+    best = max(score, key=score.get)
+    return best if score[best] >= (5 if best == "results" else 3) else ""
+
+
+def is_group(text):
+    """Does the heading say "consolidated", also when it was misread as "Consotfdatod"?"""
+    return bool(re.search(r"conso\w{2,5}dated", text[:900], re.I)) or any(SequenceMatcher(None, w.lower().translate(LOOKS_LIKE), "consolidated", False).ratio() >= .7 for w in re.findall(r"\S{9,15}", text[:900]))
 
 
 def check_sheet(sheet, hidden_text):
@@ -94,7 +129,12 @@ def check_sheet(sheet, hidden_text):
                 items = [i for i in range(g("before_items") + 1, g("pbt")) if any(x is not None for x in v[i])]
                 if items and all(v[i][c] is not None for i in items):
                     test("exceptional items", c, [g("before_items")], g("pbt"), items) if abs(v[g("before_items")][c] or 0) >= abs(v[g("pbt")][c] or 0) else test("exceptional items", c, [g("before_items"), *items], g("pbt"))
-            test("current + deferred tax = total tax", c, [g("current_tax"), g("deferred_tax")], g("tax"))
+            taxes = [g("current_tax"), g("deferred_tax")]
+            if None not in (*taxes, g("tax")) and g("current_tax") < g("deferred_tax") < g("tax"):      # with "tax of earlier years" between them
+                taxes = [i for i in range(g("current_tax"), g("tax")) if v[i][c] is not None]
+            test("current + deferred tax = total tax", c, taxes, g("tax"))
+            if g("before_share") is not None:
+                test("income - expenses = profit before the share of associates", c, [g("total_income")], g("before_share"), [g("total_expenses")])
             test("profit before tax - tax = profit after tax", c, [g("pbt")], g("pat"), [g("tax")])
         when = {re.sub(r"\W", "", x).upper(): i for i, x in enumerate(sheet["columns"])}
         for y in {x[-2:] for x in when if re.fullmatch(r"(?:Q[1-4]|H1|9M)FY\d\d", x)}:
@@ -198,10 +238,7 @@ def read_pictures(doc, model):
     raw, pages = doc["texts"], {}
     for n in doc["scans"]:
         t = raw[n]
-        basis = "consolidated" if re.search(r"conso\w{2,5}dated", t[:900], re.I) else "standalone"
-        kind = "results" if re.search(r"revenue from operations", t, re.I) and re.search(r"total (?:expenses|income)", t, re.I) else \
-            "balance_sheet" if re.search(r"total (?:current|non.?current) (?:assets|liabilities)", t, re.I) else "cash_flow" if re.search(r"operating activities", t, re.I) else \
-            "notes" if re.search(r"notes? to the .{0,60}resu", t, re.I) else "segments" if re.search(r"segment (?:revenue|result|assets)", t, re.I) else ""
+        basis, kind = "consolidated" if is_group(t) else "standalone", kind_of_page(t)
         if kind:
             pages[n] = (kind, basis)
     both = {b for k, b in pages.values() if k == "results"} == {"standalone", "consolidated"}
@@ -299,12 +336,27 @@ def add_eps(b):
     return have
 
 
+def finance_costs(x, state, where, c):
+    """Finance costs of one column. Some companies print only a heading, with the interest and the currency loss as lines under it: add those."""
+    if "finance" in where:
+        return cell_value(x["rows"][where["finance"]][1 + c]) if state.get((where["finance"], c)) in PROVEN else None
+    top = next((i for i, r in enumerate(x["rows"]) if line_name(r[0]) == "finance"), None)
+    parts = []
+    for i in range(top + 1, len(x["rows"])) if top is not None else ():
+        if not re.match(r"\W*(?:interest|loss on|(?:net )?(?:foreign )?exchange|other (?:borrowing|finance)|unwinding)", x["rows"][i][0], re.I):
+            break
+        cell = x["rows"][i][1 + c]
+        parts.append(0.0 if cell in ("-", "\u2013", "\u2014", "") else cell_value(cell) if state.get((i, c)) in PROVEN else None)
+    return sum(parts) if parts and None not in parts else None
+
+
 def made_ebitda(x, state, where):
     """Profit before tax and one-time items + finance costs + depreciation, with and without other income. In crore, only from proven numbers."""
     size, out = {"INR lakh": .01, "INR million": .1, "INR crore": 1}.get(x["unit"]), []
     top = "before_items" if "before_items" in where else "pbt"
     for c, name in enumerate(x["columns"]) if size else ():
         v = {k: cell_value(x["rows"][where[k]][1 + c]) if k in where and state.get((where[k], c)) in PROVEN else None for k in (top, "finance", "depreciation", "other_income", "revenue")}
+        v["finance"] = finance_costs(x, state, where, c)
         if None not in v.values():
             full = v[top] + v["finance"] + v["depreciation"]
             out.append({"basis": x["basis"], "period": name, "with": round(full * size, 4), "without": round((full - v["other_income"]) * size, 4), "revenue": round(v["revenue"] * size, 4)})
@@ -321,7 +373,9 @@ def worked_out(x, state, where):
         return cell_value(x["rows"][where[k]][1 + c]) * size if k in where and state.get((where[k], c)) in PROVEN else None
     top = "before_items" if "before_items" in where else "pbt"
     fig = {c: {k: get(k, c) for k in ("revenue", "other_income", top, "finance", "depreciation", "pbt", "pat")} for c in range(len(cols))}
-    for f in fig.values():
+    for c, f in fig.items():
+        cost = finance_costs(x, state, where, c)
+        f["finance"] = None if cost is None else cost * size
         parts = [f[top], f["finance"], f["depreciation"]]
         f["EBITDA with other income"] = sum(parts) if None not in parts else None
         f["EBITDA without other income"] = sum(parts) - f["other_income"] if None not in parts and f["other_income"] is not None else None

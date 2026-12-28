@@ -161,6 +161,56 @@ def keep_row(c, row, values, src):
     return True
 
 
+MONEY_UNIT = (("INR billion", 1, r"b(?:n|ns|illions?)"), ("INR crore", 1, r"crores?|cr"), ("INR lakh", .01, r"lakhs?|lacs?"), ("INR million", .1, r"m(?:n|ns|illions?)"))
+WHEN = re.compile(r"(?:Q[1-4]|H[12]|9M)?\W{0,2}FY\W{0,2}(?:20)?\d\d", re.I)
+
+
+def money_unit(text):
+    """"P&L (₹ bn)" -> "INR billion". Empty when the text names no unit, or more than one."""
+    found = [name for name, _, rx in MONEY_UNIT if re.search(rf"(?:₹|\bRs\b\.?|\bINR\b)\s*(?:in\s+)?(?:{rx})\b", text, re.I)]
+    return found[0] if len(found) == 1 else ""
+
+
+def printed_metrics(pages):
+    """Revenue, EBITDA and profit from the tables of a presentation, read by code only: no model, no cost. pages: [(page, text)]
+    It takes one simple shape and nothing else: a line of periods, then a name, then exactly one amount per column."""
+    out, amount = [], re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?%?|\(\d[\d,.]*%\)|[-\u2013]")
+    for page, text in pages:
+        unit, both = money_unit(text), [b for b in ("standalone", "consolidated") if re.search(b, text, re.I)]
+        if not unit:
+            continue
+        cells = [c.strip() for l in text.split("\n") for c in l.split(" | ") if c.strip()]
+        n = 0
+        while n < len(cells):
+            cols = []
+            while n < len(cells) and (WHEN.fullmatch(cells[n]) or cols and re.fullmatch(r"qoq|yoy|q-o-q|y-o-y|change|growth", cells[n], re.I)):
+                cols.append(cells[n])
+                n += 1
+            if len([c for c in cols if WHEN.fullmatch(c)]) < 2:
+                n += not cols
+                continue
+            name = []
+            while n < len(cells) and not WHEN.fullmatch(cells[n]):
+                if not amount.fullmatch(cells[n]):
+                    name.append(cells[n])
+                    n += 1
+                    continue
+                row = []
+                while n < len(cells) and amount.fullmatch(cells[n]):
+                    row.append(cells[n])
+                    n += 1
+                label, name = " ".join(name), []
+                key = next((k for k, rx in METRIC_NAMES.items() if re.fullmatch(rf"(?:{rx})\W*(?:\((?:pat|pbt)\))?", label, re.I)), None)
+                key = key or ("pat" if re.fullmatch(r"consolidated (?:net )?profit", label, re.I) else None)      # how HDFC Bank names it
+                if not key or len(row) != len(cols):
+                    continue
+                at = {(c[:1].upper(), period_index(c)): cell_value(v) for c, v in zip(cols, row) if WHEN.fullmatch(c) and "%" not in v}
+                for c, v in zip(cols, row):
+                    if WHEN.fullmatch(c) and at.get((c[:1].upper(), period_index(c))):
+                        out.append(dict(metric=key, basis=both[0] if len(both) == 1 else "unspecified", period=c, value=at[c[:1].upper(), period_index(c)], unit=unit, prior=at.get((c[:1].upper(), period_index(c) - 4)), yoy_pct=None, src=[], pages=[page]))
+    return out
+
+
 def table_metrics(tables):
     """Turn checked results rows into metrics, so the same quality rule works on a presentation.
     Net sales and revenue from operations are two different lines. If both are printed, each keeps its own name."""
@@ -170,17 +220,21 @@ def table_metrics(tables):
     for t in tables:
         when = [period_index(x) for x in t["columns"]]
         for r in t["rows"]:
-            size = {"INR lakh": .01, "INR crore": 1, "INR million": .1}.get(row_unit(t, r))
+            kind = row_unit(t, r)
+            kind = "INR billion" if re.fullmatch(r"(?:INR|Rs\.?|₹)\s*b(?:n|illion)", kind, re.I) else kind      # banks report in billions
+            size = {"INR lakh": .01, "INR crore": 1, "INR million": .1, "INR billion": 1}.get(kind)
             if not size:
                 continue
             name = next((k for k, rx in METRIC_NAMES.items() if re.match(rx, r["label"].strip(), re.I)), None)
+            if name in ("pat", "pbt") and re.search(r"\bexcl|\bexcluding\b", r["label"], re.I):
+                continue                             # "Profit after tax (excl. treasury gains)" is another figure
             v = [None if "%" in x else cell_value(x) for x in r["values"]]
             for i, p in enumerate(when) if name and "%" not in r["label"] else ():
                 if name in ("revenue", "net_sales"):
                     name = "net_sales" if sales.match(r["label"]) and (t["basis"], t["columns"][i]) in full else "revenue"
                 if p and v[i]:
                     j = next((j for j, q in enumerate(when) if q == p - 4 and t["columns"][j][:1] == t["columns"][i][:1]), None)
-                    m = dict(metric=name, basis=t["basis"], period=t["columns"][i], value=v[i] * size, unit="INR crore", prior=None if j is None or not v[j] else v[j] * size, yoy_pct=None, src=r["src"], pages=r["pages"])
+                    m = dict(metric=name, basis=t["basis"], period=t["columns"][i], value=v[i] * size, unit="INR billion" if kind == "INR billion" else "INR crore", prior=None if j is None or not v[j] else v[j] * size, yoy_pct=None, src=r["src"], pages=r["pages"])
                     if not any((x["metric"], x["period"], x["basis"]) == (name, m["period"], m["basis"]) for x in out):
                         out.append(m)
     add_margins(out)
@@ -225,7 +279,7 @@ def analyse_doc(doc, model):
     shape = lambda d: all(isinstance(d.get(k), list) for k in ("takeaways", "tables", "sections"))
     raw, c = model.ask(prompt, text, shape, 20000), Checker(doc["passages"])
     b = dict(kind=doc["kind"], company=str(raw.get("company") or "").strip(), period=str(raw.get("period") or ""), date=str(raw.get("date") or ""),
-             pages=doc["pages"], used=doc["used"], hidden=doc["hidden"], images=doc["images"], statements=doc["statements"])
+             pages=doc["pages"], used=doc["used"], hidden=doc["hidden"], images=doc["images"], statements=doc["statements"], reader=2)      # 2 = reads badly garbled scans and two-page annual reports
     if not b["company"] or squash(b["company"])[:8] not in squash(" ".join(doc["texts"].values())):
         raise ValueError("The company name could not be confirmed in the PDF.")
     b["card"] = [x for x in listed(raw, "card")[:3] if c.proof(x, x.get("text"))]
@@ -287,7 +341,7 @@ def analyse_doc(doc, model):
             show = lambda f: [f(x) for x in mine]
             row = lambda label, values: dict(label=label, values=values, src=first["rows"][0]["src"], pages=first["rows"][0]["pages"])
             b["tables"].insert(1, dict(title=f"EBITDA ({first['basis']})", unit="INR crore", basis=first["basis"], columns=show(lambda x: x["period"]), gap="",
-                proof="The filing does not print EBITDA. Code adds finance costs and depreciation back to the profit before tax and one-time items.",
+                proof=("" if any("ebitda" in t.lower() and any(f"{x['without']:,.2f}" in t or f"{x['without']:.2f}" in t for x in mine) for t in doc["texts"].values()) else "The filing does not print EBITDA. ") + "Code adds finance costs and depreciation back to the profit before tax and one-time items.",
                 rows=[row("EBITDA without other income", show(lambda x: f"{x['without']:,.2f}")), row("Margin on revenue", show(lambda x: f"{100 * x['without'] / x['revenue']:.1f}%" if x["revenue"] else "-")),
                       row("EBITDA with other income", show(lambda x: f"{x['with']:,.2f}")), row("Margin with other income, on revenue", show(lambda x: f"{100 * x['with'] / x['revenue']:.1f}%" if x["revenue"] else "-"))]))
     for t in b["tables"]:
