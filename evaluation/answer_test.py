@@ -2,12 +2,14 @@
 
     python evaluation/answer_test.py            all questions
     python evaluation/answer_test.py A013 A052  only these
+    python evaluation/answer_test.py A021 x3    asks it three times: is a right answer luck?
     python evaluation/answer_test.py fresh      only the fresh set: questions on PDFs that no fix was made for
     python evaluation/answer_test.py again      free: marks the newest saved answers again
 
 In:  answer_questions.json and fresh_questions.json: each question with the right answer, taken from the PDF
 Out: a table on the screen, and evaluation/results/answers_<date>.json with every answer and its sources
 """
+import hashlib
 import json
 import re
 import statistics
@@ -274,13 +276,20 @@ def measure(questions, app):
         turns[x["id"]] = (x["question"], dict(status="complete" if r.get("answer") else "unavailable", intent="document_research", resolved_question=r.pop("_meant", x["question"]), response=r))
         llm = [c for c in calls if c["endpoint"] == "llm"]
         row = dict(id=x["id"], group=x["group"], question=x["question"], open=x["open"], why=x["why"], expected_route=x["route"], **mark(x, r, names), seconds=round(seconds, 1), calls=len(calls), usd=round(price(calls), 5),
-                   tokens_in=sum(c.get("input_tokens") or 0 for c in llm), tokens_out=sum(c.get("output_tokens") or 0 for c in llm), sources=[dict(id=e.get("evidence_id"), page=(e.get("metadata") or {}).get("page"), text=e.get("text")) for e in r.get("evidence") or []],
+                   tokens_in=sum(c.get("input_tokens") or 0 for c in llm), tokens_out=sum(c.get("output_tokens") or 0 for c in llm), sources=[dict(id=e.get("evidence_id"), document=names.get((r.get("evidence_packages") or {}).get(e.get("evidence_id")), x["open"]), page=(e.get("metadata") or {}).get("page"), text=e.get("text")) for e in r.get("evidence") or []],
                    claims=(r.get("answer") or {}).get("claims") or [], outcome=r.get("outcome"))
         rows.append(row)
         print(f"{x['id']} {row['verdict']:7}{row['route']:9}{row['seconds']:5.1f} s  {x['question']}")
         if row["verdict"] != "RIGHT":
             print("        " + (row["answer"][:420] or "(empty)").replace("\n", "\n        ") + (f"\n        [{x['why']}]" if x["why"] else ""))
     return rows
+
+
+def version():
+    """A fingerprint of the app's code. Two runs with the same one used the same app. It is in every result file."""
+    files = sorted((HERE.parent / "Application").rglob("*.py"))
+    code = hashlib.sha256(b"".join(p.read_bytes().replace(b"\r\n", b"\n") for p in files)).hexdigest()[:8]
+    return f"{code}, last changed {time.strftime('%d %b %H:%M', time.localtime(max(p.stat().st_mtime for p in files)))}"
 
 
 def percent(part, whole):
@@ -326,7 +335,8 @@ def main():
         print(f"Marked again: {saved[0]}\n")
         again(saved[0], questions + fresh)
         return
-    only = set(sys.argv[1:]) - {"fresh"}
+    times = max([int(x[1:]) for x in sys.argv[1:] if re.fullmatch(r"x[2-5]", x)] or [1])
+    only = {x for x in sys.argv[1:] if x != "fresh" and not re.fullmatch(r"x\d", x)}
     if "fresh" in sys.argv[1:]:
         questions = fresh
     if only:
@@ -335,9 +345,11 @@ def main():
         questions = [x for x in questions if x["id"] in only]
     if not questions:
         raise SystemExit("There is no question with this number.")
+    questions = questions * times
     documents = DOCUMENTS + (FRESH if any(x in fresh for x in questions) else ())
     from start.backend import paying_client
     from start.rehearsal import stop
+    print(f"App version {version()}")
     print(f"{len(questions)} questions. This is a paid run: about 1.5 cents for a question that needs research, nothing for a number question. PDFs without a summary are read first, about 5 to 10 cents each. It stops itself above ${MOST:.2f}.")
     if input("Type yes: ").strip().lower() != "yes":
         return
@@ -353,7 +365,7 @@ def main():
         report(rows)
         out = HERE / "results" / f"answers_{time.strftime('%Y%m%d_%H%M')}.json"
         out.parent.mkdir(exist_ok=True)
-        out.write_text(json.dumps(dict(when=time.strftime("%Y-%m-%d %H:%M"), prepare_usd=round(price(app["gate"].attempts[:first]), 4), questions_usd=round(price(app["gate"].attempts[first:]), 4), questions=rows), ensure_ascii=False, indent=1), encoding="utf-8")
+        out.write_text(json.dumps(dict(when=time.strftime("%Y-%m-%d %H:%M"), app=version(), prepare_usd=round(price(app["gate"].attempts[:first]), 4), questions_usd=round(price(app["gate"].attempts[first:]), 4), questions=rows), ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"\nQuestions: ${price(app['gate'].attempts[first:]):.3f}. Everything: ${price(app['gate'].attempts):.3f}. Saved: {out}")
     finally:
         stop(app["connection"], app["server"], app["thread"])

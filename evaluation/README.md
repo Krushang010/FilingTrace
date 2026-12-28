@@ -20,7 +20,8 @@ How do we know that FilingTrace works? This folder measures it. `Application/exa
 |---|---|---|
 | Search | Recall, precision, MRR, nDCG, complete evidence | `search_test.py` |
 | Numbers | Value, unit, period and basis, each on its own | `answer_test.py` |
-| Answers | Correctness, citation accuracy (faithfulness: next) | `answer_test.py` |
+| Answers | Correctness, citation accuracy | `answer_test.py` |
+| Faithfulness | Is each sentence proven by the pages it cites? | `judge.py` |
 | Refusals | Precision and recall | `answer_test.py` |
 | Router | Accuracy, and each question that went another way | `answer_test.py` |
 | Summaries | Important facts covered, wrong numbers, unsupported claims | next |
@@ -41,7 +42,7 @@ An AI judge scores faithfulness. A person checks a sample of its verdicts, and t
 
 ## Answer test
 
-60 questions on 9 PDFs, asked through the app itself. `python evaluation/answer_test.py` is a paid run: the PDFs are summarised once, then the questions are asked. It stops itself above $2.
+60 questions on 9 PDFs, asked through the app itself. `python evaluation/answer_test.py` is a paid run: the PDFs are summarised once, then the questions are asked. It stops itself above $2. Each run prints a fingerprint of the app's code and saves it, so that two runs can be compared.
 
 | Mark | Meaning |
 |---|---|
@@ -50,7 +51,7 @@ An AI judge scores faithfulness. A person checks a sample of its verdicts, and t
 | SILENT | No answer to what was asked, although the PDF has it |
 | WRONG | Another number, or the right digits for another metric, period, unit or basis, or a number where the PDFs give none |
 
-Four commands:
+Commands:
 
 | Command | Cost |
 |---|---|
@@ -58,8 +59,21 @@ Four commands:
 | `python evaluation/answer_test.py again` | free: marks the newest saved answers again |
 | `python evaluation/answer_test.py A001 A021` | paid: asks only these |
 | `python evaluation/answer_test.py fresh` | paid: the fresh set |
+| `python evaluation/answer_test.py A021 x3` | paid: three times in a row, is a right answer luck? |
 
-Prose is marked with word patterns. They catch a wrong direction, not every wrong nuance. Faithfulness needs a judge that is checked against a human: next.
+Prose is marked with word patterns. They catch a wrong direction, not every wrong nuance. Whether each sentence is proven by its pages is the job of `judge.py`.
+
+## The judge
+
+An AI reads every sentence next to the pages it cites: proven, partly, or not proven. A judge that always says "proven" would look perfect on good answers, so code plants mistakes in 36 of them: another number, the opposite direction, another quarter.
+
+| Step | Command | Cost |
+|---|---|---|
+| 1. A person marks 30 sentences, 10 of them spoiled, without knowing which | `python evaluation/judge.py mark` | free |
+| 2. The judge reads all | `python evaluation/judge.py` | about 40 cents, stops at $1 |
+| 3. Agreement, kappa, mistakes caught | `python evaluation/judge.py compare` | free |
+
+Limits: the judge is the same model that writes the answers, so it may share its blind spots. It checks what is said, not what is left out. Only one person marks.
 
 ## Fresh set
 

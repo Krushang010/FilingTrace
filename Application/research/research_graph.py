@@ -12,6 +12,7 @@ repair        Once. What still cannot be proven is left out, and the reader is t
 """
 import operator
 import re
+from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
 from types import SimpleNamespace
@@ -61,9 +62,15 @@ industry, one business). Never choose one silently. For a trend compare numbers 
 If the documents have dates, the newest one says what is true now. If an older plan has since started, slipped or changed, say that first."""
 OPEN = """
 
-The reader has this document open: {open}. The question names no period. If it asks for a figure, a growth rate or a result, the first
-claim gives the one of the open document, with its period, if that document has it. A newer figure of the same thing may follow in its own claim. Never
-give only the newer one. If it asks about a plan, a date or whether something has happened, the newest document still comes first."""
+The reader has this document open: {open}. The question names no period. The first claim gives the figure of the open document, with
+its period, if that document has it. A newer figure of the same thing may follow in its own claim. Never give only the newer one."""
+LATEST = """
+
+The question asks when, or whether something has happened. Things move on, so an older document can be out of date. The first claim
+gives what the newest document says about it, even if that document says it in other words or only in passing. If an older
+document expected another date, say that in a second claim. Never give only the older one."""
+WHEN = re.compile(r"\b(?:when|by when|how soon|how long until|yet|still|already|status|timeline|on track|delayed|started?|begun)\b|^\W*(?:has|have|will|is|are)\b", re.I)      # a plan: the newest word counts
+FIGURE = re.compile(r"^\W*(?:and |so )?(?:what(?:'s| was| were| is| are)|how (?:much|many|fast|large|big|high|low|strong))\b", re.I)      # a result: the open document counts
 COUNT = """
 
 The user asks for {n}. Return exactly {n} claims, the most important first: money at stake, effect on profit, how soon.
@@ -123,6 +130,10 @@ class Source:
     def __init__(self, package, label, snapshot, turns=(), quarter=None, ends=None, kind="document", day=None):
         self.day = day                               # when the document was made, or None
         self.package, self.label, self.quarter, self.ends, self.kind = package, label, quarter, ends, kind
+        try:                                         # an annual report has no such date: then the end of its year counts, so that newer calls are still asked
+            self.since = day or date.fromisoformat(str(ends)[:10])
+        except ValueError:
+            self.since = None
         self.company, self.pieces, self.turns = snapshot["document"]["company"], snapshot["chunks"], list(turns)
         self.size = sum(len(p["text"]) for p in self.pieces)
         self.words = [set(tokens(p["text"])) for p in self.pieces]
@@ -370,9 +381,9 @@ class ResearchAgent:
     def newer_word(self, words):
         """"When does Kharkhoda start?" The open annual report says "expected in Q2". A newer call says it has started.
         So the newer PDFs of the chat are always asked for the same rare words. Free, by code."""
-        if self.how.get("named") or not self.sources or any(x.day is None for x in self.sources):
+        if self.how.get("named") or not self.sources or any(x.since is None for x in self.sources):
             return []
-        since, out = max(x.day for x in self.sources), []
+        since, out = max(x.since for x in self.sources), []
         for x in sorted((x for x in self.others if x.day and x.day > since), key=lambda x: x.day, reverse=True)[:3]:
             rare = x.rare(words)
             hits = sorted((i for i in range(len(x.pieces)) if any(x.has(i, w) for w in rare)), key=lambda i: -sum(x.has(i, w) for w in rare))
@@ -388,7 +399,7 @@ class ResearchAgent:
         docs = list({id(e["source"]): e["source"] for e in s["evidence"]}.values())
         prompt = WRITE + (SEVERAL if len(docs) > 1 else "") + (COUNT.replace("{n}", str(self.how["count"])) if self.how.get("count") else "")
         if len(docs) > 1 and len(self.sources) == 1 and not self.how.get("named"):
-            prompt += OPEN.replace("{open}", self.sources[0].label)
+            prompt += LATEST if WHEN.search(s["question"]) else OPEN.replace("{open}", self.sources[0].label) if FIGURE.search(s["question"]) else ""
         if self.whole and all(any(x is w for w in self.whole) for x in docs):
             prompt += ALL.replace("{s}", "s" if len(docs) > 1 else "")
         payload = dict(passages=[dict(id=e["id"], document=e["source"].label, **(dict(date=e["source"].day.isoformat()) if e["source"].day and len(docs) > 1 else {}), page=e["source"].pieces[e["piece"]]["metadata"].get("page"), text=e["source"].text(e["piece"])) for e in s["evidence"]], question=s["question"])

@@ -152,7 +152,7 @@ def shelf(research, chat, company, pkg, snapshot):
                 n, y = engine.period(call["quarter"])
                 out.append(rg.Source(p, f"{call['quarter']} earnings call", snap, call["passages"].values(), (n, y), QUARTER_END[n].format(y0=1999 + y, y1=2000 + y), "earnings_transcript", pdf_reader.call_day(call["passages"], call["quarter"], call.get("front") or "") or company_brief.doc_day("call", dict(quarter=call["quarter"]))[0]))
             else:
-                out.append(rg.Source(p, f"{read.get(p, '')} {KINDS.get(kind, 'document')}".strip(), snap, kind=kind or "document", day=company_brief.doc_day(b.get("kind") or "document", b)[0] if b else None))
+                out.append(rg.Source(p, f"{read.get(p, '')} {KINDS.get(kind, 'document')}".strip(), snap, ends=ended(snap, read.get(p, "")), kind=kind or "document", day=company_brief.doc_day(b.get("kind") or "document", b)[0] if b else None))
         except Exception as error:
             if p == pkg:
                 raise
@@ -259,6 +259,12 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
     if found.get("spent"):
         live.q.dialogue.add_usage(r, found["spent"])
     return r
+
+
+def ended(snap, label):
+    """The last day of the time a PDF is about: given at upload, else from its name ("FY26" ended on 31 March 2026)."""
+    given, year = snap["document"].get("document_period_end"), re.fullmatch(r"FY(\d\d)", str(label).strip())
+    return str(given)[:10] if given else f"20{year[1]}-03-31" if year else None
 
 
 def with_period(claims, proven, at):
