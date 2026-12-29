@@ -5,7 +5,8 @@
   "kind": "earnings_transcript",
   "period_end": "2026-09-30",
   "published": "2026-11-04",
-  "sha256": "981b942bac23e05bdf2420b4343d68d815cbda92508bae1992be424deb6609f0"
+  "sha256": "981b942bac23e05bdf2420b4343d68d815cbda92508bae1992be424deb6609f0",
+  "held": "2026-11-04"
  },
  "imfa_results_q2": {
   "set": "tuning",
@@ -45,7 +46,8 @@
   "kind": "earnings_transcript",
   "period_end": "2026-06-30",
   "published": "2026-09-22",
-  "sha256": "80090d31e1099294d83e80da20a8da1f0a873e4f39bde4f55c65d1f8b05bec7d"
+  "sha256": "80090d31e1099294d83e80da20a8da1f0a873e4f39bde4f55c65d1f8b05bec7d",
+  "held": "2026-09-17"
  },
  "tempsens_call_q2": {
   "set": "tuning",
@@ -53,7 +55,8 @@
   "kind": "earnings_transcript",
   "period_end": "2026-09-30",
   "published": "2026-10-31",
-  "sha256": "f385b6afb4f5eb6b003a17ef856e627d42ca097c2671e6771430a92bdbf16b24"
+  "sha256": "f385b6afb4f5eb6b003a17ef856e627d42ca097c2671e6771430a92bdbf16b24",
+  "held": "2026-10-31"
  },
  "tempsens_notice": {
   "set": "tuning",
@@ -85,7 +88,8 @@
   "kind": "earnings_transcript",
   "period_end": "2026-03-31",
   "published": "2026-04-24",
-  "sha256": "46164033635150fc2d5b0cfe635362e9146cc676330ac3f4b31b4752773bca0c"
+  "sha256": "46164033635150fc2d5b0cfe635362e9146cc676330ac3f4b31b4752773bca0c",
+  "held": "2026-04-18"
  },
  "hdfc_call_q1": {
   "set": "tuning",
@@ -93,7 +97,8 @@
   "kind": "earnings_transcript",
   "period_end": "2026-06-30",
   "published": "2026-07-24",
-  "sha256": "d6c19e7d4f74456f7e842284db091fd3fcf98eb1dac35820379d1a8c57c26db0"
+  "sha256": "d6c19e7d4f74456f7e842284db091fd3fcf98eb1dac35820379d1a8c57c26db0",
+  "held": "2026-07-18"
  },
  "hdfc_call_q2": {
   "set": "tuning",
@@ -101,7 +106,8 @@
   "kind": "earnings_transcript",
   "period_end": "2026-09-30",
   "published": "2026-10-17",
-  "sha256": "07c34082f55e8a5cc9785f4e06e2ac9a14b0d4962f40e00739a88514623fc3a2"
+  "sha256": "07c34082f55e8a5cc9785f4e06e2ac9a14b0d4962f40e00739a88514623fc3a2",
+  "held": "2026-10-17"
  },
  "hdfc_notice": {
   "set": "tuning",
@@ -261,7 +267,8 @@
   "kind": "earnings_transcript",
   "period_end": "2026-09-30",
   "published": "2026-11-04",
-  "sha256": "ea792e90f8927650c2198bebb1e58a47fffb26180d4d020adccc605ab2201478"
+  "sha256": "ea792e90f8927650c2198bebb1e58a47fffb26180d4d020adccc605ab2201478",
+  "held": "2026-11-04"
  },
  "subros_rating": {
   "set": "tuning",
@@ -277,6 +284,7 @@
   "kind": "earnings_transcript",
   "period_end": "2026-09-30",
   "published": "2026-11-06",
-  "sha256": "6cbfb0d928471a492922f408041ffd4af3790f75de5a5624e743758095128516"
+  "sha256": "6cbfb0d928471a492922f408041ffd4af3790f75de5a5624e743758095128516",
+  "held": "2026-11-06"
  }
 }

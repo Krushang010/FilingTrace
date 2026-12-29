@@ -328,11 +328,14 @@ def nothing(state, worker, books):
 
 def said_by(claims, evidence, owner, books):
     """After the answer: who said each number, and is it printed at all? Code only, free. It adds a note, never a new fact."""
-    at, turns, notes = {e["evidence_id"]: e for e in evidence}, {x.package: x.turns for x in books}, []
+    at, turns, notes, days = {e["evidence_id"]: e for e in evidence}, {x.package: x.turns for x in books}, [], {x.package: x.day for x in books if x.quarter}
     for c in claims:
         found = [at[i] for i in c["citations"] if i in at]
+        text = re.sub(r" \((?:said on [^)]*|Q\d FY\d\d [a-z ]*call)\)", "", c["claim"])
+        for day in {days.get(owner[e["evidence_id"]]) for e in found} - {None}:      # "the April 18 call": the day of the call is on its first page, not on this one
+            text = re.sub(rf"\b(?:{day:%B} {day.day}|{day.day} {day:%B})\b(?:,? {day.year})?", "", text)
         here = [t for e in found for t in turns.get(owner[e["evidence_id"]], []) if t["page"] == e["metadata"].get("page")]
-        asked, loose = checks.who_said(re.sub(r" \((?:said on [^)]*|Q\d FY\d\d [a-z ]*call)\)", "", c["claim"]), dict(enumerate(here)), {t["page"] for t in here}, " ".join(e["text"] for e in found), " ".join(x["claim"] for x in claims))
+        asked, loose = checks.who_said(text, dict(enumerate(here)), {t["page"] for t in here}, " ".join(e["text"] for e in found), " ".join(x["claim"] for x in claims))
         for ns, who in asked:
             if "analyst" not in c["claim"].casefold():
                 notes.append(f"{' and '.join(f'{n:,g}' for n in ns)} {'comes' if len(ns) == 1 else 'come'} from the question of analyst {who}. Management answered without repeating {'it' if len(ns) == 1 else 'them'}.")

@@ -116,6 +116,19 @@ In 13 of the 77 research answers the app's own checker threw a sentence out. Tho
 
 `python evaluation/checker_test.py` (paid, about 70 cents) compares the rules of today with clearer ones on right sentences, 36 planted faults and 14 subtle faults written by hand. **Decided before the run:** the new rules go into the app only if they let no more faults through and keep more right sentences.
 
+**Result, 29 December 2026, $0.522: the new rules lost. The app keeps its checker.**
+
+| | Today | New rules |
+|---|---|---|
+| Right sentences kept, rejected in the run | 4 of 9 | 8 of 9 |
+| Right sentences kept, accepted in the run | not asked again | 53 of 57 |
+| Planted faults caught | 36 of 36 | 36 of 36 |
+| Subtle faults caught | 14 of 14 | **13 of 14** |
+
+One fault more got through (A053), so the rule set before the run says no. Read again, that label can be argued about, but a rule is not bent after the result is known. The new rules also threw out right sentences that had passed.
+Weak points of the test itself: "today" was not asked about the 57 accepted sentences, so the two columns cannot be added up; F021 and F030 were reworded; F034 was checked against the filing date (24 April) instead of the day of the call (18 April). The last one is corrected in `documents.json` (`held`).
+Known weakness that stays: about one research answer in six is repaired once, which takes 10 seconds longer.
+
 ## Traps
 
 `trap_questions.json`: 12 questions that the PDFs cannot answer, some with a false premise ("Why did the finance director resign?"). **First run, 28 December 2026: 12 of 12 refused, no number invented** (95% range 76 to 100%). $0.0238 per question: a refusal costs more, because the app reads whole documents before it says no.

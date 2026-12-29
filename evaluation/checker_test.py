@@ -38,7 +38,7 @@ How to read words. These rules never excuse a different number, sign, unit, peri
 def label(name):
     d = judge.DOCUMENTS[name]
     text = f"{judge.quarter(d) + ' ' if d.get('period_end') else ''}{KINDS.get(d['kind'], 'company notice')}"
-    day = date.fromisoformat(d["published"]) if d["kind"] == "earnings_transcript" and d.get("published") else None
+    day = date.fromisoformat(d["held"]) if d.get("held") else None
     return text + (f", held on {day.day} {day:%B %Y}" if day else "")
 
 

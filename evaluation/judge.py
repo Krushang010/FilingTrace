@@ -54,7 +54,7 @@ def quarter(d):
 
 def header(name, page):
     d = DOCUMENTS.get(name) or {}
-    return f"{d.get('company', '')}, {d.get('kind', name).replace('_', ' ')}" + (f", {quarter(d)}, period ended {d['period_end']}" if d.get("period_end") else "") + (f", published {d['published']}" if d.get("published") else "") + f", page {page}"
+    return f"{d.get('company', '')}, {d.get('kind', name).replace('_', ' ')}" + (f", {quarter(d)}, period ended {d['period_end']}" if d.get("period_end") else "") + (f", held on {d['held']}" if d.get("held") else f", published {d['published']}" if d.get("published") else "") + f", page {page}"
 
 
 def answers():
