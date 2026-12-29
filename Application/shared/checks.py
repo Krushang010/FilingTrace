@@ -158,7 +158,7 @@ def who_said(text, passages, pages, evidence="", also=""):
             if any(round(n * f, 4) in printed for f in (10, 100, 1000, .1, .01, .001)):
                 continue                             # the same amount in another unit
             pairs = [(a, b) for a in sorted(near & printed, reverse=True) for b in sorted(near & printed) if a != b and b]
-            how = next((f"{a:g} {sign} {b:g}" for a, b in pairs for sign, v in (("-", a - b), ("+", a + b), ("÷", a / b * 100), ("growth from", (a / b - 1) * 100)) if abs(abs(v) - n) <= max(.006 * n, .0051)), "")
+            how = next((f"{a:,g} {sign} {b:,g}" + "%" * (sign == "÷" and bool(re.search(rf"(?<![\d.]){b:g} ?(?:%|per cent)", text))) for a, b in pairs for sign, v in (("-", a - b), ("+", a + b), ("÷", a / b * 100), ("growth from", (a / b - 1) * 100)) if abs(abs(v) - n) <= max(.006 * n, .0051)), "")
             loose.append((n, how.replace(" growth from ", " compared with ")))
     return [(ns, who) for who, ns in by.items()], loose
 

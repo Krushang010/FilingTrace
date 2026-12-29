@@ -1,0 +1,104 @@
+{
+ "note": "Known questions, asked again after the repairs. A check of the repairs, not an accuracy score. The locked result stays 51 of 70.",
+ "when": "2026-12-29 17:51",
+ "app": "7217d671",
+ "questions": 22,
+ "right_before": 3,
+ "right_after": 19,
+ "partly_after": 3,
+ "silent_or_wrong_after": 0,
+ "seconds_before": 623.4,
+ "seconds_after": 104.9,
+ "usd": 0.5826,
+ "rows_compared_with_the_pdf": "13 of 13 rows, 78 figures",
+ "verdicts": {
+  "L001": [
+   "RIGHT",
+   "RIGHT"
+  ],
+  "L002": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L004": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L011": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L012": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L013": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L014": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L015": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L016": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L022": [
+   "RIGHT",
+   "RIGHT"
+  ],
+  "L031": [
+   "RIGHT",
+   "RIGHT"
+  ],
+  "L032": [
+   "PART",
+   "RIGHT"
+  ],
+  "L034": [
+   "PART",
+   "RIGHT"
+  ],
+  "L039": [
+   "WRONG",
+   "RIGHT"
+  ],
+  "L050": [
+   "WRONG",
+   "RIGHT"
+  ],
+  "L051": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L053": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L054": [
+   "SILENT",
+   "RIGHT"
+  ],
+  "L055": [
+   "PART",
+   "PART"
+  ],
+  "L057": [
+   "PART",
+   "PART"
+  ],
+  "L066": [
+   "PART",
+   "PART"
+  ],
+  "L067": [
+   "SILENT",
+   "RIGHT"
+  ]
+ }
+}

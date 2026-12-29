@@ -59,7 +59,7 @@ def company_view(research, store, chat, pkg, question, snapshot, task):
                 scans += scanned_results.needs_pictures(authorized_pdf(research, chat, snapshot if p == pkg else research.evidence.load(chat, p)))
             except Exception:
                 LOG.info("One PDF could not be opened")
-        need, left = 2 * len(missing) + 4 * scans + 2, calls_left(research.app)
+        need, left = 2 * len(missing) + 6 * scans + 2, calls_left(research.app)
         if left < need:
             raise NeedCalls(f"{len(missing)} of the {len(here)} PDFs {'has' if len(missing) == 1 else 'have'} not been read yet. Reading {'it' if len(missing) == 1 else 'them'} and writing one answer takes up to {need} model calls, and {left} are approved. Nothing was spent.")
         spent = answer(research, store, chat, pkg, question, snapshot, "several", missing)

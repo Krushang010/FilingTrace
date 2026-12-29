@@ -7,6 +7,7 @@
     python evaluation/answer_test.py traps      only the traps: questions that the PDFs cannot answer
     python evaluation/answer_test.py all        everything
     python evaluation/answer_test.py locked     the final test on unseen companies. Once. If it breaks off, the same command goes on where it stopped
+    python evaluation/answer_test.py fixed      after the locked run: only its failed questions, on the repaired app. Not a score
     python evaluation/answer_test.py again      free: marks the newest saved answers again
 
 In:  answer_questions.json, fresh_questions.json and trap_questions.json: each question with the right answer, taken from the PDF
@@ -197,7 +198,7 @@ def mark(x, r, names):
     answer = r.get("answer") or {}
     claims, missing = answer.get("claims") or [], answer.get("missing") or []
     lines, message = [c["claim"] for c in claims], r.get("message") or ""
-    said = "\n".join(lines + [message] + list(map(str, missing if isinstance(missing, list) else [missing])))
+    said = "\n".join(lines + [message] + [f"Not found: {m}" for m in (missing if isinstance(missing, list) else [missing]) if m])
     ids, packages = {i for c in claims for i in c.get("citations") or []}, r.get("evidence_packages") or {}
     cited = sorted({(names.get(packages.get(e["evidence_id"]), x["open"]), (e.get("metadata") or {}).get("page")) for e in r.get("evidence") or [] if e.get("evidence_id") in ids}, key=str)
     row = dict(route=NAMES.get(r.get("answered_by"), "message" if not claims else r.get("answered_by")), answered=bool(claims), cited=cited, answer=said.strip(), notes=r.get("number_notes") or [], rejected=(r.get("integration_diagnostics") or {}).get("rejected") or [], message=message, action=r.get("final_action"))
@@ -232,8 +233,11 @@ def price(calls):
     return sum((c["input_tokens"] * (1 if c["endpoint"] == "llm" else .02) + (c.get("output_tokens") or 0) * 5) / 1e6 if known(c) else UNKNOWN for c in calls)
 
 
-def outdated(b):
-    """Summaries made before 28 December 2026, evening: consolidated pages of a bad scan and two-page annual reports were not read."""
+def outdated(b, filing=False):
+    """Summaries made before 28 December 2026, evening: consolidated pages of a bad scan and two-page annual reports were not read.
+    Before 29 December 2026, evening: the numbers of a scan were read only once, and a long results filing was taken for an annual report."""
+    if b.get("kind") == "results" and b.get("scans") and b.get("reader", 0) < 4 or filing and b.get("kind") == "annual_report":
+        return True
     return not b.get("reader") and (b.get("kind") == "results" and bool(b.get("scans")) or b.get("kind") == "annual_report" and not b.get("statements"))
 
 
@@ -247,7 +251,7 @@ def prepare(app, documents=DOCUMENTS, locked=False):
             continue
         chat, package = app["where"][name]
         old = saved_summaries(app["q"].store.load(chat)["history"])
-        if package in old and not outdated(old[package] if isinstance(old, dict) and isinstance(old[package], dict) else {}):
+        if package in old and not outdated(old[package] if isinstance(old, dict) and isinstance(old[package], dict) else {}, PDFS[name]["kind"] == "quarterly_results"):
             continue
         if price(app["gate"].attempts) + STEP["summary"] > MOST:
             print(f"Stopped: the next summary could pass ${MOST:.2f}.")
@@ -289,7 +293,7 @@ def retrieved(heard, names):
     out = {}
     for n, pieces in enumerate(heard, 1):
         for package, piece, page, text in pieces or []:
-            out.setdefault((package, piece), dict(document=names.get(package, "?"), page=page, round=n, text=text))
+            out.setdefault((package, piece), dict(document=names.get(package, "another PDF of this chat"), page=page, round=n, text=text))
     return list(out.values())
 
 
@@ -461,12 +465,48 @@ def final():
         stop(app["connection"], app["server"], app["thread"])
 
 
+def fixed():
+    """After the locked run: only the questions that went wrong (and the ones they follow), on the repaired app. The answers are known, so this is
+    a check of the repairs and never a score. The locked result stays 51 of 70."""
+    global MOST
+    MOST, first = 1.5, HERE / "results" / "locked_run.json"
+    if not first.is_file():
+        raise SystemExit(f"There is no {first}.")
+    questions = json.loads((HERE / "locked_questions.json").read_text(encoding="utf-8"))
+    ids = {r["id"] for r in json.loads(first.read_text(encoding="utf-8"))["questions"] if r["verdict"] != "RIGHT"} | {"L022"}      # L022 was right, but its source row was not
+    ids |= {x["after"] for x in questions if x["id"] in ids and x["after"]}
+    questions = [x for x in questions if x["id"] in ids]
+    documents = sorted({x["open"] for x in questions} | {d for x in questions for d in x["pages"]})
+    from start.backend import paying_client
+    from start.rehearsal import stop
+    print(f"App version {version()}\nCHECK OF THE REPAIRS, not a score: {len(questions)} known questions on {len(documents)} PDFs. A few PDFs are read again first. About $0.70, and it starts no step that could pass ${MOST:.2f}.")
+    if version().startswith(FROZEN):
+        raise SystemExit("This is still the old app. Unzip the new one first. Nothing was run.")
+    if input("Type yes: ").strip().lower() != "yes":
+        return
+    app = open_app(documents, paying_client(ROOT), wanted="locked")
+    try:
+        lost = prepare(app, documents, locked=True)
+        print(f"  Preparing: ${price(app['gate'].attempts):.3f}. Not summarised: {', '.join(lost) or 'none'}\n")
+        rows = measure(questions, app)
+        out = HERE / "results" / f"fixed_{time.strftime('%Y%m%d_%H%M')}.json"
+        out.write_text(json.dumps(dict(when=time.strftime("%Y-%m-%d %H:%M"), app=version(), note="known questions, not a score", not_summarised=lost, usd=round(price(app["gate"].attempts), 4), questions=rows), ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"\nRight now: {sum(r['verdict'] == 'RIGHT' for r in rows)} of {len(rows)} known questions. Not a score. ${price(app['gate'].attempts):.3f}. Saved: {out}")
+        for r in rows:
+            if r["id"] in ("L022", "L050", "L012", "L002"):      # the source rows themselves, to compare with the PDF
+                print(f"\n{r['id']} source: " + " / ".join(s["text"][:330].replace("\n", " ") for s in r["sources"][:1]))
+    finally:
+        stop(app["connection"], app["server"], app["thread"])
+
+
 def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
     questions, fresh, traps = (json.loads((HERE / name).read_text(encoding="utf-8")) for name in ("answer_questions.json", "fresh_questions.json", "trap_questions.json"))
     if sys.argv[1:] == ["locked"]:
         return final()
+    if sys.argv[1:] == ["fixed"]:
+        return fixed()
     if sys.argv[1:2] == ["again"]:
         saved = sys.argv[2:] or sorted(map(str, (HERE / "results").glob("answers_*.json")))[-1:]
         if not saved:

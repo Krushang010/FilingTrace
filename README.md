@@ -36,18 +36,28 @@ The summary agent handles earnings calls, results, investor presentations, annua
 
 ```mermaid
 flowchart TD
-    Q["Question and chat context"] --> S["Select allowed company PDFs"]
-    S --> R{"What does the user need?"}
-    R -->|Figures| N["Match verified financial rows"]
-    R -->|Explanation| G["LangGraph hybrid search"]
-    R -->|Report| D["Document or company summary"]
-    N -->|Comparable inputs| M["Calculate and show the formula"]
-    N -->|Missing evidence| G
-    G --> V["Check claims against source passages"]
-    D --> V
-    V -->|Supported| A["Answer with page links"]
-    M --> A
-    V -->|Unresolved| P["Partial answer or explicit gap"]
+    PDF["Company PDFs"] --> K{"Is the results table a scan?"}
+    K -->|No| X["Read text and tables"]
+    K -->|Yes| O["Read the picture.<br/>Every number needs two readings"]
+    O --> C["Code checks totals, periods,<br/>basis and unit against the page"]
+    C -->|Agrees| F[("Checked figures")]
+    C -->|Does not agree| U["Shown as ?"]
+    X --> F
+    X --> I[("Search index:<br/>BM25 + embeddings")]
+
+    Q["Question + chat context"] --> R{"Router"}
+    R -->|A figure| N["Number engine<br/>code only, no model call"]
+    R -->|Why, how, what was said| G["LangGraph agent:<br/>search, write, look again"]
+    R -->|Summary| D["Summary agent"]
+    F --> N
+    I --> G
+    N -->|Not in the tables| G
+    G --> V["Checker: is each claim<br/>proven by its cited page?"]
+    V -->|Yes| A["Answer with page links"]
+    V -->|No, repair once| G
+    V -->|Still no| P["Says what it could not find"]
+    N --> A
+    D --> A
 ```
 
 **Retrieval.** Clear questions can skip the model planner. For ambiguous follow-ups, the planner uses chat context to identify what to search for. Reciprocal Rank Fusion combines BM25 keyword matches and embedding-based search results.
@@ -58,58 +68,34 @@ flowchart TD
 
 ## Evaluation
 
-On 27 December 2026, a 28-question run using `gpt-6.1-terra` produced **27 automated passes and one case for human review**. The questions focused on Tata Power, with additional financial lookups for Zen and Shadowfax.
+**51 of 70 questions right (73%, 95% range 61 to 82%)** on seven companies that were never used to build the app.
 
-| Route | Questions | Automated passes | Zero-call questions | Provider calls |
-|---|---:|---:|---:|---:|
-| Financial numbers | 11 | 11 | 11 | 0 |
-| LangGraph research | 16 | 16 | 0 | 65 |
-| Management commitments | 1 | 0 | 1 | 0 |
-| **Total** | **28** | **27** | **12** | **65** |
+The questions, answers and rules were committed before the run (`locked-questions-final`), the app was frozen (`locked-test-v1`), and it was run once. This stays the published score, also after later repairs.
 
-**Estimated cost for this run was $0.23.** The run used previously prepared documents. A fresh upload and indexing can change the cost.
+| Measured on its own | Locked run, 29 December 2026 |
+|---|---|
+| Answers | 51 right, 5 partly right, 12 silent, 2 wrong |
+| Retrieval | Right page found for 38 of 43 questions |
+| Single figures | 13 of 24 right, 10 not answered, 1 wrong |
+| Faithfulness | 78 of 78 sentences supported, says an AI judge that caught 27 of 27 planted mistakes |
+| Refusals | 6 of 8 |
+| Speed | p50 14 s, p95 84 s |
+| Cost | $0.0095 a question, $0.86 to read 25 PDFs once |
 
-The checks look for expected figures or phrases, prohibited substitutions, relevant page references and appropriate abstention. One passing answer reported that the requested order book could not be found. The commitments case went to human review because the scorer leaves that judgment to a person.
+On the companies used during development it was 112 of 113 (111 when read by hand). The gap between the two is why the locked test exists.
 
-These questions were also used while building the app, so this is a regression suite and not an independent benchmark. It does not establish a general accuracy rate. A matching phrase and page can still miss a mistake in the explanation. A larger evaluation on companies the app has never seen is the next step.
+### What the test found
 
-<details>
-<summary>Inspect all 28 questions, timings and costs</summary>
+| Problem | Repair |
+|---|---|
+| A right answer hid wrong data. Five of six profits in a scanned row were wrong, and simple totals had "proven" them | A scanned number needs two readings that agree, and its period, basis and unit must match the page |
+| Two scanned filings were not readable (8 questions) | The table is now found in the picture |
+| A 195-page results filing was taken for an annual report and read again for every question | It is recognised and read once |
+| "Consolidated" was dropped, the number stayed | Without proof of that word, the number is withheld |
 
-The table uses the per-question values recorded by the application. Questions 16 and 25 follow questions 15 and 17 respectively. Costs are estimates in USD.
+Asked again after the repairs, 19 of those 22 known questions are right (3 before), and all 78 figures behind the answers match the PDFs. **That shows the repairs work. It is not an accuracy score.**
 
-| # | Question | Route | Verdict | Calls | Seconds | USD |
-|---:|---|---|---|---:|---:|---:|
-| 1 | What was the profit after tax in Q2 FY27 and how much did it grow? | Numbers | Pass | 0 | 0.5 | 0.0000 |
-| 2 | What was the revenue in Q2 FY27 compared with the same quarter last year? | Numbers | Pass | 0 | 0.5 | 0.0000 |
-| 3 | Why did profit change this quarter? | Research | Pass | 3 | 12.8 | 0.0067 |
-| 4 | Why were the renewable capacity addition targets missed, and what is expected for the year? | Research | Pass | 3 | 8.7 | 0.0109 |
-| 5 | How much will the Shirwata pumped storage project cost and how will it be funded? | Research | Pass | 3 | 7.8 | 0.0069 |
-| 6 | When will the Bhivpuri and Shirwata projects start operating? | Research | Pass | 3 | 6.5 | 0.0047 |
-| 7 | What is the status of the Mundra power agreement with the states? | Research | Pass | 3 | 15.4 | 0.0127 |
-| 8 | What did management say about coal joint venture profit for the next two quarters? | Research | Pass | 5 | 13.9 | 0.0089 |
-| 9 | How much of the generation EBITDA increase came from DSM? | Research | Pass | 6 | 17.6 | 0.0165 |
-| 10 | What was the order book at the end of the quarter? | Research | Pass | 3 | 8.8 | 0.0160 |
-| 11 | How much EBITDA did the renewable business make in H1 FY27? | Research | Pass | 3 | 7.0 | 0.0066 |
-| 12 | What were the revenue, EBITDA and profit after tax in H1 FY27? | Numbers | Pass | 0 | 0.5 | 0.0000 |
-| 13 | What was the EBITDA margin in H1 FY27? | Numbers | Pass | 0 | 0.6 | 0.0000 |
-| 14 | Compare Q1 and Q2 revenue | Numbers | Pass | 0 | 0.5 | 0.0000 |
-| 15 | How did profit after tax change from Q1 to Q2? | Numbers | Pass | 0 | 0.5 | 0.0000 |
-| 16 | What about EBITDA? | Numbers | Pass | 0 | 0.5 | 0.0000 |
-| 17 | How did renewable curtailment change from Q1 to Q2? | Research | Pass | 3 | 11.6 | 0.0158 |
-| 18 | Tell me about the Singapore case | Research | Pass | 3 | 11.5 | 0.0155 |
-| 19 | Summarise what management said about the rooftop business | Research | Pass | 3 | 13.6 | 0.0128 |
-| 20 | What are the top 3 risks management talked about? | Research | Pass | 6 | 19.2 | 0.0226 |
-| 21 | Compare Q1 and Q2 margins | Numbers | Pass | 0 | 0.6 | 0.0000 |
-| 22 | Compare Q1 FY27 and Q2 FY27 consolidated sales and operational EBITDA in a table. | Numbers | Pass | 0 | 0.2 | 0.0000 |
-| 23 | What was the Q2 FY27 adjusted EBITDA and its margin? | Numbers | Pass | 0 | 0.3 | 0.0000 |
-| 24 | What was the renewable curtailment in Q1 FY27? | Research | Pass | 3 | 9.7 | 0.0099 |
-| 25 | Why did it rise? | Research | Pass | 10 | 37.3 | 0.0495 |
-| 26 | Q2 me profit kitna badha? | Numbers | Pass | 0 | 0.6 | 0.0000 |
-| 27 | mundra ka kya status hai? | Research | Pass | 5 | 18.7 | 0.0133 |
-| 28 | Did management keep its promises? | Commitments | Review | 0 | 2.0 | 0.0000 |
-
-</details>
+Method, answer keys and every verdict: [evaluation/README.md](evaluation/README.md).
 
 **Separate financial statement check.** An earlier table filter skipped 15 rows in the Subros FY26 annual report, including entries with wrapped labels and dashes. After correction, all 121 consolidated statement rows matched PDF pages 158, 159 and 161 across both years (242 cells). This check covers the tables in one report. The narrative summary was outside its scope.
 
@@ -123,7 +109,8 @@ The table uses the per-question values recorded by the application. Questions 16
 | `Application/research/research_graph.py` | Retrieval, drafting, evidence recovery and repair |
 | `Application/summaries/`, `Application/shared/checks.py` | Document summaries and evidence checks |
 | `Application/start/`, `app/` | FastAPI integration, sessions, uploads and search |
-| `Application/exam.py` | Evaluation questions and expected answers |
+| `evaluation/` | Locked test, answer keys, judge, scorecard and fault tests |
+| `Application/exam.py` | Quick regression questions |
 
 The data layer uses SQLite, PyMuPDF and NumPy. The research workflow uses LangGraph, BM25, embeddings and the OpenAI API.
 
@@ -138,7 +125,10 @@ Keep API keys, private PDFs, chat databases and local caches out of Git. Run `py
 
 ## Limits
 
-- Scanned-page processing is limited to quarterly results. Check unreadable pages in the original PDF.
+- Scanned pages are read only in quarterly results. If a scan has no readable text behind it, two readings by the same model could share a mistake. The answer then carries a warning.
+- PDFs over 500 pages are refused.
+- Questions that compare a figure with its earlier value can miss the earlier one.
+- The locked questions were written by an AI assistant that also helped to build the app.
 - For long annual reports, the model reads selected pages. The summary reports which pages it used.
 - The application is designed for one user on one computer. Paid workflows can send document content to the model provider.
 

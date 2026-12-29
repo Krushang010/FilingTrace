@@ -161,7 +161,7 @@ def keep_row(c, row, values, src):
     return True
 
 
-MONEY_UNIT = (("INR billion", 1, r"b(?:n|ns|illions?)"), ("INR crore", 1, r"crores?|cr"), ("INR lakh", .01, r"lakhs?|lacs?"), ("INR million", .1, r"m(?:n|ns|illions?)"))
+MONEY_UNIT = (("INR billion", 1, r"b(?:n|ns|illions?)"), ("INR crore", 1, r"crores?|crs?"), ("INR lakh", .01, r"lakhs?|lacs?"), ("INR million", .1, r"m(?:n|ns|illions?)"))
 WHEN = re.compile(r"(?:Q[1-4]|H[12]|9M)?\W{0,2}FY\W{0,2}(?:20)?\d\d", re.I)
 
 
@@ -174,6 +174,7 @@ def money_unit(text):
 def printed_metrics(pages):
     """Revenue, EBITDA and profit from the tables of a presentation, read by code only: no model, no cost. pages: [(page, text)]
     It takes one simple shape and nothing else: a line of periods, then a name, then exactly one amount per column."""
+    margins = dict(ebitda_margin=r"ebitda (?:margin|%)", pat_margin=r"(?:pat|net profit) (?:margin|%)")      # the company's own rate comes before one that code works out
     out, amount = [], re.compile(r"\(?-?\d[\d,]*(?:\.\d+)?\)?%?|\(\d[\d,.]*%\)|[-\u2013]")
     for page, text in pages:
         unit, both = money_unit(text), [b for b in ("standalone", "consolidated") if re.search(b, text, re.I)]
@@ -200,14 +201,25 @@ def printed_metrics(pages):
                     row.append(cells[n])
                     n += 1
                 label, name = " ".join(name), []
+                rate = next((k for k, rx in margins.items() if re.fullmatch(rf"(?:{rx})\W*(?:\(\W*(?:in )?%\W*\))?\W*", label, re.I)), None)
+                named = [c for c in cols if WHEN.fullmatch(c)]
+                if rate and len(row) in (len(cols), len(named)):      # the change column of a margin is often printed as "290 bps", or not at all
+                    share = {(c[:1].upper(), period_index(c)): cell_value(v) for c, v in zip(cols if len(row) == len(cols) else named, row) if WHEN.fullmatch(c) and "%" in v}
+                    for (kind, when), v in share.items():
+                        c = next(c for c in named if (c[:1].upper(), period_index(c)) == (kind, when))
+                        out.append(dict(metric=rate, basis=both[0] if len(both) == 1 else "unspecified", period=c, value=v, unit="%", prior=share.get((kind, when - 4)), yoy_pct=None, src=[], pages=[page]))
+                    continue
                 key = next((k for k, rx in METRIC_NAMES.items() if re.fullmatch(rf"(?:{rx})\W*(?:\((?:pat|pbt)\))?", label, re.I)), None)
                 key = key or ("pat" if re.fullmatch(r"consolidated (?:net )?profit", label, re.I) else None)      # how HDFC Bank names it
                 if not key or len(row) != len(cols):
                     continue
                 at = {(c[:1].upper(), period_index(c)): cell_value(v) for c, v in zip(cols, row) if WHEN.fullmatch(c) and "%" not in v}
-                for c, v in zip(cols, row):
+                for n_col, (c, v) in enumerate(zip(cols, row)):
+                    after = next(((x, y) for x, y in zip(cols[n_col + 1:], row[n_col + 1:]) if not WHEN.fullmatch(x)), ("", ""))      # Q2 FY27 | Q2 FY26 | YoY: the growth as the company prints it
+                    pair = [period_index(x) for x in cols[n_col + 1:n_col + 2] if WHEN.fullmatch(x)] == [(period_index(c) or 0) - 4]
+                    told = cell_value(after[1]) if pair and re.fullmatch(r"yoy|y-o-y|change|growth", after[0], re.I) and "%" in after[1] else None
                     if WHEN.fullmatch(c) and at.get((c[:1].upper(), period_index(c))):
-                        out.append(dict(metric=key, basis=both[0] if len(both) == 1 else "unspecified", period=c, value=at[c[:1].upper(), period_index(c)], unit=unit, prior=at.get((c[:1].upper(), period_index(c) - 4)), yoy_pct=None, src=[], pages=[page]))
+                        out.append(dict(metric=key, basis=both[0] if len(both) == 1 else "unspecified", period=c, value=at[c[:1].upper(), period_index(c)], unit=unit, prior=at.get((c[:1].upper(), period_index(c) - 4)), yoy_pct=told, src=[], pages=[page]))
     return out
 
 
@@ -228,6 +240,8 @@ def table_metrics(tables):
             name = next((k for k, rx in METRIC_NAMES.items() if re.match(rx, r["label"].strip(), re.I)), None)
             if name in ("pat", "pbt") and re.search(r"\bexcl|\bexcluding\b", r["label"], re.I):
                 continue                             # "Profit after tax (excl. treasury gains)" is another figure
+            if name == "pbt" and re.search(r"before (?:(?!after).){0,40}?(?:share (?:of|in)\b|exceptional)", r["label"], re.I):
+                continue                             # a subtotal: the final profit before tax stands further down
             v = [None if "%" in x else cell_value(x) for x in r["values"]]
             for i, p in enumerate(when) if name and "%" not in r["label"] else ():
                 if name in ("revenue", "net_sales"):
@@ -279,7 +293,7 @@ def analyse_doc(doc, model):
     shape = lambda d: all(isinstance(d.get(k), list) for k in ("takeaways", "tables", "sections"))
     raw, c = model.ask(prompt, text, shape, 20000), Checker(doc["passages"])
     b = dict(kind=doc["kind"], company=str(raw.get("company") or "").strip(), period=str(raw.get("period") or ""), date=str(raw.get("date") or ""),
-             pages=doc["pages"], used=doc["used"], hidden=doc["hidden"], images=doc["images"], statements=doc["statements"], reader=2)      # 2 = reads badly garbled scans and two-page annual reports
+             pages=doc["pages"], used=doc["used"], hidden=doc["hidden"], images=doc["images"], statements=doc["statements"], reader=4)      # 4 = scanned numbers and their headings were checked twice, see chat_pdfs.READ_TWICE. 2 = reads badly garbled scans and two-page annual reports
     if not b["company"] or squash(b["company"])[:8] not in squash(" ".join(doc["texts"].values())):
         raise ValueError("The company name could not be confirmed in the PDF.")
     b["card"] = [x for x in listed(raw, "card")[:3] if c.proof(x, x.get("text"))]
@@ -333,7 +347,7 @@ def analyse_doc(doc, model):
     for holder, key in [(b, k) for k in ("card", "tiles", "takeaways", "new", "plans", "flags")] + [(s, "bullets") for s in b["sections"]] + [(t, "rows") for t in b["tables"]]:
         holder[key] = [x for x in holder[key] if not x.get("bad")]
     b["sections"], b["tables"] = [s for s in b["sections"] if s["bullets"]], [t for t in b["tables"] if t["rows"]]
-    if doc.get("sheets"):                            # after the second opinion: these are proven by arithmetic, not by a model
+    if doc.get("sheets"):                            # after the second opinion: these were read twice and fit their totals
         b["tables"] = [x["table"] for x in doc["sheets"]]
         first = b["tables"][0]
         mine = [x for x in doc["ebitda"] if x["basis"] == first["basis"]]

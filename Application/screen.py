@@ -198,7 +198,7 @@ def show_answer(turn, chat, documents):
     if r["final_action"] == "return_partial_answer" or shown.get("partial") or answer.get("status") == "partial":
         gone = answer.get("missing") or []
         gone = [literal(str(m)).rstrip(". ") for m in ([gone] if isinstance(gone, str) else gone) if not str(m).startswith("One point is left out")]
-        st.warning("**I did not find this in your PDFs:** " + "; ".join(gone) + ".\n\nThis is what they do say:" if gone else "Partial answer. What is missing is listed below.")
+        st.warning("**I could not find or prove this part** in the passages I read: " + "; ".join(gone) + ". It may still be in the PDF.\n\nThis is what I could prove:" if gone else "Partial answer. What is missing is listed below.")
     calc = r.get("document_calculation") or {}
     cited = calc.get("citations") or []
     if (calc.get("status") == "calculated" and calc.get("method") == "deterministic_calculation" and cited and all(c in evidence for c in cited)

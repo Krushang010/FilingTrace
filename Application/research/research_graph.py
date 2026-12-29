@@ -76,6 +76,10 @@ the wording is different ("the first batch of 70 MW from X by the end of this mo
 If it answers the question, that is the first claim. If it truly says nothing about it, answer as before."""
 WHEN = re.compile(r"\b(?:when|by when|how soon|how long until|yet|still|already|status|timeline|on track|delayed|started?|begun)\b|^\W*(?:has|have|will|is|are)\b", re.I)      # a plan: the newest word counts
 FIGURE = re.compile(r"^\W*(?:and |so )?(?:what(?:'s| was| were| is| are)|how (?:much|many|fast|large|big|high|low|strong))\b", re.I)      # a result: the open document counts
+FIGURES = r"(?:revenue|income|sales|profits?|pat|pbt|ebitda|eps|earnings per share|margins?|debt|capex|npas?|dividend)"
+AMOUNT = re.compile(rf"\b(?:how (?:much|many)\b|at what (?:price|rate|cost)|what (?:price|percentage|share|amount|number)|by what|by how|what (?:is|was|were|are) (?:the )?(?:[\w-]+ ){{0,5}}?{FIGURES}(?=\W*$|\s+(?:in|for|at|of|during|after|before|on|last|this|by|from)\b))", re.I)      # "what was the profit in Q2", not "what is the capex plan"
+PERIODS = re.compile(r"\b(?:Q[1-4]|H[12]|9M)\b|\bFY ?\d\d\b|\b20\d\d\b|\b(?:\d{1,2} )?(?:January|February|March|April|May|June|July|August|September|October|November|December)(?: \d{1,2})?\b", re.I)      # "H1 FY27" is no figure
+DENIES = re.compile(r"\b(?:no|nil|zero|none|without)\b|\b(?:not|never|cannot|didn't|doesn't|don't|won't|declined to|refused to)\b.{0,60}\b(?:disclos|giv|gave|provid|sa(?:y|id)|mention|quantif|specif|shar|stat|nam|break|report|declar|comment|separate|answer|change|confirm|reveal|propos|recommend|paid|pay|sell|know)", re.I)
 COUNT = """
 
 The user asks for {n}. Return exactly {n} claims, the most important first: money at stake, effect on profit, how soon.
@@ -245,9 +249,24 @@ class Source:
                 continue
             name = next((n for n in self.names if s == n or s.startswith(n + ":") or s.startswith(n + " :")), None)
             out.append(f"\n[{self.names[name]}] {name}: {s[len(name):].lstrip(' :')}".rstrip() if name and self.names[name] else s)
-        text = " ".join(out).strip()
+        text = self.goes_on(i) + " ".join(out).strip()
         t = self.begins_inside(i)
         return f"[{self.names[t['speaker']]}] {t['speaker']} (goes on): {text}" if t else text
+
+    def goes_on(self, i):
+        """A page that begins in the middle of a list or a table: its heading stands on the page before. Exact words from the PDF, by code."""
+        if self.turns or not i:
+            return ""
+        now, old = self.pieces[i], self.pieces[i - 1]
+        text, before, near = flat(now["text"]), flat(old["text"]), now["metadata"].get("page", 0) - old["metadata"].get("page", 0)
+        if near == 1 and re.match(r"(?:[^•●▪]{0,60}?)[•●▪]", text) and not re.match(r"[^•●▪]{0,60}?:\s*[•●▪]", text):
+            heads = re.findall(r"(?:[A-Z][A-Za-z]+(?: [a-z]+){0,3}: )?[A-Z][^.:;•●▪]{12,200}:(?=\s|$)", before[-1100:])
+            return f'(This list goes on from the page before, where its heading is: "{heads[-1]}") ' if heads else ""
+        if near == 0 and re.match(r"[(\d]", text):      # the lower half of a table
+            page = [p for p in self.pieces[:i] if p["metadata"].get("page") == now["metadata"].get("page")]
+            title = re.search(r"\b(?:Condensed |Unaudited |Audited )?(?:Consolidated |Standalone )?(?:Statement|Balance Sheet)\b.{0,30}?.{20,220}?(?=\bParticulars\b|\bNote No|\(in |\(Rs|\(₹|$)", flat(page[0]["text"])) if page else None
+            return f'(The lower part of a table. The page is headed: "{flat(title[0])[:260]}") ' if title else ""
+        return ""
 
     def begins_inside(self, i):
         """The turn that was already running when this piece begins, so that nobody's words are given to the wrong side."""
@@ -486,7 +505,7 @@ class ResearchAgent:
         t = x.begins_inside(i)
         if t:
             about["speaker"] = f"begins in the middle of what {t['speaker']} ({x.names[t['speaker']].lower()}) says"
-        return dict(p, metadata=about, evidence_id=e["id"])
+        return dict(p, metadata=about, evidence_id=e["id"], text=x.goes_on(i) + p["text"])
 
     def check(self, s):
         from app.financial.service import validate_answer
@@ -533,7 +552,26 @@ class ResearchAgent:
         return dict(waiting=fixed, repaired=True, trace=["repair"])
 
     def finish(self, s):
-        return dict(proven=sorted(s["proven"], key=lambda c: c["n"]), trace=["finish"])
+        proven, draft = sorted(s["proven"], key=lambda c: c["n"]), s.get("draft")
+        if not draft or not proven:
+            return dict(proven=proven, trace=["finish"])
+        missing, asked = list(draft["missing"]), s["question"]
+        basis = {b.lower() for b in re.findall(r"\b(consolidated|standalone)\b", asked, re.I)}
+        if len(basis) == 1:                          # the checker can take away "consolidated" and leave the number. Then it answers another question
+            want, at = basis.pop(), {e["id"]: e for e in s["evidence"]}
+            other = "standalone" if want == "consolidated" else "consolidated"
+
+            def fits(c):
+                """The word must stand in the PDF, on a cited page. That the sentence itself says it proves nothing."""
+                pages = {(id(at[i]["source"]), at[i]["source"].pieces[at[i]["piece"]]["metadata"].get("page")) for i in c["citations"] if i in at}
+                words = " ".join(p["text"] for i in c["citations"] if i in at for p in at[i]["source"].pieces if (id(at[i]["source"]), p["metadata"].get("page")) in pages).lower()
+                return want in words and (other not in words or want in c["claim"].lower())
+            kept = [c for c in proven if not re.search(r"\d", PERIODS.sub("", c["claim"])) or fits(c)]
+            if len(kept) < len(proven):
+                proven, missing = kept, [f"The {want} figure. I found a number, but no proof that it is the {want} one."] + missing
+        if not missing and AMOUNT.search(asked) and not any(re.search(r"\d", PERIODS.sub("", c["claim"])) or DENIES.search(c["claim"]) for c in proven):
+            missing.append(f"The figure itself. I did not find it for: {asked.rstrip('?. ')}")
+        return dict(proven=proven, draft=dict(draft, missing=missing[:4]), trace=["finish"])
 
 
 def difference_notes(state):

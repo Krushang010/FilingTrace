@@ -3,7 +3,9 @@
 In:  the bytes of a PDF
 Out: pages, passages, company, quarter
 """
+import pickle
 import re
+import threading
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
@@ -30,9 +32,57 @@ NAME = rf"(?:{INITIAL} ?){{0,3}}[A-Z][A-Za-z'’-]+(?: (?:{INITIAL}|[A-Z][A-Za-z
 INTRO = re.compile(r"(?:line of|questions? (?:is |comes |coming )?from)\s+(?:the line of\s+)?(?:Mr\.?|Ms\.?|Mrs\.?|Dr\.?)?\s*(" + NAME + ")")
 
 
+_SEEN, _LOCK = {}, threading.Lock()
+
+
+def once(job, data, make):
+    """The same PDF is read once while the app runs, not again for every question. A few are kept; each caller gets its own copy."""
+    key = (job, sha256(data).digest())
+    with _LOCK:
+        hit = _SEEN.get(key)
+    if hit is None:
+        try:
+            hit = ("ok", pickle.dumps(make()))
+        except ValueError as error:                  # "this is not a call" is an answer too
+            hit = ("no", str(error))
+        with _LOCK:
+            _SEEN[key] = hit
+            while len(_SEEN) > 60:
+                _SEEN.pop(next(iter(_SEEN)))
+    if hit[0] == "no":
+        raise ValueError(hit[1])
+    return pickle.loads(hit[1])
+
+
+def is_photo_results(data):
+    """Is this a results PDF with photographed pages? Needs only the plain text and the pictures, not the slow reading of every table."""
+    def look():
+        with pymupdf.open(stream=data, filetype="pdf") as pdf:
+            wide = sum(p.rect.width > p.rect.height * 1.15 for p in pdf) > len(pdf) / 2
+            return find_kind([p.get_text() for p in pdf], wide) == "results" and any(is_scan(p) for p in pdf)
+    return once("photo", data, look)
+
+
+def quarter_inside(pages, front):
+    """The first pages do not name the quarter: a press conference stands in front of the call. Take the one that the whole document names most,
+    if the date on its first pages fits."""
+    found = Counter(f"Q{a} FY{c or b}" for a, b, c in re.findall(r"\bQ([1-4])\W{0,2}FY\W{0,2}(?:20)?(\d\d)(?:\s*[-/]\s*(\d\d)\b)?", " ".join(s for p in pages for s in p), re.I))
+    ended = Counter(q for p in pages for q in [find_quarter(" ".join(p))] if q)
+    day = next((d for m in re.finditer(r"(?:\d{1,2}(?:st|nd|rd|th)?\s+)?[A-Z][a-z]{2,8}\.?,?\s+(?:\d{1,2}(?:st|nd|rd|th)?,?\s+)?20\d\d", front) for d in [spoken_date(m[0])] if d), None)
+    for q, _ in (found + ended).most_common():
+        last = month_end(1999 + int(q[-2:]), 3 + 3 * int(q[1]))
+        if day and 0 <= (day - last).days <= 120:
+            return q
+    return None
+
+
 def read_call(path, quarter=None):
-    """PDF -> numbered passages that know their page, speaker and side (MGMT / ANALYST)."""
     data = path if isinstance(path, bytes) else Path(path).read_bytes()
+    return once(f"call {quarter}", data, lambda: _read_call(data, quarter))
+
+
+def _read_call(data, quarter=None):
+    """PDF -> numbered passages that know their page, speaker and side (MGMT / ANALYST)."""
     with pymupdf.open(stream=data, filetype="pdf") as pdf:
         pages = [[" ".join(s.split()) for s in p.get_text().splitlines() if s.strip()] for p in pdf]
     if sum(len(s) for p in pages for s in p) < 1500:
@@ -43,7 +93,7 @@ def read_call(path, quarter=None):
     lines = [(n, s) for n, p in enumerate(pages, 1) for s in p
              if s not in junk and not re.fullmatch(r"(?:Page\s*)?\d+(?:\s*of\s*\d+)?", s, re.I)]
     front = " ".join(s for n, s in lines if n <= 3)
-    quarter = quarter or find_quarter(front)
+    quarter = quarter or find_quarter(front) or quarter_inside(pages, front)
     if not quarter:
         raise ValueError("Could not find the quarter in this PDF. Pass it: quarters={file: 'Q2 FY27'}")
 
@@ -104,6 +154,8 @@ def find_kind(texts, landscape):
         return "call"
     if len(texts) <= 15 and has(r"entity awarding the order|regulation 30", front) and has(r"(?:receipt|award|received|bagged|secured|won|wins)\b[^.]{0,60}\b(?:orders?|contracts?|letter of (?:award|intent))\b", front) and not has(r"statement of .{0,60}results", front):
         return "order"
+    if len(texts) > 60 and any(re.search(r"statement\s+of\s.{0,90}?results?\b.{0,60}?quarter", t[:1500], re.I | re.S) for t in texts[:40]):
+        return "results"                             # a results filing with the full accounts behind it: 195 pages, but no annual report
     if len(texts) > 60 and has(r"annual\s+report|directors.{0,3} report") and has(r"balance sheet"):
         return "annual_report"
     if has(r"\b(?:ICRA|CRISIL|CARE|CareEdge|India Ratings|Acuit[eé]|Brickwork|Infomerics)\b") and has(r"rating (?:action|rationale|sensitivities|history)|key rating drivers"):
@@ -144,7 +196,7 @@ def read_doc(data, name="document.pdf"):
     texts = without_edges(texts)
     front = " ".join(texts[n] for n in list(texts)[:3])
     doc.update(company=company_guess(front), hidden=hidden, images=images, scans=scans, texts=texts, statements=None, calc=[])
-    use = list(texts)
+    use = [n for n in texts if n <= 40] if kind == "results" and len(texts) > 60 else list(texts)
     if kind == "annual_report":
         use, where = choose_pages(texts)
         doc.update(statements=statements(texts, where))

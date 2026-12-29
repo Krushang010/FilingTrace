@@ -52,13 +52,21 @@ def calls_here(research, chat, documents, snapshots, company):
     return out
 
 
+READ_TWICE = 4                                       # the first version whose scanned numbers, periods, basis and unit were all checked against the page
+
+
+def old_scan(data):
+    """A summary of a photographed results PDF from before that. Its numbers are never used again: one of them was wrong and nobody saw it."""
+    return data.get("kind") == "results" and bool(data.get("scans") or data.get("read_texts")) and (data.get("reader") or 0) < READ_TWICE
+
+
 def saved_summaries(history):
-    """What the summary agent already verified, newest first: package -> its data."""
+    """What the summary agent already verified, newest first: package -> its data. An old scan counts as not summarised. The chat itself still shows it."""
     known = {}
     for _, turn in reversed(history):
         r = (turn or {}).get("response") or {}
         for x in ((r.get("summary_report") or {}).get("results") or []) + (r.get("known_summary") or []):
-            if x.get("package") and x["kind"] != "error":
+            if x.get("package") and x["kind"] != "error" and not (isinstance(x.get("data"), dict) and old_scan(x["data"])):
                 known.setdefault(x["package"], x["data"]["latest"] if x["kind"] == "call" else annual_report.one_rule(x["data"]))
     return known
 

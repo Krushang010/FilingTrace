@@ -124,8 +124,8 @@ def answer(research, store, chat, pkg, question, snapshot, mode, only=None):
         label[p] = n if n not in back else f"{p[:6]} {n}"
         back[label[p]] = p
     needed = 2 * len(files) if mode != "compare" else len(files) + 3
-    if mode != "compare":                    # a scanned results PDF is read from its pictures first: up to 4 more calls
-        needed += 4 * sum(scanned_results.needs_pictures(raw) for _, raw in files)
+    if mode != "compare":                    # a scanned results PDF is read from its pictures first: up to 6 more calls
+        needed += 6 * sum(scanned_results.needs_pictures(raw) for _, raw in files)
     calls = Calls(research.app, needed)
     cache = research.evidence._directory(chat) / "summary_cache"
     keep = cache
@@ -166,7 +166,8 @@ def answer(research, store, chat, pkg, question, snapshot, mode, only=None):
     good = [x for x in result["results"] if x["kind"] != "error"]
     if not good:
         r = core.cited_response(snapshot, question, [], [])
-        r.update(usage, final_action="execution_failed", verification_status="not_completed", failure_code="SummaryNotCompleted",
+        lost = [back[f] for x in result["results"] if not re.search(r"connection|timed? ?out|limit reached|cut off|wrong shape", x["error"], re.I) for f in x["files"] if f in back]      # asking again would end the same way
+        r.update(usage, final_action="execution_failed", verification_status="not_completed", failure_code="SummaryNotCompleted", unreadable_packages=lost,
                  message="The summary could not be finished. " + " ".join(dict.fromkeys(
                      "The internet connection to the model dropped. Finished parts are saved, so asking again continues from there." if re.search(r"connection|timed? ?out", x["error"], re.I)
                      else x["error"] for x in result["results"])))

@@ -38,7 +38,7 @@ class Cites:
     def find(self, snapshot, pages, value, line=None):
         if line:                                 # a scan: the row as read from the picture, not the machine text under it
             c = next((c for c in snapshot["chunks"] if c["metadata"].get("page") in pages), None)
-            return [self.add(dict(c, chunk_id=f"{c['chunk_id']}#{len(line)}{line[-60:]}", text=line + "\n(Read from the picture of this page. Proven by its totals.)"), snapshot["package_sha256"])] if c else []
+            return [self.add(dict(c, chunk_id=f"{c['chunk_id']}#{len(line)}{line[-60:]}", text=line + "\n(Read from the picture of this page. A ? could not be read safely.)"), snapshot["package_sha256"])] if c else []
         want = {round(abs(value) * f, 4) for f in (1, 100, 10)}          # printed in crore, lakh or million
         for c in snapshot["chunks"]:
             if c["metadata"].get("page") in pages and any(round(n, 4) in want for n in text_tools.numbers(c["text"])):

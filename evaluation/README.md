@@ -57,6 +57,27 @@ An AI judge scores faithfulness. A person checks a sample of its verdicts, and t
 
 A right page means a page listed in the answer key. The same fact can be on another page too, so retrieval and citations may be a little too strict.
 
+### Result, 29 December 2026: 51 of 70 right, 73% (95% range 61 to 82%)
+
+One run on the frozen app, nothing asked again. This is the published score, also after later repairs. Every verdict is in `locked_result.json`.
+
+| Score | Result |
+|---|---|
+| Answers | 51 right, 5 partly, 12 silent, 2 wrong, 0 errors |
+| Retrieval | right page 38 of 43, all needed facts 34 of 41 |
+| Single figures, every field right | 13 of 24. 10 times no figure, once a wrong one |
+| Faithfulness | 78 of 78 sentences proven by an AI judge. It caught 27 of 27 planted mistakes |
+| Refusals | 6 of 8 |
+| Speed | p50 14 s, p95 84 s |
+| Cost | $0.0095 a question. Reading 25 PDFs once: $0.86 |
+
+**What went wrong.** Two results PDFs with photographed pages could not be read (8 questions). A 195-page results filing was taken for an annual report (figures without their heading, and read again for every question: 85 s).
+**What the score did not show.** L022 was right, but five other numbers in the row behind it were wrong, and one of them (30.13, printed 30.12) was in the answer. Totals alone had "proven" them. Found by a second reviewer (ChatGPT) who compared the stored row with the PDF.
+
+**Repaired afterwards** (not measured on new companies): every scanned number must be read the same way twice, and the period, basis and unit above it must fit what the page prints; photographed tables are found in the picture; long filings are recognised and read once; a figure asked as "consolidated" is not given without proof of that word; headings are carried over a page break. Summaries of scans from before are not used any more. `reader_test.py` spoils copies of four real pages 720 times on purpose: with one good copy no wrong figure gets through. **Limit:** if a scan has no readable text at all and the model makes the same mistake twice, a wrong figure can be shown; the answer then says that the scan is poor. `answer_test.py fixed` asks the failed questions again. That is a check of the repairs, never a score.
+
+**Check of the repairs, same evening** (`repair_check.json`): the 19 failed questions and 3 that belong to them. Right before: 3, after: 19. The three left are partly right: L055 and L057 miss the older figure of a comparison, L066 gives NPA in rupees and the key wants percent. Answering took 105 seconds instead of 623. The 13 result rows behind the figures (78 numbers) were compared with the PDFs: all the same.
+
 **Known limits.** One AI wrote the questions and helped to build the app, so they are not independent of the builder. Axis Bank's annual report has 590 pages and the app takes 500: it was left out, not tested. The Infosys presentation is from February 2026. While the test command itself was tried with a stand-in model, the replies to L001, L002, L003 and L004 were seen (one number, L003, and three requests to summarise the scan first); the app was not changed after that, the score is also shown without these four, and the key was corrected once: VRL prints its FY26 profit before tax as 317.88 and as 317.9, and both count.
 
 ## Search test

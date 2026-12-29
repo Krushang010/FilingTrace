@@ -141,7 +141,8 @@ def shelf(research, chat, company, pkg, snapshot):
                 kind, snap = "quarterly_results", from_pictures(snap, b["read_texts"])
             elif kind not in ("earnings_transcript", "annual_report", "investor_presentation", "rating_update") and scanned_results(research, chat, snap):
                 if p == pkg:
-                    raise NeedSummary()
+                    turns = [(t or {}).get("response") or {} for _, t in saved["history"]]
+                    raise NeedSummary("failed" if any(p in (r.get("unreadable_packages") or []) for r in turns) else "old" if any(p in (r.get("summary_packages") or []) for r in turns) else "")
                 continue
             if kind in (None, "earnings_transcript"):
                 try:
@@ -168,15 +169,26 @@ def from_pictures(snap, texts):
             chunks.append(c)
         elif n not in done and texts[n].strip():
             done.add(n)
-            parts = [texts[n][i:i + 3000] for i in range(0, len(texts[n]), 3000)]
+            parts = pieces_of(texts[n])
             chunks += [dict(c, chunk_id=f"{c['chunk_id']}#picture{i}", text=x) for i, x in enumerate(parts)]
     return dict(snap, chunks=chunks)
 
 
+def pieces_of(text, size=3000):
+    """A long table is cut between two lines. Every later piece begins with the title and the column names again: a number without them proves nothing."""
+    lines, out = text.split("\n"), [[]]
+    top = next((n for n, l in enumerate(lines[:12]) if l.startswith("Particulars | ")), None)
+    head = lines[:top + 1] if top is not None else []
+    for l in lines:
+        if out[-1] and sum(map(len, out[-1])) + len(l) > size:
+            out.append([*head])
+        out[-1].append(l)
+    return ["\n".join(x) for x in out]
+
+
 def scanned_results(research, chat, snap):
     try:
-        d = pdf_reader.read_doc(authorized_pdf(research, chat, snap))
-        return d["kind"] == "results" and bool(d.get("scans"))
+        return pdf_reader.is_photo_results(authorized_pdf(research, chat, snap))
     except Exception:
         return False
 
@@ -196,8 +208,14 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
     company, desk = snapshot["document"].get("company"), Desk(research, chat)
     try:
         books = shelf(research, chat, company, pkg, snapshot)
-    except NeedSummary:
+    except NeedSummary as need:
         r = core.cited_response(snapshot, question, [], [])
+        if need.args[0] == "old":
+            r.update(final_action="clarification_response", message="The saved summary of this scanned PDF is from before every number was checked twice, so I do not use its numbers any more. Say \"summarise again\" to read it once more. Nothing was spent.")
+            return r
+        if need.args[0]:                             # it was tried: never send the user round in a circle
+            r.update(final_action="clarification_response", message="This results PDF is a photo, and I could not read its table safely, so I give no numbers from it. Another summary would end the same way. The company's own PDF (not a photo), its presentation or its call usually has the same figures. You can add one with the + below. Nothing was spent.")
+            return r
         r.update(final_action="clarification_response", message="This results PDF is a scan, and its hidden text has wrong numbers. Ask me to summarise it first. Then its pages are read as pictures, the numbers are checked, and your questions can be answered. Nothing was spent.")
         return r
 
@@ -315,6 +333,11 @@ def only_printed_years(claim, pieces, source, notes):
 
 def nothing(state, worker, books):
     """An honest "not there": exactly what was read."""
+    unproven = next((m for m in state["draft"]["missing"] if "no proof that it is the" in m), "")
+    if unproven:
+        return unproven + " So I do not give it."
+    if (state["flagged"] or state["draft"]["claims"]) and rg.AMOUNT.search(state["question"]):      # one exact figure was asked: it cannot be split into parts
+        return "I could not verify this figure in the PDFs, so I am not guessing."
     if state["flagged"] or state["draft"]["claims"]:
         return "I found something about this, but could not prove an answer from the PDFs, so I am not guessing. Try asking for one part of it."
     if worker.how.get("pages"):

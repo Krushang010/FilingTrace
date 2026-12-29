@@ -529,8 +529,9 @@ def answer(r, facts, active, quarters):
                 text = f"{name} in {label(p)}: {show(f['value'], f['unit'])}{loss(f)}"
                 if x is not None:
                     text += f", {moved(x, f['unit'])} from {show(f['prior'], f['unit'])} a year earlier".replace("unchanged from", "about the same as")
-                    if f["stated"] is not None and abs(f["stated"] - x) >= .05 and f["unit"] != "%":
-                        text += f" (the company says {float(f['stated']):g}%)"
+                    told = f["stated"] if f["stated"] is not None else next((y["stated"] for y in book.facts if y["stated"] is not None and all(y.get(k) == f.get(k) for k in ("metric", "period", "basis", "value", "unit", "special"))), None)      # the summary has the figure, the page also prints its growth
+                    if told is not None and abs(told - x) >= .05 and f["unit"] != "%":
+                        text += f" (calculated; the company says {float(told):g}%)"
                 elif f["stated"] is not None:
                     text += f", {'up' if f['stated'] >= 0 else 'down'} {float(abs(f['stated'])):g}% on last year as stated by the company"
                 elif f["prior"] is not None:
