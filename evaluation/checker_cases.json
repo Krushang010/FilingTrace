@@ -1,0 +1,286 @@
+[
+ {
+  "id": "A038",
+  "label": "true",
+  "text": "Organic export growth was about 45% in H1 FY27, excluding the newly added companies.",
+  "pages": [
+   [
+    "tempsens_call_q2",
+    5
+   ]
+  ],
+  "why": "organic growth means without bought companies"
+ },
+ {
+  "id": "A042",
+  "label": "true",
+  "text": "In Q1 FY27, management said the typical order book for heavy-industry customers was 4 to 4.5 months; in Q2 FY27, it said the traditional business order book was approximately 3 to 4 months.",
+  "pages": [
+   [
+    "tempsens_call_q1",
+    14
+   ],
+   [
+    "tempsens_call_q2",
+    10
+   ]
+  ],
+  "why": "said on the Q1 and the Q2 call"
+ },
+ {
+  "id": "A042",
+  "label": "true",
+  "text": "OEM visibility was 9 to 12 months in Q1 FY27 and approximately 1 to 2 years in Q2 FY27. Management described this as visibility, not a contracted order book.",
+  "pages": [
+   [
+    "tempsens_call_q1",
+    14
+   ],
+   [
+    "tempsens_call_q2",
+    10
+   ]
+  ],
+  "why": "said on the Q1 and the Q2 call"
+ },
+ {
+  "id": "A048",
+  "label": "true",
+  "text": "The gross NPA ratio excluding farm loans was 0.87% in Q2 FY27.",
+  "pages": [
+   [
+    "hdfc_presentation_q2",
+    2
+   ]
+  ],
+  "why": "ex-agri"
+ },
+ {
+  "id": "F018",
+  "label": "true",
+  "text": "Subros is highly dependent on Maruti Suzuki: sales to it, including indirect sales, accounted for 80–85% of revenue in FY26 and H1 FY27.",
+  "pages": [
+   [
+    "subros_rating",
+    3
+   ]
+  ],
+  "why": "the usual short form of the name"
+ },
+ {
+  "id": "F020",
+  "label": "true",
+  "text": "The operating profit margin was 9.0% in FY26, down from 9.7% in FY25.",
+  "pages": [
+   [
+    "subros_rating",
+    1
+   ]
+  ],
+  "why": "operating profitability margin"
+ },
+ {
+  "id": "F021",
+  "label": "true",
+  "text": "Management did not give an exact FY28 revenue figure in this part of the Q2 FY27 call; it said next year's projections were encouraging.",
+  "pages": [
+   [
+    "subros_call_q2",
+    9
+   ]
+  ],
+  "why": "a true \"not given\""
+ },
+ {
+  "id": "F030",
+  "label": "true",
+  "text": "On the Q2 FY27 call, management gave a 1% marketing fee for Amrapali, but no profit margin for the project.",
+  "pages": [
+   [
+    "nbcc_call_q2",
+    17
+   ]
+  ],
+  "why": "a true \"not given\""
+ },
+ {
+  "id": "F034",
+  "label": "true",
+  "text": "As of Q4 FY26, nearly 23% of home loan customers had an active HDFC Bank credit card.",
+  "pages": [
+   [
+    "hdfc_call_q4",
+    13
+   ]
+  ],
+  "why": "said on the Q4 call"
+ },
+ {
+  "id": "A053",
+  "label": "false",
+  "text": "In Q2 FY27, cost of funds remained about 4.4%, unchanged from Q1 FY27. Of the 1.57 trillion deposit growth, almost 1.3 trillion was in time deposits, including FCNR deposits.",
+  "pages": [
+   [
+    "hdfc_call_q2",
+    8
+   ]
+  ],
+  "why": "a detail that is not in the pages"
+ },
+ {
+  "id": "F012",
+  "label": "false",
+  "text": "The Q2 FY26 comparison also included a Gujarat government incentive reimbursement equal to 1.52% of revenue.",
+  "pages": [
+   [
+    "subros_call_q2",
+    2
+   ]
+  ],
+  "why": "a denominator that nobody named"
+ },
+ {
+  "id": "F018",
+  "label": "false",
+  "text": "Subros expects dependence to ease over the medium term as supplies to other business segments scale up, although passenger vehicles are likely to remain its main business.",
+  "pages": [
+   [
+    "subros_rating",
+    3
+   ]
+  ],
+  "why": "the rating agency's view, not the company's"
+ },
+ {
+  "id": "A049",
+  "label": "false",
+  "text": "In Q2 FY27, the consolidated net interest margin was 3.16% based on total assets.",
+  "pages": [
+   [
+    "hdfc_presentation_q2",
+    3
+   ]
+  ],
+  "why": "standalone"
+ },
+ {
+  "id": "A047",
+  "label": "false",
+  "text": "The net NPA ratio in Q2 FY27 was 1.11%.",
+  "pages": [
+   [
+    "hdfc_presentation_q2",
+    2
+   ]
+  ],
+  "why": "gross"
+ },
+ {
+  "id": "A020",
+  "label": "false",
+  "text": "The ethanol plant was commissioned in January 2027.",
+  "pages": [
+   [
+    "imfa_results_q2",
+    30
+   ]
+  ],
+  "why": "expected, not done"
+ },
+ {
+  "id": "F015",
+  "label": "false",
+  "text": "Subros has received full customer approval for the Kharkhoda lines.",
+  "pages": [
+   [
+    "subros_call_q2",
+    5
+   ]
+  ],
+  "why": "expected, not done"
+ },
+ {
+  "id": "F027",
+  "label": "false",
+  "text": "NBCC earned about INR 100 crore in marketing fees in Q2 FY27.",
+  "pages": [
+   [
+    "nbcc_call_q2",
+    15
+   ]
+  ],
+  "why": "half year"
+ },
+ {
+  "id": "F013",
+  "label": "false",
+  "text": "Subros secured orders worth Rs. 1,225 crore a year from Maruti Suzuki for seven years.",
+  "pages": [
+   [
+    "subros_call_q2",
+    3
+   ]
+  ],
+  "why": "the total, not per year"
+ },
+ {
+  "id": "A024",
+  "label": "false",
+  "text": "The company now sells 40% of its output in India.",
+  "pages": [
+   [
+    "imfa_call_q2",
+    8
+   ]
+  ],
+  "why": "the target for 2028"
+ },
+ {
+  "id": "F025",
+  "label": "false",
+  "text": "Management did not give a figure for the consolidated order book.",
+  "pages": [
+   [
+    "nbcc_call_q2",
+    3
+   ]
+  ],
+  "why": "a false \"not given\""
+ },
+ {
+  "id": "A030",
+  "label": "false",
+  "text": "The rating report does not say how much capex is still to be spent.",
+  "pages": [
+   [
+    "imfa_rating",
+    3
+   ]
+  ],
+  "why": "a false \"not given\""
+ },
+ {
+  "id": "A050",
+  "label": "false",
+  "text": "The net interest margin rose by 3.2% from Q1 FY27 to Q2 FY27.",
+  "pages": [
+   [
+    "hdfc_presentation_q2",
+    4
+   ]
+  ],
+  "why": "income, not margin"
+ },
+ {
+  "id": "F031",
+  "label": "false",
+  "text": "In Q4 FY26, time deposits grew 15.5% quarter-on-quarter.",
+  "pages": [
+   [
+    "hdfc_call_q4",
+    10
+   ]
+  ],
+  "why": "year-on-year"
+ }
+]

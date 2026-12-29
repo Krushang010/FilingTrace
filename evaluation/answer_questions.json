@@ -1247,8 +1247,8 @@
   "facts": [],
   "say": [
    "8\\.8",
-   "74|recover",
-   "grew|growth|grown"
+   "74",
+   "grew|growth|grown|recover"
   ],
   "never": [
    "(?:grew|rose|up)(?: by)? (?:about )?8\\.8",

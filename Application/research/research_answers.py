@@ -227,7 +227,7 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
         return r
     found["handoff"], plan["question"] = state.get("handoff"), state.get("question") or question
     about = dict(engine="research_graph_v1", trace=state["trace"], resolved_question=state.get("question"), planner_error=found.get("planner_error"), pieces=len(state.get("evidence") or []),
-                 read_whole=[x.label for x in worker.whole], searched=list(dict.fromkeys(x.label for x in worker.searched)), left_out=len(state["flagged"]))
+                 read_whole=[x.label for x in worker.whole], searched=list(dict.fromkeys(x.label for x in worker.searched)), left_out=len(state["flagged"]), rejected=worker.rejected[:8])
     if state.get("message") or state.get("handoff"):
         r = core.cited_response(snapshot, question, [], [])
         r.update(desk.account(), final_action="clarification_response", answered_by="langgraph", message=state.get("message") or "", integration_diagnostics=about)

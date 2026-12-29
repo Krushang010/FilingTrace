@@ -199,7 +199,7 @@ def mark(x, r, names):
     said = "\n".join(lines + [message] + list(map(str, missing if isinstance(missing, list) else [missing])))
     ids, packages = {i for c in claims for i in c.get("citations") or []}, r.get("evidence_packages") or {}
     cited = sorted({(names.get(packages.get(e["evidence_id"]), x["open"]), (e.get("metadata") or {}).get("page")) for e in r.get("evidence") or [] if e.get("evidence_id") in ids}, key=str)
-    row = dict(route=NAMES.get(r.get("answered_by"), "message" if not claims else r.get("answered_by")), answered=bool(claims), cited=cited, answer=said.strip(), notes=r.get("number_notes") or [], message=message, action=r.get("final_action"))
+    row = dict(route=NAMES.get(r.get("answered_by"), "message" if not claims else r.get("answered_by")), answered=bool(claims), cited=cited, answer=said.strip(), notes=r.get("number_notes") or [], rejected=(r.get("integration_diagnostics") or {}).get("rejected") or [], message=message, action=r.get("final_action"))
     row["page_right"] = page_right(x, cited) if claims else None
     if r.get("final_action") in ("execution_failed", None):
         return dict(row, verdict="ERROR", facts=[])
@@ -284,6 +284,9 @@ def measure(questions, app):
         print(f"{x['id']} {row['verdict']:7}{row['route']:9}{row['seconds']:5.1f} s  {x['question']}")
         if row["verdict"] != "RIGHT":
             print("        " + (row["answer"][:420] or "(empty)").replace("\n", "\n        ") + (f"\n        [{x['why']}]" if x["why"] else ""))
+            for title, some in (("the checker threw out", [f"{c['claim']}  BECAUSE {c['why']}" for c in row.get("rejected") or []]), ("note", row.get("notes") or [])):
+                for text in some[:4]:
+                    print(f"        {title}: {text[:420]}")
     return rows
 
 

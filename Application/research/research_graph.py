@@ -319,7 +319,7 @@ class ResearchAgent:
 
     def __init__(self, desk, prompts, interpret, choose):
         self.desk, self.prompts, self.interpret, self.choose = desk, prompts, interpret, choose
-        self.sources, self.others, self.how, self.whole, self.searched = [], [], {}, [], []
+        self.sources, self.others, self.how, self.whole, self.searched, self.rejected = [], [], {}, [], [], []
         self.graph = self.build()
 
     def build(self):
@@ -481,6 +481,8 @@ class ResearchAgent:
         about = dict(p["metadata"], source=x.label)
         if x.ends:
             about["document_period_end"] = x.ends
+        if x.day and x.quarter:                      # a call: its day is printed. Without it the checker cannot prove "in November" from "by the end of this month"
+            about["source"] = f"{x.label}, held on {x.day.day} {x.day:%B %Y}"
         t = x.begins_inside(i)
         if t:
             about["speaker"] = f"begins in the middle of what {t['speaker']} ({x.names[t['speaker']].lower()}) says"
@@ -514,11 +516,12 @@ class ResearchAgent:
         for n, c in enumerate(claims):               # code check: the reader must not see talk about passages
             if META.search(c["claim"]):
                 bad.setdefault(str(n), []).append("It talks about passages or supplied text. Write it for a reader who sees the PDF.")
+        self.rejected += [dict(claim=claims[int(n)]["claim"], why=str(why)[:300]) for n, why in bad.items()]      # for the tests: what did the checker throw out?
         return dict(proven=s["proven"] + [c for n, c in enumerate(claims) if str(n) not in bad], flagged=[dict(claims[int(n)], why=why) for n, why in bad.items()], waiting=[], trace=["check"])
 
     def repair(self, s):
         used = {i for c in s["flagged"] for i in c["citations"]}
-        payload = dict(passages=[dict(id=e["id"], document=e["source"].label, page=e["source"].pieces[e["piece"]]["metadata"].get("page"), text=e["source"].text(e["piece"])) for e in s["evidence"] if e["id"] in used or len(s["evidence"]) <= 12],
+        payload = dict(passages=[dict(id=e["id"], document=e["source"].label, **(dict(date=e["source"].day.isoformat()) if e["source"].day and e["source"].quarter else {}), page=e["source"].pieces[e["piece"]]["metadata"].get("page"), text=e["source"].text(e["piece"])) for e in s["evidence"] if e["id"] in used or len(s["evidence"]) <= 12],
                        question=s["question"], accepted=[c["claim"] for c in s["proven"]], statements=[dict(id=n, claim=c["claim"], citations=c["citations"], problem=c["why"]) for n, c in enumerate(s["flagged"])])
         raw = self.desk.ask(REPAIR, payload, "claim_correction", lambda d: isinstance(d.get("claims"), list), effort=ask_model.EFFORT)
         fixed = []

@@ -1,0 +1,60 @@
+{
+ "what": "Baseline on the tuning companies. Nearly all of these questions were used to repair the app, so this is a before-value for experiments, not a quality claim.",
+ "when": "2026-12-29 00:15",
+ "app": "ea77da5c",
+ "questions": 113,
+ "right": 111,
+ "right_by_the_examiner_at_run_time": 112,
+ "range_95": [
+  0.938,
+  0.995
+ ],
+ "groups": {
+  "numbers": {
+   "RIGHT": 24
+  },
+  "follow_up": {
+   "RIGHT": 6
+  },
+  "calculation": {
+   "RIGHT": 10
+  },
+  "research": {
+   "RIGHT": 43
+  },
+  "several_pdfs": {
+   "RIGHT": 4,
+   "PART": 1
+  },
+  "no_answer": {
+   "RIGHT": 24,
+   "WRONG": 1
+  }
+ },
+ "cost_usd": {
+  "all": 1.145,
+  "per_question": 0.0101,
+  "per_research_question": 0.0149
+ },
+ "checker": {
+  "research_answers": 77,
+  "with_a_rejected_sentence": 13,
+  "seconds": [
+   22.3538,
+   11.8219
+  ],
+  "usd": [
+   0.0194,
+   0.0139
+  ],
+  "calls": [
+   6.6923,
+   3.4844
+  ]
+ },
+ "judge": {
+  "sentences": 116,
+  "proven": 113,
+  "planted_caught": "36/36"
+ }
+}

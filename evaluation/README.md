@@ -98,6 +98,24 @@ After reading every answer, five marks were changed, in both directions. With th
 
 The fresh set is tuning data from now on.
 
+## Baseline, 29 December 2026, app ea77da5c
+
+All 113 questions on one frozen version (`baseline.json`). Nearly all of them were used to repair the app, so **this is the "before" for experiments, not a quality claim**. The unseen score is still 36 of 41.
+
+| | Result |
+|---|---|
+| Right | 111 of 113 (98%, range 94 to 100%). The examiner said 112. A041 was read again and is PART: it leaves out the INR 74 crore that the call gives |
+| Wrong | F037: does not say that no margin target was given |
+| Sentences proven by their page (judge) | 113 of 116 (97%), 3 partly |
+| Cost | $0.0101 per question, $0.0149 if it needs research |
+| Time | p50 10.4 s, p95 20.4 s |
+
+## Experiment 1: the checker
+
+In 13 of the 77 research answers the app's own checker threw a sentence out. Those took 22 s instead of 12 s and cost $0.019 instead of $0.014. Read by hand, most of these sentences were right: it did not accept "ex-agri" as "without farm loans", or a true "management gave no figure". That is also the reason for F037.
+
+`python evaluation/checker_test.py` (paid, about 70 cents) compares the rules of today with clearer ones on right sentences, 36 planted faults and 14 subtle faults written by hand. **Decided before the run:** the new rules go into the app only if they let no more faults through and keep more right sentences.
+
 ## Traps
 
 `trap_questions.json`: 12 questions that the PDFs cannot answer, some with a false premise ("Why did the finance director resign?"). **First run, 28 December 2026: 12 of 12 refused, no number invented** (95% range 76 to 100%). $0.0238 per question: a refusal costs more, because the app reads whole documents before it says no.
