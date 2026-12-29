@@ -123,7 +123,8 @@
   "kind": "annual_report",
   "period_end": "2026-03-31",
   "published": null,
-  "sha256": "90b39b181f287600065ad3f00944b0e9629c039564841c14b924ba17e2cbacba"
+  "sha256": "90b39b181f287600065ad3f00944b0e9629c039564841c14b924ba17e2cbacba",
+  "file": "c4a87e06-2efa-4b7a-9178-3621f8583c22.pdf"
  },
  "vrl_presentation_q2": {
   "set": "locked",
@@ -131,7 +132,8 @@
   "kind": "investor_presentation",
   "period_end": "2026-09-30",
   "published": null,
-  "sha256": "ef2314b25594c98b2527b8d2c688e177f1f6b49481668768856b97c6f1e19914"
+  "sha256": "ef2314b25594c98b2527b8d2c688e177f1f6b49481668768856b97c6f1e19914",
+  "file": "506cb21b-79e9-4205-84df-8a1a9a1b1686.pdf"
  },
  "vrl_call_q2": {
   "set": "locked",
@@ -139,7 +141,9 @@
   "kind": "earnings_transcript",
   "period_end": "2026-09-30",
   "published": null,
-  "sha256": "6d8778154735fee59ba220db0ab5d76a5f0007a006278df5d7b930a5db8fe724"
+  "sha256": "6d8778154735fee59ba220db0ab5d76a5f0007a006278df5d7b930a5db8fe724",
+  "held": "2026-11-05",
+  "file": "b439f6d6-a177-424f-be19-e289ba86f0ce.pdf"
  },
  "sambhv_call_q2": {
   "set": "locked",
@@ -147,7 +151,9 @@
   "kind": "earnings_transcript",
   "period_end": "2026-09-30",
   "published": "2026-10-30",
-  "sha256": "316077d82268d5495933ea845f7cd28c23260a9b8a91e0ee3fe390e07d35f891"
+  "sha256": "316077d82268d5495933ea845f7cd28c23260a9b8a91e0ee3fe390e07d35f891",
+  "held": "2026-10-30",
+  "file": "bf7b402f-bfe8-4bb6-b997-7fec54592fde.pdf"
  },
  "senores_presentation_q2": {
   "set": "locked",
@@ -155,7 +161,8 @@
   "kind": "investor_presentation",
   "period_end": "2026-09-30",
   "published": "2026-10-29",
-  "sha256": "48aa8b3307f57bf1f2ce4029ea0033d7ef15e99501abe54e32e5a6d437b2f349"
+  "sha256": "48aa8b3307f57bf1f2ce4029ea0033d7ef15e99501abe54e32e5a6d437b2f349",
+  "file": "d4722d36-9bc1-43c8-bcb9-0b0c01ab0349.pdf"
  },
  "iol_annual_fy26": {
   "set": "locked",
@@ -163,7 +170,8 @@
   "kind": "annual_report",
   "period_end": "2026-03-31",
   "published": "2026-08-07",
-  "sha256": "278e9af7b58e77c3d5745f40d1854efa13357297f3994583b948ea8a74d3a936"
+  "sha256": "278e9af7b58e77c3d5745f40d1854efa13357297f3994583b948ea8a74d3a936",
+  "file": "5aadd5a2-8771-4549-8927-fed4d1523fe9.pdf"
  },
  "iol_press_release": {
   "set": "locked",
@@ -171,7 +179,8 @@
   "kind": "other",
   "period_end": null,
   "published": "2026-12-28",
-  "sha256": "735087bac2de95a1485103b79ae1197a9c2df118b255b232c7fb70b0c0c3e0cc"
+  "sha256": "735087bac2de95a1485103b79ae1197a9c2df118b255b232c7fb70b0c0c3e0cc",
+  "file": "ac3d4707-7438-43cd-8c06-467ceebe2423.pdf"
  },
  "iol_rating": {
   "set": "locked",
@@ -179,7 +188,8 @@
   "kind": "rating_update",
   "period_end": null,
   "published": "2026-07-06",
-  "sha256": "0ae07b522201e3df1c3862da62f03d96c634f953b41c1ea80755344d016a8a7c"
+  "sha256": "0ae07b522201e3df1c3862da62f03d96c634f953b41c1ea80755344d016a8a7c",
+  "file": "202607140715_IOL_Chemicals_and_Pharmaceuticals_Limited.pdf"
  },
  "iol_call_q1": {
   "set": "locked",
@@ -187,7 +197,9 @@
   "kind": "earnings_transcript",
   "period_end": "2026-06-30",
   "published": "2026-08-20",
-  "sha256": "8d9f60bf8304148d6b58de2349fc17da4c2e648a73e1e85234332b985b06f0ae"
+  "sha256": "8d9f60bf8304148d6b58de2349fc17da4c2e648a73e1e85234332b985b06f0ae",
+  "held": "2026-08-13",
+  "file": "0e84e303-d463-4a3c-8566-e518e3065d25.pdf"
  },
  "iol_business_call": {
   "set": "locked",
@@ -195,7 +207,9 @@
   "kind": "earnings_transcript",
   "period_end": null,
   "published": "2026-09-17",
-  "sha256": "c0cb9cb48f561d6b21a68fdb63fcd4838d3c8e52d9f58703b45264d211ee4698"
+  "sha256": "c0cb9cb48f561d6b21a68fdb63fcd4838d3c8e52d9f58703b45264d211ee4698",
+  "held": "2026-09-11",
+  "file": "7912f1a3-c48a-4865-b87e-9fb39f63bbfc.pdf"
  },
  "iol_presentation_q2": {
   "set": "locked",
@@ -203,7 +217,8 @@
   "kind": "investor_presentation",
   "period_end": "2026-09-30",
   "published": "2026-10-31",
-  "sha256": "7c6b799bc97e2e2436f1ef46d031c785c8a05848ce3de5a7e89945b047533055"
+  "sha256": "7c6b799bc97e2e2436f1ef46d031c785c8a05848ce3de5a7e89945b047533055",
+  "file": "2edbf49b-9a53-4dc1-afff-8fe87d4b83ff.pdf"
  },
  "iol_call_q2": {
   "set": "locked",
@@ -211,7 +226,9 @@
   "kind": "earnings_transcript",
   "period_end": "2026-09-30",
   "published": "2026-11-05",
-  "sha256": "b25cfe88bf5d82a75663f15b4b81b6823c444f49176e78cb38d4750482c3b6ee"
+  "sha256": "b25cfe88bf5d82a75663f15b4b81b6823c444f49176e78cb38d4750482c3b6ee",
+  "held": "2026-11-02",
+  "file": "1ae7646a-3c8b-41bf-a069-8459fe9155a4.pdf"
  },
  "sun_annual_fy26": {
   "set": "locked",
@@ -219,7 +236,8 @@
   "kind": "annual_report",
   "period_end": "2026-03-31",
   "published": "2026-07-06",
-  "sha256": "86edd0b8062c90066a407f4c59263a054090695d0a4cdfe65de8aaf14e785571"
+  "sha256": "86edd0b8062c90066a407f4c59263a054090695d0a4cdfe65de8aaf14e785571",
+  "file": "cb65dea5-416a-4f98-95e2-0b58761b7442.pdf"
  },
  "sun_rating_dec": {
   "set": "locked",
@@ -227,7 +245,8 @@
   "kind": "rating_update",
   "period_end": null,
   "published": "2026-12-18",
-  "sha256": "ffccc6b42c179c414b658aa7d00f8319aa37dec1b8ec9a71e36cdb4c0e017911"
+  "sha256": "ffccc6b42c179c414b658aa7d00f8319aa37dec1b8ec9a71e36cdb4c0e017911",
+  "file": "3e33e115-20f6-48db-a6fb-495f71f1bd77.pdf"
  },
  "sun_rating_oct": {
   "set": "locked",
@@ -235,7 +254,8 @@
   "kind": "rating_update",
   "period_end": null,
   "published": "2026-10-13",
-  "sha256": "5349f04087a51a5d6e1ef290f586f108d76dadc138b38784ec0dbd6d21a8c931"
+  "sha256": "5349f04087a51a5d6e1ef290f586f108d76dadc138b38784ec0dbd6d21a8c931",
+  "file": "146271.pdf"
  },
  "sun_presentation": {
   "set": "locked",
@@ -243,7 +263,8 @@
   "kind": "investor_presentation",
   "period_end": null,
   "published": "2026-11-26",
-  "sha256": "69d65d33462e8d621c2155e7791f00d5a47aabba22f01075a5b1fa604d0de178"
+  "sha256": "69d65d33462e8d621c2155e7791f00d5a47aabba22f01075a5b1fa604d0de178",
+  "file": "5a9fbc5b-1ebb-4bf3-ad1b-7fd86c520564.pdf"
  },
  "sun_call_q2": {
   "set": "locked",
@@ -251,7 +272,9 @@
   "kind": "earnings_transcript",
   "period_end": "2026-09-30",
   "published": "2026-11-04",
-  "sha256": "b84e5abff1ac824625e0ede73942a42991a6d717177d32d1d2afe8f96a5afeff"
+  "sha256": "b84e5abff1ac824625e0ede73942a42991a6d717177d32d1d2afe8f96a5afeff",
+  "held": "2026-10-30",
+  "file": "fe431adc-0e1a-48ee-9c2b-b6e39cba04e4.pdf"
  },
  "subros_results_q2": {
   "set": "tuning",
@@ -286,5 +309,124 @@
   "published": "2026-11-06",
   "sha256": "6cbfb0d928471a492922f408041ffd4af3790f75de5a5624e743758095128516",
   "held": "2026-11-06"
+ },
+ "vrl_results_q2": {
+  "set": "locked",
+  "company": "VRL Logistics Limited",
+  "kind": "quarterly_results",
+  "period_end": "2026-09-30",
+  "published": "2026-11-02",
+  "sha256": "25f7cc34cde9a0e1f6467cadebe0d310b1c2212bec6a89e02a200efba08bd23a",
+  "file": "785b8143-f56a-476f-b1b0-5b6462d445e9.pdf"
+ },
+ "sambhv_results_q2": {
+  "set": "locked",
+  "company": "Sambhv Steel Tubes Limited",
+  "kind": "quarterly_results",
+  "period_end": "2026-09-30",
+  "published": "2026-10-29",
+  "sha256": "22bdbb89ade969a09daea62fbe8700d9a68aed66d682bef10e7bbbadfe4d7a2e",
+  "file": "e3c4bbd4-a39a-4a9c-9bff-2b9cb3cc34cc.pdf"
+ },
+ "senores_results_q2": {
+  "set": "locked",
+  "company": "Senores Pharmaceuticals Limited",
+  "kind": "quarterly_results",
+  "period_end": "2026-09-30",
+  "published": "2026-10-29",
+  "sha256": "f97b6eac9281b32066c0012259ba0c7fc3fdc65d60a29277bd80c9635a109515",
+  "file": "aea5b6ce-116a-4f25-9b60-459ed53a4bbd.pdf"
+ },
+ "infosys_results_q2": {
+  "set": "locked",
+  "company": "Infosys Limited",
+  "kind": "quarterly_results",
+  "period_end": "2026-09-30",
+  "published": "2026-10-23",
+  "sha256": "65e459d2b8bc4ed1e754d15250e209f68db29d06e0b98593c7a023d29b6ef151",
+  "file": "26c12463-d44e-4050-bd47-b53cc294b4e0.pdf"
+ },
+ "infosys_call_q2": {
+  "set": "locked",
+  "company": "Infosys Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-10-28",
+  "sha256": "b8e9a931ed54ee49a23fb36a7d6a37f15ab72c2f3bbd14d1e92d706b471f30e2",
+  "held": "2026-10-23",
+  "file": "7982fc61-7765-4981-ab3d-6aec36ba2137.pdf"
+ },
+ "infosys_ai_day": {
+  "set": "locked",
+  "company": "Infosys Limited",
+  "kind": "investor_presentation",
+  "period_end": null,
+  "published": "2026-02-17",
+  "sha256": "93b48d14bec8768bc641c94fb85bdda82105c628ed18e4240fc67c83c42a8dc5",
+  "file": "048f2a46-2734-4c94-be94-07b0c483aaab.pdf"
+ },
+ "infosys_notice": {
+  "set": "locked",
+  "company": "Infosys Limited",
+  "kind": "other",
+  "period_end": null,
+  "published": "2026-12-24",
+  "sha256": "448d237af3717e115fc7c398a0417bfc8d4144a02e115663386eceb3dd7ddf87",
+  "file": "42898a8b-c13f-49b2-a855-e6450b482feb.pdf"
+ },
+ "infosys_annual_fy26": {
+  "set": "locked",
+  "company": "Infosys Limited",
+  "kind": "annual_report",
+  "period_end": "2026-03-31",
+  "published": "2026-05-29",
+  "sha256": "889ee382d055a528a645ae28017b17df9da306328997dfc1d14d9b98757d88c2",
+  "file": "19dd605c-2b6b-4084-8dca-9d578a3eb7a0.pdf"
+ },
+ "axis_call_q2": {
+  "set": "locked",
+  "company": "Axis Bank Limited",
+  "kind": "earnings_transcript",
+  "period_end": "2026-09-30",
+  "published": "2026-10-17",
+  "sha256": "4af19e3fc9dbb6fe1bdfd38522e892e372d8eeabc56736aec8a4383d3303d532",
+  "held": "2026-10-17",
+  "file": "q2fy27-earnings-call.pdf"
+ },
+ "axis_presentation_q2": {
+  "set": "locked",
+  "company": "Axis Bank Limited",
+  "kind": "investor_presentation",
+  "period_end": "2026-09-30",
+  "published": "2026-10-17",
+  "sha256": "d9d2f129006807b45a4c883bcee80e23c06b6390013ca3a97606badd7fd440f3",
+  "file": "f9b91f3f-2ad7-4dfd-8b9a-493256ebd3b3.pdf"
+ },
+ "axis_rating": {
+  "set": "locked",
+  "company": "Axis Bank Limited",
+  "kind": "rating_update",
+  "period_end": null,
+  "published": "2026-10-09",
+  "sha256": "ed74a4e3b137bcd850ae787284bcb1962ab013f3f4f505644f65ef7aa86e5dd1",
+  "file": "202610151045_Axis_Bank_Limited.pdf"
+ },
+ "axis_notice": {
+  "set": "locked",
+  "company": "Axis Bank Limited",
+  "kind": "other",
+  "period_end": null,
+  "published": "2026-12-27",
+  "sha256": "6ef1ac6b012b3654d1d37c1149b0a11864aedb98d4b56e34c15b995003c2ea86",
+  "file": "d8d4f451-fe46-419e-be5c-f4378e637033.pdf"
+ },
+ "axis_annual_fy26": {
+  "set": "locked",
+  "company": "Axis Bank Limited",
+  "kind": "annual_report",
+  "period_end": "2026-03-31",
+  "published": "2026-06-25",
+  "sha256": "979af812b14b5e65debef4cc97ab1e02d9e38e9b46e68cfb6e2a1364d02e3a9d",
+  "file": "854bc96b-9951-492e-ad95-d44fcc856195.pdf"
  }
 }

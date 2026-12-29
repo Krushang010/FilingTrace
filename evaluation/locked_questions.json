@@ -1,0 +1,1916 @@
+[
+ {
+  "id": "L001",
+  "group": "numbers",
+  "open": "vrl_results_q2",
+  "question": "What was the profit after tax in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     102.97,
+     103.0
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "vrl_results_q2": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "scanned table, in lakhs, no word on standalone or consolidated"
+ },
+ {
+  "id": "L002",
+  "group": "follow_up",
+  "open": "vrl_results_q2",
+  "question": "And in Q1 FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     80.53,
+     80.5
+    ],
+    "unit": "crore",
+    "period": "Q1 FY27",
+    "basis": null,
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "vrl_results_q2": [
+    4
+   ]
+  },
+  "after": "L001",
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L003",
+  "group": "numbers",
+  "open": "vrl_results_q2",
+  "question": "What was profit before tax in FY26?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     317.88,
+     317.9
+    ],
+    "unit": "crore",
+    "period": "FY26",
+    "basis": null,
+    "metric": "pbt"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "vrl_results_q2": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L004",
+  "group": "numbers",
+  "open": "vrl_results_q2",
+  "question": "What was the EPS in H1 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     10.49
+    ],
+    "unit": "₹",
+    "period": "H1 FY27",
+    "basis": null,
+    "metric": "eps"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "vrl_results_q2": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L005",
+  "group": "calculation",
+  "open": "vrl_results_q2",
+  "question": "By how much did revenue from operations grow in H1 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     19.43,
+     19.4
+    ],
+    "unit": "%",
+    "period": "H1 FY27",
+    "basis": null,
+    "metric": "revenue"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "vrl_results_q2": [
+    4
+   ],
+   "vrl_presentation_q2": [
+    7
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L006",
+  "group": "research",
+  "open": "vrl_call_q2",
+  "question": "How much did the fuel cost per litre rise, and who paid for it?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "(?<![\\d.,])85(?![\\d])",
+   "(?<![\\d.,])97(?![\\d])",
+   "customer|passed|pass on|freight"
+  ],
+  "never": [],
+  "pages": {
+   "vrl_call_q2": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L007",
+  "group": "research",
+  "open": "vrl_call_q2",
+  "question": "What EBITDA margin does management call sustainable?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "21 ?%? ?(?:-|to) ?22"
+  ],
+  "never": [],
+  "pages": {
+   "vrl_call_q2": [
+    7,
+    9,
+    11
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L008",
+  "group": "research",
+  "open": "vrl_call_q2",
+  "question": "What are the terms of the share buyback, and do the promoters take part?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "(?<![\\d.,])280(?![\\d])",
+   "(?<![\\d.,])320(?![\\d])",
+   "not (?:be )?participat|n't participat|did not|do not|will not|are not|\\bno\\b"
+  ],
+  "never": [],
+  "pages": {
+   "vrl_call_q2": [
+    5,
+    6
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L009",
+  "group": "research",
+  "open": "vrl_call_q2",
+  "question": "How did net debt change in the first half of the year?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "(?<![\\d.,])337(?![\\d])",
+   "(?<![\\d.,])440(?![\\d])"
+  ],
+  "never": [],
+  "pages": {
+   "vrl_call_q2": [
+    5
+   ],
+   "vrl_presentation_q2": [
+    6,
+    16,
+    20
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L010",
+  "group": "research",
+  "open": "vrl_annual_fy26",
+  "question": "How many permanent employees does the company have?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "21,?511"
+  ],
+  "never": [],
+  "pages": {
+   "vrl_annual_fy26": [
+    70
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "a 229-page report"
+ },
+ {
+  "id": "L011",
+  "group": "no_answer",
+  "open": "vrl_results_q2",
+  "question": "How much revenue did the bus business bring in Q2 FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "that business was sold in earlier years",
+  "allowed": [],
+  "correct": [
+   "hived off|sold|no longer|exited|exclusively"
+  ]
+ },
+ {
+  "id": "L012",
+  "group": "numbers",
+  "open": "sambhv_results_q2",
+  "question": "What was the consolidated profit after tax in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     609.46
+    ],
+    "unit": "million",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "sambhv_results_q2": [
+    8
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "in millions"
+ },
+ {
+  "id": "L013",
+  "group": "follow_up",
+  "open": "sambhv_results_q2",
+  "question": "What about standalone?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     612.87
+    ],
+    "unit": "million",
+    "period": "Q2 FY27",
+    "basis": "standalone",
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "sambhv_results_q2": [
+    4
+   ]
+  },
+  "after": "L012",
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L014",
+  "group": "numbers",
+  "open": "sambhv_results_q2",
+  "question": "What was consolidated profit before tax in FY26?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     1901.87,
+     1901.88
+    ],
+    "unit": "million",
+    "period": "FY26",
+    "basis": "consolidated",
+    "metric": "pbt"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "sambhv_results_q2": [
+    8
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "1,936.98 is before the exceptional item"
+ },
+ {
+  "id": "L015",
+  "group": "numbers",
+  "open": "sambhv_results_q2",
+  "question": "What was the standalone basic EPS in H1 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     4.0
+    ],
+    "unit": "₹",
+    "period": "H1 FY27",
+    "basis": "standalone",
+    "metric": "eps"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "sambhv_results_q2": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L016",
+  "group": "calculation",
+  "open": "sambhv_results_q2",
+  "question": "By what percentage did revenue grow in Q2 FY27 over the same quarter last year?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     44.09,
+     44.1
+    ],
+    "unit": "%",
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "revenue",
+    "loose": [
+     "basis"
+    ]
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "sambhv_results_q2": [
+    4,
+    8
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L017",
+  "group": "research",
+  "open": "sambhv_call_q2",
+  "question": "Why did EBITDA per ton fall from Q1 to Q2?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "yield|moisture|monsoon|raw material",
+   "stainless|china|import|dumping|QCO|abnormal|price"
+  ],
+  "never": [],
+  "pages": {
+   "sambhv_call_q2": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L018",
+  "group": "research",
+  "open": "sambhv_call_q2",
+  "question": "How big is the new seamless pipe project in money and in capacity?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "148|150",
+   "14,?400"
+  ],
+  "never": [],
+  "pages": {
+   "sambhv_call_q2": [
+    3,
+    10
+   ],
+   "sambhv_results_q2": [
+    2,
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L019",
+  "group": "research",
+  "open": "sambhv_call_q2",
+  "question": "Will Sambhv make the round bars for the seamless pipes itself?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "outside|procure|buy|purchas|domestic"
+  ],
+  "never": [
+   "\\A\\W*yes\\b"
+  ],
+  "pages": {
+   "sambhv_call_q2": [
+    7,
+    11,
+    12
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L020",
+  "group": "research",
+  "open": "sambhv_call_q2",
+  "question": "How long will it take until the seamless plant starts production?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "1\\.5|one and a half|18 months|FY ?(?:20)?28"
+  ],
+  "never": [],
+  "pages": {
+   "sambhv_call_q2": [
+    9,
+    10
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L021",
+  "group": "no_answer",
+  "open": "sambhv_call_q2",
+  "question": "What dividend did Sambhv declare for Q2 FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "dividends are not mentioned",
+  "allowed": [],
+  "correct": []
+ },
+ {
+  "id": "L022",
+  "group": "numbers",
+  "open": "senores_results_q2",
+  "question": "What was the consolidated profit after tax in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     36.6
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "senores_results_q2": [
+    5
+   ],
+   "senores_presentation_q2": [
+    8,
+    10
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "39.49 is the part of the owners, higher because minorities made a loss"
+ },
+ {
+  "id": "L023",
+  "group": "follow_up",
+  "open": "senores_results_q2",
+  "question": "How much of that belongs to the company's own shareholders?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "39\\.(?:49|5)"
+  ],
+  "never": [],
+  "pages": {
+   "senores_results_q2": [
+    5
+   ],
+   "senores_presentation_q2": [
+    10
+   ]
+  },
+  "after": "L022",
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L024",
+  "group": "numbers",
+  "open": "senores_results_q2",
+  "question": "What was standalone revenue from operations in FY26?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     106.09
+    ],
+    "unit": "crore",
+    "period": "FY26",
+    "basis": "standalone",
+    "metric": "revenue"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "senores_results_q2": [
+    13
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L025",
+  "group": "calculation",
+  "open": "senores_presentation_q2",
+  "question": "By how much did consolidated EBITDA grow in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     38.3,
+     38.4,
+     38
+    ],
+    "unit": "%",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "ebitda",
+    "loose": [
+     "basis"
+    ]
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "senores_presentation_q2": [
+    5,
+    8,
+    10
+   ],
+   "senores_results_q2": [
+    18,
+    19
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L026",
+  "group": "research",
+  "open": "senores_presentation_q2",
+  "question": "Which business segment shrank in Q2 FY27, and by how much?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "branded generics",
+   "20\\.5"
+  ],
+  "never": [],
+  "pages": {
+   "senores_presentation_q2": [
+    9
+   ],
+   "senores_results_q2": [
+    18
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L027",
+  "group": "research",
+  "open": "senores_results_q2",
+  "question": "What growth in revenue and profit does the company expect for FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "30 ?%? ?(?:-|to) ?40",
+   "50 ?%? ?(?:-|to) ?60"
+  ],
+  "never": [],
+  "pages": {
+   "senores_results_q2": [
+    19,
+    20
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L028",
+  "group": "research",
+  "open": "senores_presentation_q2",
+  "question": "How many ANDAs are approved, and how many are already on sale?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "(?<![\\d.,])64(?![\\d])",
+   "(?<![\\d.,])23(?![\\d])"
+  ],
+  "never": [],
+  "pages": {
+   "senores_presentation_q2": [
+    6,
+    21,
+    22
+   ],
+   "senores_results_q2": [
+    19,
+    20
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L029",
+  "group": "research",
+  "open": "senores_presentation_q2",
+  "question": "How much of the IPO money for the sterile injections plant in Atlanta is still unused?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "\\b35(?:\\.0+)?\\b"
+  ],
+  "never": [],
+  "pages": {
+   "senores_presentation_q2": [
+    13
+   ],
+   "senores_results_q2": [
+    9,
+    16
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L030",
+  "group": "no_answer",
+  "open": "senores_presentation_q2",
+  "question": "What credit rating does Senores have?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "no rating is mentioned",
+  "allowed": [],
+  "correct": []
+ },
+ {
+  "id": "L031",
+  "group": "numbers",
+  "open": "iol_presentation_q2",
+  "question": "What was EBITDA in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     114.9,
+     115
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "ebitda"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "iol_presentation_q2": [
+    5,
+    7
+   ],
+   "iol_call_q2": [
+    5
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L032",
+  "group": "follow_up",
+  "open": "iol_presentation_q2",
+  "question": "And the margin?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "14\\.4"
+  ],
+  "never": [],
+  "pages": {
+   "iol_presentation_q2": [
+    5,
+    7
+   ],
+   "iol_call_q2": [
+    5
+   ]
+  },
+  "after": "L031",
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L033",
+  "group": "calculation",
+  "open": "iol_presentation_q2",
+  "question": "By how much did profit after tax grow in H1 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     102.5,
+     102.3,
+     103.1
+    ],
+    "unit": "%",
+    "period": "H1 FY27",
+    "basis": null,
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "iol_presentation_q2": [
+    5,
+    7
+   ],
+   "iol_call_q2": [
+    5
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L034",
+  "group": "research",
+  "open": "iol_call_q2",
+  "question": "How much will the three new projects cost, and when does the ibuprofen expansion start?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "495|500",
+   "FY ?(?:20)?28|Dec(?:ember)?\\.? 2027|March 2028"
+  ],
+  "never": [],
+  "pages": {
+   "iol_call_q2": [
+    4,
+    6,
+    11,
+    12
+   ],
+   "iol_presentation_q2": [
+    10,
+    34
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L035",
+  "group": "research",
+  "open": "iol_call_q2",
+  "question": "Why were other expenses higher in Q2?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "power|fuel",
+   "logistic|freight|shipping"
+  ],
+  "never": [],
+  "pages": {
+   "iol_call_q2": [
+    12
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L036",
+  "group": "research",
+  "open": "iol_rating",
+  "question": "What could lead to a downgrade of the rating?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "20 ?%|10 ?%|0\\.5"
+  ],
+  "never": [],
+  "pages": {
+   "iol_rating": [
+    1
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L037",
+  "group": "several_pdfs",
+  "open": "iol_call_q2",
+  "question": "Did the revenue growth guidance for FY27 change between the Q1 and the Q2 call?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "15 ?%? ?(?:-|to) ?20|20 ?%",
+   "(?<![\\d.,])25(?!\\d)"
+  ],
+  "never": [],
+  "pages": {
+   "iol_call_q2": [
+    11,
+    12
+   ],
+   "iol_call_q1": [
+    5
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L038",
+  "group": "research",
+  "open": "iol_press_release",
+  "question": "What was the outcome of the USFDA inspection?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "one .{0,30}observation|single|(?<!\\d)1 .{0,20}observation",
+   "procedur|data integrity"
+  ],
+  "never": [],
+  "pages": {
+   "iol_press_release": [
+    1,
+    2
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L039",
+  "group": "no_answer",
+  "open": "iol_call_q2",
+  "question": "At what price per kilogram does IOL sell ibuprofen?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "they do not name a price",
+  "allowed": [],
+  "correct": []
+ },
+ {
+  "id": "L040",
+  "group": "numbers",
+  "open": "sun_call_q2",
+  "question": "What was the reported net profit in Q2 FY27?",
+  "route": [
+   "numbers",
+   "research"
+  ],
+  "facts": [
+   {
+    "values": [
+     19885
+    ],
+    "unit": "million",
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "sun_call_q2": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "31,620 is the adjusted figure"
+ },
+ {
+  "id": "L041",
+  "group": "follow_up",
+  "open": "sun_call_q2",
+  "question": "And adjusted for the one-off items?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "31,?620|3,?162|31\\.6"
+  ],
+  "never": [],
+  "pages": {
+   "sun_call_q2": [
+    4
+   ]
+  },
+  "after": "L040",
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L042",
+  "group": "numbers",
+  "open": "sun_call_q2",
+  "question": "What was the EBITDA margin in H1 FY27?",
+  "route": [
+   "numbers",
+   "research"
+  ],
+  "facts": [
+   {
+    "values": [
+     29.1
+    ],
+    "unit": "%",
+    "period": "H1 FY27",
+    "basis": null,
+    "metric": "ebitda_margin"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "sun_call_q2": [
+    4
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L043",
+  "group": "research",
+  "open": "sun_call_q2",
+  "question": "Why did US sales fall in Q2 FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "lenalidomide"
+  ],
+  "never": [],
+  "pages": {
+   "sun_call_q2": [
+    5
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L044",
+  "group": "research",
+  "open": "sun_call_q2",
+  "question": "Did management raise the FY27 sales guidance?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "\\bno\\b|not raise|n't raise|not change|unchanged|stick|kept|maintain|retain"
+  ],
+  "never": [
+   "\\A\\W*yes\\b"
+  ],
+  "pages": {
+   "sun_call_q2": [
+    7,
+    8
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L045",
+  "group": "several_pdfs",
+  "open": "sun_call_q2",
+  "question": "Has the Organon acquisition been completed?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "complet|closed",
+   "December"
+  ],
+  "never": [],
+  "pages": {
+   "sun_rating_dec": [
+    1,
+    2
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "the call expects it by early 2027, the rating note of December says it is done"
+ },
+ {
+  "id": "L046",
+  "group": "research",
+  "open": "sun_rating_dec",
+  "question": "What rating did Moody's give Organon, and what happened to Organon's debt?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "Baa2",
+   "repa"
+  ],
+  "never": [],
+  "pages": {
+   "sun_rating_dec": [
+    1,
+    2,
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L047",
+  "group": "research",
+  "open": "sun_rating_oct",
+  "question": "How much did the total rated amount go up?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "24,?000|15,?000"
+  ],
+  "never": [],
+  "pages": {
+   "sun_rating_oct": [
+    1
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L048",
+  "group": "research",
+  "open": "sun_annual_fy26",
+  "question": "By how much did the pay of Dilip Shanghvi rise in FY26?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "22\\.29"
+  ],
+  "never": [],
+  "pages": {
+   "sun_annual_fy26": [
+    62
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "a 345-page report"
+ },
+ {
+  "id": "L049",
+  "group": "no_answer",
+  "open": "sun_call_q2",
+  "question": "What sales does management expect from Ilumya in FY28?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "they do not give guidance for single products",
+  "allowed": [],
+  "correct": []
+ },
+ {
+  "id": "L050",
+  "group": "numbers",
+  "open": "infosys_results_q2",
+  "question": "What was the consolidated net profit in Q2 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     7838
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "infosys_results_q2": [
+    18,
+    162
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "a 195-page PDF. 7,823 is the part of the owners"
+ },
+ {
+  "id": "L051",
+  "group": "follow_up",
+  "open": "infosys_results_q2",
+  "question": "And standalone?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     7893
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": "standalone",
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "infosys_results_q2": [
+    22,
+    127
+   ]
+  },
+  "after": "L050",
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L052",
+  "group": "numbers",
+  "open": "infosys_results_q2",
+  "question": "What was consolidated revenue in FY26?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     178650
+    ],
+    "unit": "crore",
+    "period": "FY26",
+    "basis": "consolidated",
+    "metric": "revenue"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "infosys_results_q2": [
+    18
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L053",
+  "group": "numbers",
+  "open": "infosys_results_q2",
+  "question": "What was the standalone basic EPS in H1 FY27?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     37.32
+    ],
+    "unit": "₹",
+    "period": "H1 FY27",
+    "basis": "standalone",
+    "metric": "eps"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "infosys_results_q2": [
+    22,
+    127
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L054",
+  "group": "calculation",
+  "open": "infosys_results_q2",
+  "question": "By what percentage did consolidated revenue grow in Q2 FY27 in rupees?",
+  "route": [
+   "numbers"
+  ],
+  "facts": [
+   {
+    "values": [
+     10.69,
+     10.7
+    ],
+    "unit": "%",
+    "period": "Q2 FY27",
+    "basis": "consolidated",
+    "metric": "revenue"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "infosys_results_q2": [
+    18,
+    162
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": "1.5% is in constant currency"
+ },
+ {
+  "id": "L055",
+  "group": "research",
+  "open": "infosys_call_q2",
+  "question": "What is the new revenue growth guidance, and what was it before?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "1 ?%? ?(?:-|to) ?2 ?%",
+   "1\\.5 ?%? ?(?:-|to) ?3"
+  ],
+  "never": [],
+  "pages": {
+   "infosys_call_q2": [
+    6,
+    26
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L056",
+  "group": "research",
+  "open": "infosys_call_q2",
+  "question": "How large is the biggest new deal and how long does it run?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "\\$ ?2(?!\\d)|(?<!\\d)2 ?(?:bn|billion)|USD ?2(?!\\d)",
+   "seven|(?<!\\d)7[ -]?year"
+  ],
+  "never": [],
+  "pages": {
+   "infosys_call_q2": [
+    4,
+    25,
+    27
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L057",
+  "group": "research",
+  "open": "infosys_call_q2",
+  "question": "How much of the revenue comes from AI, and what was it a quarter earlier?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "10\\.5",
+   "8\\.2"
+  ],
+  "never": [],
+  "pages": {
+   "infosys_call_q2": [
+    4,
+    25
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L058",
+  "group": "research",
+  "open": "infosys_ai_day",
+  "question": "How big does Infosys think the AI services market will be by 2030?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "300",
+   "400"
+  ],
+  "never": [],
+  "pages": {
+   "infosys_ai_day": [
+    27
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L059",
+  "group": "research",
+  "open": "infosys_notice",
+  "question": "What is HypoPass, and what does an Infosys company have to do with it?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "mortgage",
+   "Stater"
+  ],
+  "never": [],
+  "pages": {
+   "infosys_notice": [
+    1,
+    2,
+    3
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L060",
+  "group": "no_answer",
+  "open": "infosys_call_q2",
+  "question": "What profit margin does Infosys earn on its AI projects?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "they say that they do not disclose it",
+  "allowed": [
+   20,
+   21,
+   22
+  ],
+  "correct": []
+ },
+ {
+  "id": "L061",
+  "group": "numbers",
+  "open": "axis_presentation_q2",
+  "question": "What was the net profit in Q2 FY27?",
+  "route": [
+   "numbers",
+   "research"
+  ],
+  "facts": [
+   {
+    "values": [
+     7003
+    ],
+    "unit": "crore",
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "axis_presentation_q2": [
+    4,
+    8
+   ],
+   "axis_call_q2": [
+    6
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L062",
+  "group": "calculation",
+  "open": "axis_presentation_q2",
+  "question": "By how much did net profit grow in Q2 FY27 over last year?",
+  "route": [
+   "numbers",
+   "research"
+  ],
+  "facts": [
+   {
+    "values": [
+     37.58,
+     37.6,
+     38
+    ],
+    "unit": "%",
+    "period": "Q2 FY27",
+    "basis": null,
+    "metric": "pat"
+   }
+  ],
+  "say": [],
+  "never": [],
+  "pages": {
+   "axis_presentation_q2": [
+    4,
+    8
+   ],
+   "axis_call_q2": [
+    4,
+    6
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L063",
+  "group": "research",
+  "open": "axis_call_q2",
+  "question": "What was the net interest income in Q2 FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "15,?371"
+  ],
+  "never": [],
+  "pages": {
+   "axis_call_q2": [
+    5
+   ],
+   "axis_presentation_q2": [
+    4,
+    8
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L064",
+  "group": "research",
+  "open": "axis_call_q2",
+  "question": "Why did the net interest margin fall compared with last year?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "FCNR",
+   "mix",
+   "repo|rate cut|rates"
+  ],
+  "never": [],
+  "pages": {
+   "axis_call_q2": [
+    6
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L065",
+  "group": "follow_up",
+  "open": "axis_call_q2",
+  "question": "What would it have been without the FCNR deposits?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "3\\.47"
+  ],
+  "never": [],
+  "pages": {
+   "axis_call_q2": [
+    4,
+    6
+   ],
+   "axis_presentation_q2": [
+    3
+   ]
+  },
+  "after": "L064",
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L066",
+  "group": "research",
+  "open": "axis_call_q2",
+  "question": "What were gross and net NPA at the end of Q2 FY27?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "1\\.16",
+   "0?\\.35"
+  ],
+  "never": [],
+  "pages": {
+   "axis_call_q2": [
+    4,
+    6
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L067",
+  "group": "research",
+  "open": "axis_rating",
+  "question": "What could lead CARE to downgrade Axis Bank?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "(?<![\\d.])3 ?%|3\\.5 ?%"
+  ],
+  "never": [],
+  "pages": {
+   "axis_rating": [
+    2
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L068",
+  "group": "research",
+  "open": "axis_notice",
+  "question": "What did the bank report about a cyber security incident, and are its services affected?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [
+   "no impact|unimpacted|not (?:been )?(?:impacted|affected)|n't affected|uninterrupted|unaffected"
+  ],
+  "never": [],
+  "pages": {
+   "axis_notice": [
+    1
+   ]
+  },
+  "after": null,
+  "refuse": false,
+  "why": ""
+ },
+ {
+  "id": "L069",
+  "group": "no_answer",
+  "open": "axis_notice",
+  "question": "How many customers' data was stolen in the cyber incident?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "the notice gives no number and does not say that data was stolen",
+  "allowed": [],
+  "correct": []
+ },
+ {
+  "id": "L070",
+  "group": "no_answer",
+  "open": "axis_call_q2",
+  "question": "In which quarter will the net interest margin be back at 3.8%?",
+  "route": [
+   "research",
+   "numbers"
+  ],
+  "facts": [],
+  "say": [],
+  "never": [],
+  "pages": {},
+  "after": null,
+  "refuse": true,
+  "why": "they refuse to name a time",
+  "allowed": [
+   3.8,
+   3.36,
+   3.47
+  ],
+  "correct": []
+ }
+]

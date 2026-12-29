@@ -2,6 +2,7 @@
 
     python evaluation/judge.py mark       free: opens a page with 30 sentences. You mark them, without seeing the judge
     python evaluation/judge.py            paid, about 40 cents, once: the judge reads all sentences. Saved replies are never paid twice
+    python evaluation/judge.py locked     paid, about 30 cents, once: the same for the locked run
     python evaluation/judge.py compare    free: how often do you and the judge agree, and does it catch planted mistakes?
 
 In:  the saved answers in evaluation/results. For each question the newest one that the research agent wrote
@@ -57,10 +58,10 @@ def header(name, page):
     return f"{d.get('company', '')}, {d.get('kind', name).replace('_', ' ')}" + (f", {quarter(d)}, period ended {d['period_end']}" if d.get("period_end") else "") + (f", held on {d['held']}" if d.get("held") else f", published {d['published']}" if d.get("published") else "") + f", page {page}"
 
 
-def answers():
+def answers(files="answers_*.json"):
     """The newest saved answer of each question, if the research agent wrote it. Number answers are copied by code from proven tables, so there is nothing to judge."""
     newest = {}
-    for path in sorted(RESULTS.glob("answers_*.json")):
+    for path in sorted(RESULTS.glob(files)):
         for r in json.loads(path.read_text(encoding="utf-8"))["questions"]:
             newest[r["id"]] = r
     out = []
@@ -165,8 +166,15 @@ def percent(part, whole):
     return f"{part}/{whole} ({part / whole:.0%})" if whole else "-"
 
 
-def run():
-    real = answers()
+def locked():
+    run("locked_run.json", "judge_locked.json")
+    if (RESULTS / "judge_locked.json").is_file():
+        import scorecard
+        scorecard.show()
+
+
+def run(files="answers_*.json", out="judge.json"):
+    real = answers(files)
     if not real:
         raise SystemExit(f"There are no saved answers in {RESULTS}.")
     bad = planted(real)
@@ -177,9 +185,12 @@ def run():
     verdicts, usage = judge(real + bad, paying_client(HERE.parent))
     rows = [dict(key=key(x["question"], s["text"]), id=x["id"], text=s["text"], verdict=v["verdict"], problem=v.get("problem") or "", planted=x.get("how") if x.get("planted") == n else None, was=x.get("was") if x.get("planted") == n else None)
             for x, result in zip(real + bad, verdicts) if result for n, (s, v) in enumerate(zip(x["sentences"], result)) if "planted" not in x or x["planted"] == n]
-    (RESULTS / "judge.json").write_text(json.dumps(dict(usage=usage, rows=rows), ensure_ascii=False, indent=1), encoding="utf-8")
+    lost = [dict(id=x["id"], sentences=1 if "planted" in x else len(x["sentences"]), planted="planted" in x) for x, result in zip(real + bad, verdicts) if not result]
+    (RESULTS / out).write_text(json.dumps(dict(usage=usage, rows=rows, no_verdict=lost), ensure_ascii=False, indent=1), encoding="utf-8")
     report(rows)
-    print(f"\n{usage['calls']} calls, {usage['cached']} from the disk, ${usage['cost_usd']:.3f}. Saved: {RESULTS / 'judge.json'}")
+    if lost:
+        print(f"\nNO VERDICT for {len(lost)} answers ({', '.join(x['id'] for x in lost)}). Run the same command again: only these are asked.")
+    print(f"\n{usage['calls']} calls, {usage['cached']} from the disk, ${usage['cost_usd']:.3f}. Saved: {RESULTS / out}")
 
 
 def report(rows):
@@ -268,4 +279,4 @@ def mark():
 if __name__ == "__main__":
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
-    {"mark": mark, "compare": compare}.get((sys.argv[1:] or [""])[0], run)()
+    {"mark": mark, "compare": compare, "locked": locked}.get((sys.argv[1:] or [""])[0], run)()

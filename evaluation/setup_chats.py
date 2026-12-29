@@ -26,7 +26,7 @@ def pdfs(names):
     return {n: here[DOCUMENTS[n]["sha256"]] for n in names}
 
 
-def open_app(names, client, wanted="tuning"):
+def open_app(names, client, wanted="tuning", refused=None):
     """Starts the app on the evaluation chats and uploads what is new. The company and the kind are given, so no upload costs a call."""
     if any(DOCUMENTS[n]["set"] != wanted for n in names):
         raise SystemExit("A locked PDF was asked for. The locked set is used once, at the end.")
@@ -56,6 +56,10 @@ def open_app(names, client, wanted="tuning"):
                 facts = {k: v for k, v in facts.items() if v}
                 backend.classify_session_document = lambda *_, facts=facts: dict(status="clarification_required", metadata=facts, missing_fields=[], metadata_verified=False, llm_tokens=0)
                 r = web.request("POST", "/documents/auto-upload", session_id=chat, params={"filename": name + ".pdf"}, content=files[name].read_bytes(), headers={"Content-Type": "application/pdf"})
+                if r.get("research_ready") is not True and refused is not None:
+                    refused[name] = f"{r.get('status')}: {r.get('message')}"[:300]
+                    known[d["company"]] = chat
+                    continue
                 if r.get("research_ready") is not True:
                     raise RuntimeError(f"{name}: upload ended with {r.get('status')}: {r.get('message')}")
                 have = {x.get("source_sha256"): x.get("package_sha256") for x in q.store.load(chat)["documents"]}

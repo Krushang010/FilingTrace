@@ -4,7 +4,7 @@ How do we know that FilingTrace works? This folder measures it. `Application/exa
 
 ## Rules
 
-1. **Two sets, split by company.** We look at the tuning set and fix things. The locked set is run once, at the end. `documents.json` holds both lists, and the code refuses a locked PDF.
+1. **Two sets, split by company.** We look at the tuning set and fix things. The locked set is run once, at the end. `documents.json` holds both lists, and only the command `locked` may open a locked PDF.
 2. **The PDF decides, not the app.** Every answer is stored with its page and the exact words that prove it.
 3. **Measure first, then fix.** Each fix is shown as before and after on the same questions.
 4. **Bad numbers are published too**, with the number of questions and a 95% range.
@@ -12,7 +12,7 @@ How do we know that FilingTrace works? This folder measures it. `Application/exa
 | Set | Companies |
 |---|---|
 | Tuning | Subros, NBCC, Indian Metals & Ferro Alloys, Tempsens, HDFC Bank |
-| Locked | Sun Pharma, IOL Chemicals, VRL Logistics, Sambhv Steel, Senores Pharma |
+| Locked | Sun Pharma, IOL Chemicals, VRL Logistics, Sambhv Steel, Senores Pharma, Infosys, Axis Bank |
 
 ## What is measured
 
@@ -30,6 +30,34 @@ How do we know that FilingTrace works? This folder measures it. `Application/exa
 | Speed and cost | p50 and p95 time, tokens in and out, cost per question | `answer_test.py` |
 
 An AI judge scores faithfulness. A person checks a sample of its verdicts, and the agreement is reported.
+
+## Locked test
+
+70 questions on 25 PDFs of 7 companies that were never used to build or tune the app. `python evaluation/answer_test.py locked` runs once. These rules were written before the run:
+
+- The questions, answers and pages are in `locked_questions.json` and in Git before the run. The app is frozen: commit `1bd5743`, version `5aa4c7e6`. Another version is refused.
+- The first answer counts. A question is saved at once and never asked again, also after a break.
+- A PDF that the app cannot upload or summarise is a result, not an excuse: its questions are still marked.
+- An answer that was cut off from OpenAI (no internet, no credit, server down) is not counted. This is decided from the failed calls alone, never from whether the answer was right. Each one is saved with its answer.
+- After a break, a follow-up gets the saved first answer. The first question is not asked again.
+- The $5 limit is an estimate from the token counts and list prices. No step is started that could pass it, but it is not a limit at OpenAI. A question that is broken off by hand or by a power cut may be paid and not counted in the cost.
+- Main score: RIGHT out of 70, with a 95% range. PART, SILENT, WRONG and ERROR all count as not right, and each group is shown. If reading an answer shows that the examiner is wrong, both numbers are published, with the reason.
+- After the run these companies are no longer unseen, and the app is not tuned on them.
+- Seven scores are reported apart, by `scorecard.py`, with these meanings fixed before the run:
+
+| Score | Meaning |
+|---|---|
+| Retrieval | Only questions that used the search: is a right page among the found pieces, after the first search and after the second look? Are all needed facts there? For a calculation only the page is checked. A search that finds nothing counts as not found. |
+| Answer correctness | RIGHT out of all questions, and out of those that have an answer |
+| Financial accuracy | Questions about a figure: value, metric, unit, period and basis, each on its own and all together. It covers 24 of the 70 questions |
+| Faithfulness | Share of sentences that the judge calls proven by their cited pages. Mistakes are planted to test the judge. Sentences without a verdict are shown, not hidden. Number answers are not in it |
+| Refusals | Says "not in the PDF" when that is true; stays silent although the PDF has it; answers although the PDF does not have it |
+| Latency | p50 and p95 seconds for each way through the app |
+| Cost | Dollars and calls per question. Reading the PDFs is counted apart |
+
+A right page means a page listed in the answer key. The same fact can be on another page too, so retrieval and citations may be a little too strict.
+
+**Known limits.** One AI wrote the questions and helped to build the app, so they are not independent of the builder. Axis Bank's annual report has 590 pages and the app takes 500: it was left out, not tested. The Infosys presentation is from February 2026. While the test command itself was tried with a stand-in model, the replies to L001, L002, L003 and L004 were seen (one number, L003, and three requests to summarise the scan first); the app was not changed after that, the score is also shown without these four, and the key was corrected once: VRL prints its FY26 profit before tax as 317.88 and as 317.9, and both count.
 
 ## Search test
 

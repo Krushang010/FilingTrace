@@ -6,6 +6,7 @@
     python evaluation/answer_test.py fresh      only the fresh set
     python evaluation/answer_test.py traps      only the traps: questions that the PDFs cannot answer
     python evaluation/answer_test.py all        everything
+    python evaluation/answer_test.py locked     the final test on unseen companies. Once. If it breaks off, the same command goes on where it stopped
     python evaluation/answer_test.py again      free: marks the newest saved answers again
 
 In:  answer_questions.json, fresh_questions.json and trap_questions.json: each question with the right answer, taken from the PDF
@@ -23,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent), str(HERE.parent / "Application"), str(HERE)]
 
 import metrics
-from setup_chats import ROOT, open_app
+from setup_chats import DATA, DOCUMENTS as PDFS, ROOT, open_app
 
 DOCUMENTS = ("imfa_results_q2", "imfa_call_q2", "imfa_annual_fy26", "imfa_rating", "tempsens_call_q1", "tempsens_call_q2", "hdfc_call_q1", "hdfc_call_q2", "hdfc_presentation_q2")
 FRESH = ("subros_results_q2", "subros_call_q2", "subros_rating", "nbcc_call_q2", "hdfc_call_q4", "hdfc_notice", "imfa_notice", "tempsens_notice")
@@ -236,30 +237,67 @@ def outdated(b):
     return not b.get("reader") and (b.get("kind") == "results" and bool(b.get("scans")) or b.get("kind") == "annual_report" and not b.get("statements"))
 
 
-def prepare(app, documents=DOCUMENTS):
+def prepare(app, documents=DOCUMENTS, locked=False):
     """What a user does first: summarise each PDF once. It is saved in the evaluation chats, so it is paid only once."""
     from shared.chat_pdfs import saved_summaries
+    failed = []
     for name in documents:
+        if name not in app["where"]:
+            failed.append(name)
+            continue
         chat, package = app["where"][name]
         old = saved_summaries(app["q"].store.load(chat)["history"])
         if package in old and not outdated(old[package] if isinstance(old, dict) and isinstance(old[package], dict) else {}):
             continue
         if price(app["gate"].attempts) + STEP["summary"] > MOST:
             print(f"Stopped: the next summary could pass ${MOST:.2f}.")
+            if locked:
+                raise SystemExit("No question was asked. The finished summaries are saved. Send this output.")
             return [name]
-        app["connection"]["allow_calls"](40)
+        app["connection"]["allow_calls"](150 if locked else 40)
         print(f"  Summarising {name} (once) ...", flush=True)
         r = app["web"].request("POST", "/documents/ask", session_id=chat, json=dict(package_sha256=package, question=f"Summarise {name}.pdf", summarize=True))
         now = saved_summaries(app["q"].store.load(chat)["history"])
         if package not in now or package in old and now[package] == old[package]:
             print("    not summarised:", (r.get("response") or {}).get("message") or r.get("message") or r.get("status"))
+            if locked:                               # a PDF that the app cannot read is part of the result
+                failed.append(name)
+                continue
             return [name]                            # one failure is enough: do not pay for the other eight first
-    return []
+    return failed
 
 
-def measure(questions, app):
+def listen():
+    """Notes what the search finds, for the retrieval score. It only listens: the app gets the same pieces back and is not changed."""
+    from research.research_graph import ResearchAgent
+    heard, real = [], getattr(ResearchAgent.numbered, "real", ResearchAgent.numbered)
+
+    def numbered(self, chosen):
+        out = real(self, chosen)
+        try:
+            heard.append([(e["source"].package, e["piece"], e["source"].pieces[e["piece"]]["metadata"].get("page"), e["source"].text(e["piece"])) for e in out])
+        except Exception:                              # listening must never stop an answer
+            heard.append(None)
+        return out
+    numbered.real = real
+    ResearchAgent.numbered = numbered
+    return heard
+
+
+def retrieved(heard, names):
+    """Each piece once, with the round in which it was found: 1 is the first search, 2 the second look."""
+    out = {}
+    for n, pieces in enumerate(heard, 1):
+        for package, piece, page, text in pieces or []:
+            out.setdefault((package, piece), dict(document=names.get(package, "?"), page=page, round=n, text=text))
+    return list(out.values())
+
+
+def measure(questions, app, turns=None):
     import exam
-    q, gate, rows, turns, names = app["q"], app["gate"], [], {}, {package: n for n, (_, package) in app["where"].items()}
+    heard = listen()
+    q, gate, rows, names = app["q"], app["gate"], [], {package: n for n, (_, package) in app["where"].items()}
+    turns = {} if turns is None else turns
     for x in questions:
         if price(gate.attempts) + STEP["question"] > MOST:
             print(f"Stopped: the next question could pass ${MOST:.2f}.")
@@ -268,6 +306,7 @@ def measure(questions, app):
             app["connection"]["allow_calls"](100)
         chat, package = app["where"][x["open"]]
         snapshot, first, start = q.research.evidence.load(chat, package), len(gate.attempts), time.time()
+        heard.clear()
         history = [turns[x["after"]]] if x["after"] in turns else []
         with q.gate:
             try:
@@ -279,7 +318,7 @@ def measure(questions, app):
         llm = [c for c in calls if c["endpoint"] == "llm"]
         row = dict(id=x["id"], group=x["group"], question=x["question"], open=x["open"], why=x["why"], expected_route=x["route"], **mark(x, r, names), seconds=round(seconds, 1), calls=len(calls), usd=round(price(calls), 5),
                    tokens_in=sum(c.get("input_tokens") or 0 for c in llm), tokens_out=sum(c.get("output_tokens") or 0 for c in llm), sources=[dict(id=e.get("evidence_id"), document=names.get((r.get("evidence_packages") or {}).get(e.get("evidence_id")), x["open"]), page=(e.get("metadata") or {}).get("page"), text=e.get("text")) for e in r.get("evidence") or []],
-                   claims=(r.get("answer") or {}).get("claims") or [], outcome=r.get("outcome"))
+                   claims=(r.get("answer") or {}).get("claims") or [], outcome=r.get("outcome"), searches=len(heard), not_heard=heard.count(None), retrieved=retrieved(heard, names))
         rows.append(row)
         print(f"{x['id']} {row['verdict']:7}{row['route']:9}{row['seconds']:5.1f} s  {x['question']}")
         if row["verdict"] != "RIGHT":
@@ -329,16 +368,111 @@ def report(rows):
         print(f"{route or 'ALL':12}{len(some):10}{statistics.median(times):8.1f}{times[min(len(times) - 1, int(len(times) * .95))]:8.1f}{mean('calls'):8.1f}{mean('tokens_in'):11.0f}{mean('tokens_out'):12.0f}{mean('usd'):9.4f}")
 
 
+OUTSIDE = {"APIConnectionError", "RateLimitError", "AuthenticationError", "InternalServerError"}
+FROZEN = "5aa4c7e6"                                    # the app that was tagged locked-test-v1
+
+
+def cut_off(calls, action=None):
+    """Did OpenAI not answer (no internet, no credit, server down)? That says nothing about the app.
+    It looks only at the calls and at whether the app finished. It never sees if the answer was right, so a good answer is dropped by the same rule as a bad one.
+    A failed call that worked when it was tried again does not count."""
+    lost = [c.get("status") == "failed" and c.get("error_type") in OUTSIDE for c in calls]
+    return bool(lost) and (lost[-1] or any(lost) and action == "execution_failed")
+
+
+def final():
+    """The locked companies. Every finished question is saved at once and never asked again, so the first answer counts, whatever it is.
+    Only a question that was cut off from OpenAI is not counted. The run stops there, and the number of such stops is saved."""
+    global MOST
+    questions = json.loads((HERE / "locked_questions.json").read_text(encoding="utf-8"))
+    out = HERE / "results" / "locked_run.json"
+    run = json.loads(out.read_text(encoding="utf-8")) if out.is_file() else dict(when=time.strftime("%Y-%m-%d %H:%M"), app=version(), key=hashlib.sha256(json.dumps(questions, sort_keys=True).encode()).hexdigest()[:8], not_uploaded={}, not_summarised=[], usd=0, cut_off=[], turns={}, questions=[])
+    if run.get("finished"):
+        print(f"The locked test was finished on {run['finished']}. It is not run twice. These are its answers:\n")
+        return report(run["questions"])
+    if FROZEN not in version():
+        raise SystemExit(f"This is app version {version()}. The locked test is for the frozen app, {FROZEN}. Nothing was run.")
+    if run["key"] != hashlib.sha256(json.dumps(questions, sort_keys=True).encode()).hexdigest()[:8]:
+        raise SystemExit("The questions were changed after the run began. Nothing was run.")
+    MOST = 5.0 - run["usd"]
+    if "turns" not in run:
+        raise SystemExit("This run was begun with an older test folder. Nothing was run. Send the file locked_run.json.")
+    done = {r["id"] for r in run["questions"]}
+    left = [x for x in questions if x["id"] not in done]
+    documents = sorted({x["open"] for x in questions} | {d for x in questions for d in x["pages"]})
+    here = {hashlib.sha256(p.read_bytes()).hexdigest() for p in (DATA / "pdfs").glob("*.pdf")}
+    away = [PDFS[n] for n in documents if PDFS[n]["sha256"] not in here]
+    if away:
+        raise SystemExit(f"Nothing was run and nothing was paid. {len(away)} of {len(documents)} PDFs are not in {DATA / 'pdfs'}:\n" + "\n".join(f"  {d['company']}, {d['kind'].replace('_', ' ')}, {d['published']}: {d['file']}" for d in away))
+    print(f"  All {len(documents)} PDFs are here.")
+    from start.backend import paying_client
+    from start.rehearsal import stop
+    print(f"App version {version()}. Answer key {run['key']}.\nTHE LOCKED TEST: {len(left)} of {len(questions)} questions on {len(documents)} PDFs. It counts once. About $3, and it starts no step that could pass $5.00 (an estimate from the tokens). Please keep this window open for about 40 minutes.")
+    if input("Type yes: ").strip().lower() != "yes":
+        return
+    refused = {}
+    app = open_app(documents, paying_client(ROOT), wanted="locked", refused=refused)
+
+    def save():
+        out.parent.mkdir(exist_ok=True)
+        run["usd"] = round(before + price(app["gate"].attempts), 4)
+        out.write_text(json.dumps(run, ensure_ascii=False, indent=1), encoding="utf-8")
+    before = run["usd"]
+    try:
+        run["not_uploaded"] = refused
+        run["not_summarised"] = [n for n in prepare(app, documents, locked=True) if n not in refused]
+        save()
+        if cut_off(app["gate"].attempts):
+            print("OpenAI could not be reached, so no question was asked. Check the internet and the credit, then run the same command again.")
+            return
+        print(f"  Preparing: {len(app['gate'].attempts)} calls, ${price(app['gate'].attempts):.3f}. Not uploaded: {', '.join(refused) or 'none'}. Not summarised: {', '.join(run['not_summarised']) or 'none'}\n")
+        parents = {x["after"] for x in questions if x["after"]}
+        turns = {i: tuple(t) for i, t in run["turns"].items()}      # what a follow-up refers to. After a break it is read from here, not asked again
+        for x in left:
+            if x["open"] in refused:
+                row = dict(id=x["id"], group=x["group"], question=x["question"], open=x["open"], why=x["why"], expected_route=x["route"], route="message", answered=False, cited=[], answer="", notes=[], message=refused[x["open"]], action="not_uploaded", page_right=None, verdict="ERROR", facts=[], seconds=0, calls=0, usd=0, tokens_in=0, tokens_out=0, sources=[], claims=[], outcome=None, searches=0, retrieved=[])
+                print(f"{x['id']} ERROR  this PDF could not be uploaded: {x['open']}")
+            else:
+                start = len(app["gate"].attempts)
+                new = measure([x], app, turns)
+                if not new:                            # the spending limit
+                    break
+                row = new[0]
+                if cut_off(app["gate"].attempts[start:], row["action"]):
+                    run["cut_off"].append(dict(id=x["id"], when=time.strftime("%Y-%m-%d %H:%M"), verdict=row["verdict"], answer=row["answer"], errors=[c.get("error_type") for c in app["gate"].attempts[start:] if c.get("status") == "failed"]))
+                    save()
+                    print("        OpenAI could not be reached. This answer is not counted, whether it was right or not.")
+                    break
+            if x["id"] in parents and x["id"] in turns:
+                run["turns"][x["id"]] = turns[x["id"]]
+            run["questions"].append(row)
+            done.add(x["id"])
+            save()                                     # after every single question
+        if len(done) == len(questions):
+            run["finished"] = time.strftime("%Y-%m-%d %H:%M")
+            save()
+        report(run["questions"])
+        if run.get("finished"):
+            import scorecard
+            scorecard.show(out)
+        print(f"\nEverything: ${run['usd']:.3f}. Saved: {out}" + ("" if run.get("finished") else f"\nNOT FINISHED: {len(questions) - len(done)} questions are left. Run the same command again."))
+    finally:
+        save()                                         # what was spent is always written down
+        stop(app["connection"], app["server"], app["thread"])
+
+
 def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
     questions, fresh, traps = (json.loads((HERE / name).read_text(encoding="utf-8")) for name in ("answer_questions.json", "fresh_questions.json", "trap_questions.json"))
+    if sys.argv[1:] == ["locked"]:
+        return final()
     if sys.argv[1:2] == ["again"]:
         saved = sys.argv[2:] or sorted(map(str, (HERE / "results").glob("answers_*.json")))[-1:]
         if not saved:
             raise SystemExit("There are no saved answers yet.")
         print(f"Marked again: {saved[0]}\n")
-        again(saved[0], questions + fresh + traps)
+        again(saved[0], questions + fresh + traps + json.loads((HERE / "locked_questions.json").read_text(encoding="utf-8")))
         return
     times = max([int(x[1:]) for x in sys.argv[1:] if re.fullmatch(r"x[2-5]", x)] or [1])
     only = {x for x in sys.argv[1:] if x not in ("fresh", "traps", "all") and not re.fullmatch(r"x\d", x)}
