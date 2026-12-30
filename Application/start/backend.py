@@ -15,6 +15,16 @@ def free_port():
         return s.getsockname()[1]
 
 
+def settings(root):
+    """The lines of .env. A line in the first file wins."""
+    from dotenv import dotenv_values
+    out = {}
+    for place in (root / "notebooks" / ".env", root / ".env"):
+        if place.is_file():
+            out.update({k: v for k, v in dotenv_values(place).items() if v})
+    return out
+
+
 def paying_client(root):
     from dotenv import dotenv_values
     from openai import OpenAI

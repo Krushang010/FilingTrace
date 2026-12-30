@@ -7,7 +7,7 @@ import json
 import logging
 import threading
 from pathlib import Path
-from time import perf_counter, sleep
+from time import perf_counter, sleep, time
 from types import SimpleNamespace
 
 LOG = logging.getLogger(__name__)
@@ -146,7 +146,8 @@ class LiveBudgetProvider189F1D:
                 "input_tokens": None,
                 "output_tokens": None,
                 "total_tokens": None,
-                "elapsed_ms": None
+                "elapsed_ms": None,
+                "started_at": round(time(), 3)
             }
 
             self.attempts.append(event)

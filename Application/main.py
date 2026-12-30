@@ -2,6 +2,7 @@
 
     python main.py --check     free rehearsal on a copy, nothing of yours is touched
     python main.py             the real app on your chats
+    python main.py --watch     the dashboard: use, cost, speed, faults, quality. Free, also while the app is open
 
 In:  your chats (made at the first start) and the API key in .env
 Out: the chat screen in your browser
@@ -15,7 +16,7 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from start.backend import build, paying_client, serve
+from start.backend import build, paying_client, serve, settings
 from start.rehearsal import rehearse, stop
 
 HERE = Path(__file__).resolve().parent
@@ -47,16 +48,19 @@ def real(root, chats, calls):
     client = paying_client(root)
     chats.mkdir(parents=True, exist_ok=True)
     sys.path.insert(0, str(root))
-    connection = server = thread = None
+    connection = server = thread = watch = None
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             api, gate, port, parts = build(root, chats, client)
         from start.connect import connect        # here, because it needs the app folder of the project
         connection = connect(parts, root)
+        from shared import watch
+        tracing = watch.switch_on(settings(root))
         server, thread = serve(api, port)
         if calls:
             connection["allow_calls"](calls)
         connection["open_screen"]()
+        print(tracing)
         print("The app is running. Paid calls are", f"open for {calls}." if calls else "closed.")
         while True:
             said = input("\nType a number (1-150) to allow that many paid calls, numbers, exam, or q to stop: ").strip().lower()
@@ -77,6 +81,8 @@ def real(root, chats, calls):
     except (KeyboardInterrupt, EOFError):
         print()
     finally:
+        if watch:
+            watch.wait_for_post()
         stop(connection, server, thread)
         client.close()
         try:
@@ -87,12 +93,26 @@ def real(root, chats, calls):
     return 0
 
 
+def dashboard(root, chats):
+    import subprocess
+    import threading
+    import webbrowser
+    print("The dashboard opens in your browser: http://127.0.0.1:8520   Press Ctrl+C here to close it.")
+    threading.Timer(5, webbrowser.open, ["http://127.0.0.1:8520"]).start()
+    try:
+        return subprocess.call([sys.executable, "-m", "streamlit", "run", str(HERE / "dashboard.py"), "--server.address=127.0.0.1", "--server.port=8520", "--server.headless=true",
+                                "--browser.gatherUsageStats=false", "--", str(root), str(chats)], cwd=str(root), stdout=subprocess.DEVNULL)
+    except KeyboardInterrupt:
+        return 0
+
+
 def main():
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8", errors="replace")
     p = argparse.ArgumentParser()
     p.add_argument("--check", action="store_true", help="rehearse on a copy, no paid calls")
+    p.add_argument("--watch", action="store_true", help="open the dashboard")
     p.add_argument("--keep", action="store_true", help="with --check: leave the rehearsal app open until Enter")
     p.add_argument("--calls", type=int, default=0, help="allow this many paid calls right away")
     p.add_argument("--project")
@@ -103,6 +123,8 @@ def main():
     os.environ["LANGSMITH_TRACING"] = os.environ["LANGCHAIN_TRACING_V2"] = "false"
     root = project(a.project)
     chats = Path(a.data).resolve() if a.data else root / (EARLIER if (root / EARLIER / "research.db").is_file() else CHATS)
+    if a.watch:
+        return dashboard(root, chats)
     return rehearse(root, chats, a.keep) if a.check else real(root, chats, a.calls)
 
 

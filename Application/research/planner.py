@@ -134,6 +134,18 @@ THIS_ONE = re.compile(r"\b(?:this|the)\s+(?:company|call|concall|transcript|pdf|
 MOVES = re.compile(r"(?:f[ae]ll|declin|drop|r[io]se|rising|increas|decreas|gr[eo]w|improv|reduc|shr[iau]nk|weak|slip|jump|slow|take|took|happen)")      # plain words: no rewrite needed only because the PDF says "dip"
 
 
+COMMAND = re.compile(r"^\W*(?:\S*[\\/])?[\w.-]+\.(?:py|exe|bat|ps1|sh)\b|^\W*(?:\S*[\\/])(?:python|pip|git)\d?\b|^\s*(?:python3?|pip|git|npm|conda)\s+[-.\w\\/]+(?:\s+[-.\w\\/]+)*\s*$", re.I)
+HOBBY = re.compile(r"\b(cricket|football|ipl|olympics?|movies?|bollywood|hollywood|recipes?|horoscopes?|astrology|lyrics|jokes?|poems?)\b", re.I)
+NOT_HERE = "I answer from your PDFs. Live prices and web news are not connected yet."
+
+
+def off_topic(question, known):
+    """A command typed into the wrong window, or a hobby word that no PDF of this chat contains. Free: no model has to read it.
+    Anything less certain goes on to the planner, so a real question about a cricket sponsorship is still answered."""
+    hobby = HOBBY.findall(question)
+    return bool(COMMAND.search(question)) or bool(hobby) and not any(w.startswith(h.casefold().rstrip("s")) for h in hobby for w in known)
+
+
 def is_clear(question, company, known, history):
     """Can this question be searched as it is? Then no planner call is needed: 4 seconds and a third of a cent saved.
     Not clear: it leans on an earlier answer, or it has a word that no PDF in this chat contains (a typo, another company)."""
@@ -221,6 +233,9 @@ def interpret(question, history, chat, books, company, pkg, snapshot, desk, fram
     """A clear question costs nothing here. An unclear one goes to the app's planner, which may also name another engine."""
     bare = lambda x: " ".join(engine.tidy(THIS_ONE.sub(" ", per_call_question(x)[1].replace("in this call", " "))).split()) or x
     known = set().union(*(w for x in books for w in x.words))
+    if off_topic(question, known):
+        found["outside"] = True
+        return dict(question=question, phrases=[], message=NOT_HERE)
     question = why_it(question, frame) or question
     if "plan_q12" not in live.planner_home or is_clear(question, company, known, history):
         source = next(x for x in books if x.package == pkg)
@@ -246,7 +261,8 @@ def interpret(question, history, chat, books, company, pkg, snapshot, desk, fram
     if intent == "scope_conflict":
         return dict(say, message=f"This chat is about {company}. For another company, open a new chat and add its PDF.")
     if intent in ("external_unavailable", "out_of_scope"):
-        return dict(say, message="I answer from your PDFs. Live prices and web news are not connected yet.")
+        found["outside"] = True
+        return dict(say, message=NOT_HERE)
     if intent == "clarify":
         return dict(say, message=p.get("clarification") or "Which part do you mean?")
     if extra.get("engine") == "numbers":         # "how much did they earn?" is a number question in other words

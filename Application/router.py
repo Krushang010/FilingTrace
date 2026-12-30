@@ -12,7 +12,7 @@ from figures import number_engine as engine
 from figures.number_answers import exact_rows, number_answer
 from research.planner import same_source
 from research.research_answers import ask_research
-from shared import live
+from shared import live, watch
 from shared.budget import NeedCalls
 from shared.chat_pdfs import KINDS, NAMED, named_pdf, new_ones
 from summaries.company_report import company_view, whats_new
@@ -80,6 +80,11 @@ def number_frame(history, company):
 
 
 def route(question, history, package, company, summarize=False):
+    """Which engine? A fault or a fixed message ends the question here, so it is written down here."""
+    return watch.routing(lambda: choose(question, history, package, company, summarize), company, question)
+
+
+def choose(question, history, package, company, summarize):
     """Which engine? Decided by code, for free. No word of the question is ever dropped."""
     if about_company(question):
         return dict(action="retrieve", question=question, whole_company=True, history=tuple(history[-4:]), _legacy=dict(action="retrieve", question=question))
@@ -104,6 +109,10 @@ def execute(research, store, chat, pkg, question, plan, view, snapshot, allow_pr
             view = core.assemble_view(research, snapshot, store.load(chat)["history"], chat)
         return live.prior(research, store, chat, pkg, question, old, view, snapshot, allow_provider=allow_provider)
     kind = KINDS.get(snapshot["document"].get("document_type"), "PDF")
+    return watch.question(lambda: answered(research, store, chat, pkg, question, plan, view, snapshot, kind), chat, snapshot["document"].get("company"), question)
+
+
+def answered(research, store, chat, pkg, question, plan, view, snapshot, kind):
     try:
         r = decide(research, store, chat, pkg, question, plan, view, snapshot)
     except NeedCalls as error:
@@ -126,7 +135,8 @@ def decide(research, store, chat, pkg, question, plan, view, snapshot):
         exact = exact_rows(research, store, chat, pkg, question, snapshot, old) if engine.OWN_LABEL.search(question) else None
         if exact and exact["final_action"] == "return_answer":      # "sales" is a row of its own in this PDF
             return exact
-        r, usage = timed_call("document_research_total", number_answer, research, store, chat, pkg, question, snapshot, asked)
+        with watch.step("numbers", "tool"):
+            r, usage = timed_call("document_research_total", number_answer, research, store, chat, pkg, question, snapshot, asked)
         if r and (r["final_action"] == "return_answer" or not r.get("number_table")):
             return r
         exact = exact or exact_rows(research, store, chat, pkg, question, snapshot, old)
@@ -168,7 +178,8 @@ def decide(research, store, chat, pkg, question, plan, view, snapshot):
                 meant = named_pdf(research, store, chat, pkg, question, snapshot)
                 if meant != pkg:                     # "summarise the results" means the results PDF, also when the call is open
                     mode, only = "several", [meant]
-        r = timed_call("document_research_total", answer, research, store, chat, pkg, question, snapshot, mode, only)
+        with watch.step("summary", "llm"):
+            r = timed_call("document_research_total", answer, research, store, chat, pkg, question, snapshot, mode, only)
         if r is not None:
             r["answered_by"] = "summary"
             return r

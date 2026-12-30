@@ -18,7 +18,7 @@ from figures.number_answers import Cites
 from reading import pdf_reader
 from research import research_graph as rg
 from research.planner import AS_TABLE, choose, interpret, same_source
-from shared import checks, live, text_tools
+from shared import checks, live, text_tools, watch
 from shared.budget import NeedCalls, PER_QUESTION, calls_left, patient
 from shared.chat_pdfs import KINDS, same_company, saved_summaries
 from summaries import company_brief
@@ -207,7 +207,10 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
         return r
     company, desk = snapshot["document"].get("company"), Desk(research, chat)
     try:
-        books = shelf(research, chat, company, pkg, snapshot)
+        with watch.step("read_pdf") as facts:
+            facts["blocked"] = True                  # stays, if a scan could not be read
+            books = shelf(research, chat, company, pkg, snapshot)
+            facts["blocked"] = False
     except NeedSummary as need:
         r = core.cited_response(snapshot, question, [], [])
         if need.args[0] == "old":
@@ -248,16 +251,18 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
                  read_whole=[x.label for x in worker.whole], searched=list(dict.fromkeys(x.label for x in worker.searched)), left_out=len(state["flagged"]), rejected=worker.rejected[:8])
     if state.get("message") or state.get("handoff"):
         r = core.cited_response(snapshot, question, [], [])
-        r.update(desk.account(), final_action="clarification_response", answered_by="langgraph", message=state.get("message") or "", integration_diagnostics=about)
+        r.update(desk.account(), final_action="clarification_response", answered_by="langgraph", message=state.get("message") or "", integration_diagnostics=about, **(dict(outcome="outside") if found.get("outside") else {}))
         return r
     at, cites, claims = {e["id"]: e for e in state["evidence"]}, Cites(), []
     mark = lambda i: cites.add(at[i]["source"].pieces[at[i]["piece"]], at[i]["source"].package)
     dates = []
     for c in state["proven"]:
         c = dict(c, claim=only_printed_years(c["claim"], [at[i]["source"].pieces[at[i]["piece"]] for i in c["citations"]], at[c["citations"][0]]["source"], dates))
+        c["claim"] = as_points(c["claim"], [at[i]["source"].pieces[at[i]["piece"]] for i in c["citations"]], dates)
         c["claim"] = with_month(c["claim"], [at[i]["source"] for i in c["citations"]])
         claims.append(dict(claim=c["claim"], citations=[mark(i) for i in c["citations"]], category="other"))
     with_period(claims, state["proven"], at)
+    dates += other_way([c["claim"] for c in claims])
     gaps = rg.difference_notes(state) if claims else []
     for g in gaps:
         for side in g["sides"]:
@@ -271,6 +276,21 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
     r["answer_packages"] = list(dict.fromkeys(r["evidence_packages"].values())) or [x.package for x in worker.sources]
     for e in worker.newer_unused(state.get("question") or question, state["evidence"], state["proven"])[:1] if claims else []:
         r["number_notes"].append(f"A newer document also speaks about this: {e['source'].label}, page {e['source'].pieces[e['piece']]['metadata'].get('page')}. Please check it, things may have changed.")
+    if claims and worker.section:
+        part = worker.section
+        pages = sorted({part["source"].pieces[i]["metadata"].get("page") for i in part["pieces"]})
+        where = f'"{part["title"]}", {part["source"].label}, p. {pages[0]}' + (f" to {pages[-1]}" if len(pages) > 1 else "")
+        if worker.fits_section(state["proven"], state["evidence"]):
+            told = state["draft"].get("left_out") or []
+            detail = re.compile(r"^\W*details?\W*:\s*", re.I)
+            left, main = [detail.sub("", x) for x in told if detail.match(x)], [re.sub(r"^\W*main\W*:\s*", "", x, flags=re.I) for x in told if not detail.match(x)]
+            if main:                                 # the writer says so itself, or did not say that it is only a detail: then the answer is not complete
+                r["answer"]["missing"], r["answer"]["status"], r["final_action"] = [*(r["answer"].get("missing") or []), *main], "partial", "return_partial_answer"
+            r["number_notes"].append(f"This is a short version of {where}." + (f" Not covered here: {'; '.join(x.rstrip('. ') for x in left)}." if left else " Open it for every detail."))
+        else:                                        # every sentence is proven, but the main place was not used: that is not a full answer
+            more = f"The section {where}. It is about this, but the answer does not use it"
+            r["answer"]["missing"], r["final_action"] = [*(r["answer"].get("missing") or []), more], "return_partial_answer"
+            r["answer"]["status"] = "partial"
     if worker.how.get("count") and claims:
         r["number_notes"].append("The order is my judgement. Management did not rank these.")
         r["ranked"] = True
@@ -294,6 +314,45 @@ def with_period(claims, proven, at):
     labels = {at[i]["source"].label for c in proven for i in c["citations"]}
     if len(labels) == 1 and all(at[i]["source"].quarter for i in proven[0]["citations"]) and re.search(r"(?:₹|\bRs\.?|\bINR) ?\d|\d ?(?:%|per cent|crore|billion|basis points)", claims[0]["claim"]):
         claims[0]["claim"] = claims[0]["claim"].rstrip(". ") + f" ({labels.pop()})."
+
+
+PROFIT = re.compile(r"\b(?:EBITDA|EBIT|PBT|PAT|profits?)\b", re.I)
+
+
+def as_points(claim, pieces, notes):
+    """The call says "EBITDA rose in absolute terms, in percentage terms there is a dip of 2.38%". The amount went up, so the 2.38 can only be the
+    share of sales, the margin, and that falls in percentage points. Without this a reader thinks that the profit fell by 2.38%."""
+    text = " ".join(" ".join(p["text"].split()) for p in pieces)
+
+    def fix(m):
+        there = re.search(rf"\babsolute (?:terms?|numbers?)\b.{{0,60}}?\b(?:improve|increase|growth|grew|rise|rose|higher|up)\w*.{{0,90}}?\bpercentage terms?\b.{{0,60}}?\b(?:dip|declin|decreas|drop|fall|fell|lower|down|reduc)\w*[^.%]{{0,40}}?\b{re.escape(m['x'])} ?(?:%|per ?cent)", text, re.I)
+        if not there or not re.search(PROFIT.pattern + r"|\bmargin", claim, re.I) or not PROFIT.search(text[max(0, there.start() - 300):there.end()]):
+            return m[0]
+        notes.append(f"The PDF says \"{m['x']}%\". The amount itself went up, so this is the fall of the margin, in percentage points.")
+        return f"{m['x']} percentage points" + ("" if re.search(r"\bmargin", claim, re.I) else " as a share of sales")
+    return re.sub(r"(?P<x>\d+(?:\.\d+)?) ?(?:%|per ?cent)(?: (?:in|on) percentage (?:terms|basis))?", fix, claim)
+
+
+def other_way(claims):
+    """"The margin rose because ..." and in the same answer "8% in Q2 FY27, 9% in Q1 FY27". The rise is against an older time, and against the quarter
+    before it fell. Code compares the two printed figures and says so. Only for one kind of margin and two quarters in a row."""
+    for claim in claims:
+        kinds = {k.casefold() for k in re.findall(r"\b(EBITDA|EBIT|PBT|PAT|gross|net|operating)\b(?=[^.;]{0,20}\bmargin)", claim, re.I)}
+        found = {(int(q), int(y)): float(x) for x, q, y in re.findall(r"(?<![\d.\u2013-])(\d{1,2}(?:\.\d+)?) ?% (?:in|for|during) Q([1-4]) FY ?(?:20)?(\d\d)\b", claim)}
+        if len(kinds) != 1 or len(found) != 2:
+            continue
+        old, new = sorted(found, key=lambda x: (x[1], x[0]))
+        if (new[1] - old[1]) * 4 + new[0] - old[0] != 1 or found[old] == found[new]:
+            continue
+        up, text = found[new] > found[old], " ".join(claims)
+        told_up = re.search(r"\b(?:increas|improv|r[io]se|expan|higher|grew)\w*[^.;]{0,40}\bmargin|\bmargins?[^.;]{0,40}\b(?:increas|improv|r[io]se|expan|grew)", text, re.I)
+        told_down = re.search(r"\b(?:declin|decreas|f[ae]ll|drop|dip|contract|lower|compress)\w*[^.;]{0,40}\bmargin|\bmargins?[^.;]{0,40}\b(?:declin|decreas|f[ae]ll|drop|dip|contract|compress)", text, re.I)
+        if (told_down and not told_up and up) or (told_up and not told_down and not up):
+            kind, size = kinds.pop(), abs(found[new] - found[old])
+            name = kind.upper() if kind in ("ebitda", "ebit", "pbt", "pat") else kind
+            return [f"Against the quarter before, the {name} margin went the other way: {found[old]:g}% in Q{old[0]} FY{old[1]:02d}, {found[new]:g}% in Q{new[0]} FY{new[1]:02d}, "
+                    f"{'up' if up else 'down'} {size:.4g} percentage point{'' if size == 1 else 's'}. The reasons above are for the {'fall' if up else 'rise'} against an earlier time."]
+    return []
 
 
 def with_month(claim, sources):

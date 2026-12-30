@@ -60,9 +60,11 @@ flowchart TD
     D --> A
 ```
 
-**Retrieval.** Clear questions can skip the model planner. For ambiguous follow-ups, the planner uses chat context to identify what to search for. Reciprocal Rank Fusion combines BM25 keyword matches and embedding-based search results.
+**Retrieval.** Clear questions can skip the model planner. For ambiguous follow-ups, the planner uses chat context to identify what to search for. Reciprocal Rank Fusion combines BM25 keyword matches and embedding-based search results. In a long report, a question that names a section, such as related party transactions, also gets the whole section under that heading.
 
-**Verification.** The research agent checks individual citations and the combined evidence for each claim. It can search again once for missing evidence and repair failed claims once before rechecking them. Unsupported claims are withheld.
+**Verification.** The research agent checks individual citations and the combined evidence for each claim. It can search again once for missing evidence and repair failed claims once before rechecking them. Unsupported claims are withheld. Completeness is a separate check: an answer that does not use the section it was asked about is marked partial.
+
+**Observability.** Every question leaves a record on the computer: route, steps, pages found, sentences the checker rejected, time, tokens and cost. `python Application/main.py --watch` shows it as a dashboard. LangSmith tracing is optional and off by default.
 
 **State and cost.** SQLite stores local chat history. The app scopes evidence to the active chat, reuses saved work and tracks provider calls against a user-approved allowance.
 
@@ -82,6 +84,27 @@ The questions, answers and rules were committed before the run (`locked-question
 | Speed | p50 14 s, p95 84 s |
 | Cost | $0.0095 a question, $0.86 to read 25 PDFs once |
 
+### Which part failed?
+
+| Component | Score on unseen companies |
+|---|---|
+| PDF reading | 58 of 70 questions not affected by a misread PDF |
+| Search | right page 38 of 43, all needed facts 34 of 41 |
+| Questions that ask for one figure | 13 of 24 (all 11 misses began in PDF reading) |
+| Number engine, for the figures that reached it | 11 of 12 |
+| Faithfulness | 78 of 78 sentences |
+| Refusals | 6 of 8 |
+
+**12 of the 19 errors (63%) began in reading the PDF**, 2 in search. Search ranking, on 82 development questions:
+
+| Search | Recall@5 | Recall@10 | Precision@5 | MRR@10 | nDCG@10 |
+|---|---:|---:|---:|---:|---:|
+| BM25 | 73.8% | 76.8% | 17.8% | 0.53 | 0.57 |
+| Embeddings | 66.5% | 84.2% | 17.6% | 0.53 | 0.59 |
+| Both, with RRF | **80.5%** | **87.8%** | 20.5% | 0.60 | 0.64 |
+
+Most questions have one right passage, so Precision@5 cannot pass 26.8% here. All scores: [evaluation/component_report.md](evaluation/component_report.md).
+
 On the companies used during development it was 112 of 113 (111 when read by hand). The gap between the two is why the locked test exists.
 
 ### What the test found
@@ -94,6 +117,12 @@ On the companies used during development it was 112 of 113 (111 when read by han
 | "Consolidated" was dropped, the number stayed | Without proof of that word, the number is withheld |
 
 Asked again after the repairs, 19 of those 22 known questions are right (3 before), and all 78 figures behind the answers match the PDFs. **That shows the repairs work. It is not an accuracy score.**
+
+### What monitoring found later
+
+"What related party transactions happened?" gave true sentences and was marked answered, but the figures came from a meeting notice and ended in the third quarter. The trace showed a very small first prompt: the search had never opened the right section. After that was repaired, the checker still rejected the amounts, because the table's years and unit are printed one page earlier than its rows. Now a table that goes on over a page carries its printed heading along. The checker was not weakened.
+
+Every amount in the final answer was compared with pages 195 to 199 of the report. This is one repaired case on a known company, not a new score.
 
 Method, answer keys and every verdict: [evaluation/README.md](evaluation/README.md).
 
@@ -109,6 +138,7 @@ Method, answer keys and every verdict: [evaluation/README.md](evaluation/README.
 | `Application/research/research_graph.py` | Retrieval, drafting, evidence recovery and repair |
 | `Application/summaries/`, `Application/shared/checks.py` | Document summaries and evidence checks |
 | `Application/start/`, `app/` | FastAPI integration, sessions, uploads and search |
+| `Application/shared/watch.py`, `Application/dashboard.py` | Record of every question, LangSmith tracing, monitoring dashboard |
 | `evaluation/` | Locked test, answer keys, judge, scorecard and fault tests |
 | `Application/exam.py` | Quick regression questions |
 
@@ -120,6 +150,7 @@ The data layer uses SQLite, PyMuPDF and NumPy. The research workflow uses LangGr
 2. Copy `.env.example` to `.env` and set `OPENAI_API_KEY`.
 3. Run `python Application/main.py --check` for a free rehearsal. It builds the whole app in a temporary folder, uploads a small PDF and makes no paid calls.
 4. Run `python Application/main.py`. Set the provider-call allowance in the terminal, then open the displayed Streamlit address and upload a company PDF.
+5. Optional: `python Application/main.py --watch` opens the dashboard. For LangSmith, set `LANGSMITH_API_KEY` and `SEND_TO_LANGSMITH=yes` in `.env`. Questions, answers and short passages are then sent to LangSmith. `LANGSMITH_TEXT=no` sends only names, pages, times and costs.
 
 Keep API keys, private PDFs, chat databases and local caches out of Git. Run `python git_check.py` after `git add`: it stops if a staged file looks like a key, a PDF or a database.
 

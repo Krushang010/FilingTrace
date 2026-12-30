@@ -17,7 +17,7 @@ from pathlib import Path
 import router
 from figures.number_answers import all_numbers
 from research.planner import forgiving_planner, planner_globals
-from shared import live
+from shared import live, watch
 
 SCREEN = Path(__file__).resolve().parent.parent / "screen.py"
 
@@ -91,6 +91,14 @@ def connect(parts, project):
         q._check_live(installed=True)
         assert len(q.research.app._provider_factory().attempts) == attempts
         port = parts["server_app"].config.port
+
+        api = parts["server_app"].config.app
+
+        @api.post("/watch/thumb")
+        def thumb(id: str, good: bool, why: str = ""):
+            watch.rate(id, good, why)
+            return dict(saved=True)
+        api.router.routes.insert(0, api.router.routes.pop())      # before the older app, which takes every other address
 
         def open_again():
             if connection["screen"] is not None and connection["screen"].poll() is None:      # only a screen this tool started

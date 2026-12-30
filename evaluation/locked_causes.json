@@ -1,0 +1,13 @@
+{
+ "what": "Which part broke FIRST in each question of the locked run that was not RIGHT. Decided by reading every record, not by code. Known after the run, so it explains the score and does not change it.",
+ "parts": {
+  "reading": {"name": "Reading the PDF", "questions": {
+    "L002": "photographed table not found, so no figure", "L004": "photographed table not found, so no figure", "L011": "photographed table not found, so it could not say that the figure is absent",
+    "L012": "photographed table not found, so no figure", "L013": "photographed table not found, so no figure", "L014": "photographed table not found, so no figure", "L015": "photographed table not found, so no figure", "L016": "photographed table not found, so no figure",
+    "L050": "195-page results filing taken for an annual report: no figure table, the agent derived a figure from cash flow", "L051": "same filing: the page lost its heading, so 'standalone' could not be proven", "L053": "same filing: no figure table", "L054": "same filing: no figure table"}},
+  "search": {"name": "Search", "questions": {"L055": "the older value of the comparison was not found", "L057": "the older value of the comparison was not found"}},
+  "numbers": {"name": "Number engine", "questions": {"L032": "calculated 14.5%, the company prints 14.4%"}},
+  "writer": {"name": "Writing", "questions": {"L039": "gave remarks on price instead of saying that no price is disclosed", "L066": "gave NPA in rupees, the ratio was on the same pages"}},
+  "checker": {"name": "Checker", "questions": {"L034": "both facts given, but an extra sentence was thrown out and the answer was marked incomplete", "L067": "a right sentence was thrown out"}}
+ }
+}

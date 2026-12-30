@@ -195,6 +195,7 @@ def show_answer(turn, chat, documents):
 
     def sources(ids):
         return " · ".join(citation_links([i], evidence, backend.url, chat, owner.get(i, package)) for i in ids)
+    gone = []
     if r["final_action"] == "return_partial_answer" or shown.get("partial") or answer.get("status") == "partial":
         gone = answer.get("missing") or []
         gone = [literal(str(m)).rstrip(". ") for m in ([gone] if isinstance(gone, str) else gone) if not str(m).startswith("One point is left out")]
@@ -233,9 +234,10 @@ def show_answer(turn, chat, documents):
     for note in r.get("number_notes") or []:
         st.caption("ⓘ " + literal(note))
     missing = answer.get("missing") or []
+    missing = [m for m in ([missing] if isinstance(missing, str) else missing) if literal(str(m)).rstrip(". ") not in gone]      # said at the top already
     if missing:
         with st.expander("What could not be answered", expanded=r["final_action"] == "return_partial_answer"):
-            for m in [missing] if isinstance(missing, str) else missing:
+            for m in missing:
                 st.markdown("- " + literal(m))
     if used:
         with st.expander("Source passages"):
@@ -247,6 +249,20 @@ def show_answer(turn, chat, documents):
     if read:
         n = r.get("provider_attempts")
         st.caption("Read from: " + literal(", ".join(doc_label(d, known) for d in read)) + (" · from verified numbers, free" if r.get("answered_by") == "numbers" and not n else f" · {n} AI calls" + (" (" + ", ".join(f"{k} {v}" for k, v in r["call_steps"].items()) + ")" if isinstance(r.get("call_steps"), dict) and r["call_steps"] else "") if n else ""))
+
+
+def ask_thumb(turn):
+    """Was this right? Goes to the dashboard."""
+    run = ((turn or {}).get("response") or {}).get("watch_id")
+    if not run:
+        return
+    said = st.feedback("thumbs", key="thumb_" + run)
+    if said is not None and state.get("said_" + run) != said:
+        state["said_" + run] = said
+        try:
+            backend.request("POST", "/watch/thumb", params=dict(id=run, good=bool(said)))
+        except UIError:
+            pass
 
 
 def show_turn(turn, chat, documents, last, history=()):
@@ -429,6 +445,7 @@ for n, (question, turn) in enumerate(history):
         st.write(question)
     with st.chat_message("assistant"):
         show_turn(turn, chat, documents, last=n == len(history) - 1, history=history[:n + 1])
+        ask_thumb(turn)
 fresh = [d for d in documents if d["package_sha256"] not in met]
 if fresh and not job:
     with st.chat_message("user"):

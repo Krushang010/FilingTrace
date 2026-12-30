@@ -80,6 +80,10 @@ One run on the frozen app, nothing asked again. This is the published score, als
 
 **Known limits.** One AI wrote the questions and helped to build the app, so they are not independent of the builder. Axis Bank's annual report has 590 pages and the app takes 500: it was left out, not tested. The Infosys presentation is from February 2026. While the test command itself was tried with a stand-in model, the replies to L001, L002, L003 and L004 were seen (one number, L003, and three requests to summarise the scan first); the app was not changed after that, the score is also shown without these four, and the key was corrected once: VRL prints its FY26 profit before tax as 317.88 and as 317.9, and both count.
 
+## Component report
+
+`python evaluation/component_report.py` puts every score on one page, component by component, from the saved runs. Free. `locked_causes.json` says which part broke first in each of the 19 failed questions of the locked run. That was decided by reading each record after the run, so it is a judgement and not a measurement.
+
 ## Search test
 
 82 questions on 6 PDFs: calls, a rating report, a presentation, and a 144-page annual report. Short and long PDFs are reported apart. Put the PDFs into `data/evaluation/pdfs` (any file name), then run `python evaluation/search_test.py`.

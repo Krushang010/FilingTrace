@@ -237,6 +237,10 @@ def number_answer(research, store, chat, pkg, question, snapshot, asked, more=No
             r.update(usage or {}, answered_by="numbers", message=f"No PDF in this chat covers {' and '.join(map(engine.label, wanted))} yet. The newest period here is {engine.label(newest)}.")
             return r, usage
         return None, usage
+    shown = {i for c in out["claims"] for i in c["ids"]}
+    if any(f.get("spoken") and f["basis"] in ("unspecified", "not stated") and f["prior"] not in (None, "") and f["metric"] in asked["metrics"] and shown & set(f["ids"]) for f in facts):
+        filed = any(d.get("package_sha256") not in known and (snapshots.get(d["package_sha256"]) or {}).get("document", {}).get("document_type") == "quarterly_results" for d in documents)
+        out["notes"].append("The call does not say if this is consolidated or standalone, so last year's figure may be on another basis. " + ("The results PDF of this chat can settle it: ask me to summarise it." if filed else "With the results PDF in this chat I can check it."))
     r = core.cited_response(snapshot, question, cites.evidence, [dict(claim=c["claim"], citations=c["ids"], category="financial_performance") for c in out["claims"]], out["missing"],
                             number_table=out["table"], number_frame=out["frame"], number_notes=out["notes"])
     r.update(usage or {}, answered_by="numbers", evidence_packages={e["evidence_id"]: cites.package[e["evidence_id"]] for e in r["evidence"]})

@@ -18,7 +18,7 @@ from itertools import combinations
 from types import SimpleNamespace
 from typing import Annotated, TypedDict
 
-from shared import ask_model, text_tools
+from shared import ask_model, text_tools, watch
 
 WHOLE = 100_000                                      # characters. A call has about 40,000, so reading all of it costs about 1 cent
 ROLE = {"MGMT": "MANAGEMENT", "ANALYST": "ANALYST", "HOST": "MODERATOR"}
@@ -84,6 +84,19 @@ COUNT = """
 
 The user asks for {n}. Return exactly {n} claims, the most important first: money at stake, effect on profit, how soon.
 One different point per claim, with a few words on why it matters. If there are fewer, return fewer and say so in missing."""
+SECTION = """
+
+Passages {ids} are one whole section of the {document}: "{title}". The question asks about this section, so it is the main source.
+Go through all of it, up to 8 claims. Say what each part of it says, also what was done about something, not only what it is.
+Answer the question first: if it asks what happened, the amounts of the year come before what was open at its end. One kind of thing for each claim
+(purchases, royalty, sales), with 1 or 2 passages. In a table give the largest amounts with their names, and group the small ones. For a year give the amounts of the full year. An amount for a part of the year
+only if the section has none. A table elsewhere, such as in the notice of a meeting, only adds to it.
+Also return "left_out": the parts of this section that your claims do not cover, in a few words each, at most 4. Empty if you covered all.
+Begin each with "detail:" if a reader can do without it (small amounts, names, standard wording), or with "main:" if the answer is not complete without it
+(what was done, a large amount, the full-year figure). Put main parts into the claims whenever you can."""
+UNUSED = """
+
+A first draft did not use this section at all. Read passages {ids} again and answer from them."""
 ALL = """
 
 You see the complete document{s}, so look at all of it before you choose."""
@@ -103,6 +116,10 @@ BROAD = re.compile(r"\b(?:risks?|concerns?|worr(?:y|ies|ied)|challenges?|headwin
                    r"guidance|outlook|plans?|priorit(?:y|ies)|strategy|tone|mood|sentiment|confiden(?:t|ce)|targets?|commitments?|key points?|main points?)\b", re.I)
 REFERS = re.compile(r"\b(?:it|its|that|those|these|they|them|their|he|she|his|her|same|such|former|latter|above|earlier|before|again|else|instead|also|too|both|ones?|there)\b|"
                     r"^\W*(?:and|but|so|then|or|what about|how about|really|ok(?:ay)?|why\W*$|how\W*$|how so|why so|since when|by when)\b", re.I)
+LONG_PDF = 60                                        # pieces, about 25 pages
+NARROW = re.compile(r"^\W*(?:why|when|who|whom|whose|where|did|does|do|is|are|was|were|has|have|had|will|would|can|could|should)\b|\bby when\b", re.I)      # asks for a reason, a date, a person or yes/no, not for a section
+PLAIN_HEAD = {"disclosure", "detail", "note", "information", "statement", "policy", "particular", "report", "summary", "standalone", "consolidated", "company"}
+HEADS = {"key", "related", "overall", "general"}     # empty words in most questions, but part of a heading: "related party"
 OUTSIDE = re.compile(r"\b(?:share price|stock price|market price|target price|buy|sell|hold|invest|today|tomorrow|yesterday|right now|live|news|weather|valuation|multiple|p/?e|peers?|competitors?)\b", re.I)
 META = re.compile(r"\b(?:the|these|those|this|supplied|provided|given|cited|available) (?:supplied |provided |given |cited |available )?(?:passages?|excerpts?|extracts?|evidence|context|source text)\b(?! of\b)|"
                   r"\b(?:supplied|provided) (?:response|answer|text|document|material)\b|\b(?:response|text|excerpt|passage|answer) (?:is )?cuts? off\b", re.I)
@@ -126,6 +143,22 @@ def stem(w):
 
 def tokens(text):
     return re.findall(r"[a-z][a-z0-9&]+|\d+(?:\.\d+)?", str(text).casefold())
+
+
+DAY = r"(?:(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2},? ?20\d\d|\d{1,2}(?:st|nd|rd|th)? (?:January|February|March|April|May|June|July|August|September|October|November|December),? ?20\d\d|\d\d[./-]\d\d[./-]20\d\d|FY ?20\d\d-\d\d|20\d\d-\d\d|FY ?\d\d)"
+COLUMNS = rf"Particulars\b(?:(?!{DAY})[A-Za-z .,()/:-]){{0,60}}{DAY}(?:(?!{DAY})[A-Za-z .,()/:-]){{0,60}}{DAY}"      # "Particulars For the year ended March 31, 2026 For the year ended March 31, 2025"
+CELLS = re.compile(r"(?:(?<![\w.,])(?:\(?\d[\d,]*\.\d+\)?|[-–](?= [-–\d(]| ?$))(?![\w%]) ?)+")      # numbers side by side. "- Mr. A" begins a row, "- 1.48" is an empty cell
+
+
+def two_columns(text):
+    """Do the rows have two numbers, this year and last year? A total below them makes four in a row. A table by age or by class has more, and then a heading with two years is wrong."""
+    runs = [len(m.split()) for m in CELLS.findall(text)][1:-1]      # the first and the last can be cut in the middle
+    return len(runs) >= 3 and max(runs) <= 4 and sum(n in (2, 4) for n in runs) >= .8 * len(runs) and runs.count(2) >= .3 * len(runs)
+
+
+def one(w):
+    """parties -> party, matters -> matter"""
+    return w[:-3] + "y" if w.endswith("ies") else w[:-1] if len(w) > 3 and w.endswith("s") else w
 
 
 def topic(text):
@@ -155,7 +188,7 @@ class Source:
             here = [i for i, p in enumerate(self.pieces) if p["metadata"].get("page") == t["page"]]
             self.where.append({i for i in here if any(m and m in solid[i] for m in marks)})
             self.opens.append(next((i for i in here if marks[0] and marks[0] in solid[i]), None))
-        self.service = self.joined = None
+        self.service = self.joined = self.two = None
 
     def has(self, i, word):
         return any(w.startswith(word) for w in self.words[i])
@@ -223,6 +256,59 @@ class Source:
             out += hits if len(hits) <= 6 else []
         return out
 
+    def pairs(self):
+        """Every two neighbouring words of this PDF, for "does it speak about related parties at all?" """
+        if self.two is None:
+            self.two = set()
+            for p in self.pieces:
+                said = [one(w) for w in tokens(p["text"])]
+                self.two |= set(zip(said, said[1:]))
+        return self.two
+
+    def heading(self, question):
+        """In a long report: the heading that uses two words of the question side by side, such as "24. Related party disclosures".
+        A table of names and amounts does not sound like the question, so search alone misses it. Free. -> (piece, the two words, the heading, its twins) or None"""
+        if self.turns or len(self.pieces) < LONG_PDF or AMOUNT.search(question) or NARROW.search(question):
+            return None
+        low = tokens(question)
+        asked, subject = {one(w) for w in low}, topic(question)
+        pairs = {(one(a), one(b)) for a, b in zip(low, low[1:]) if not (b in STOP and b not in HEADS) and min(len(a), len(b)) > 2 and not (a in STOP and a not in HEADS)}
+        found = []
+        for i, p in enumerate(self.pieces):
+            for line in p["text"].splitlines():
+                line = flat(line)
+                if 8 <= len(line) <= 90 and line[0] in "0123456789(ABCDEFGHIJKLMNOPQRSTUVWXYZ" and line[-1] not in ".,;" and len(re.findall(r"\d", line)) < 5:
+                    said = [one(w) for w in tokens(line) if not w.isdigit()]
+                    fits = pairs & set(zip(said, said[1:]))
+                    whole = all(w in asked or w in STOP or w in PLAIN_HEAD for w in said)      # nothing in the heading that was not asked
+                    rest = [w for w in subject if not re.match(r"standal|consolid|account|financ", w) and not any(x.startswith(w) or w.startswith(stem(x)) for x in said)]      # and the question is not about something else
+                    if fits and whole and len(rest) < 2:
+                        found.append((bool(re.match(r"\d{1,2}[.)] ?[A-Z]", line)), len(fits) / len(said), i, fits, line, said))
+        if len({x[2] for x in found}) > 12:          # words that stand everywhere: only a numbered heading counts
+            found = [x for x in found if x[0]]
+        if not found or len({x[2] for x in found}) > 12:
+            return None
+        most = lambda key: [x for x in found if key(x) == max(map(key, found))]
+        figures = lambda x: sum(len(re.findall(r"\d[\d,]*\.\d\d\b", self.pieces[k]["text"])) for k in self.until_next_heading(x[2])[:8]) >= 20
+        found = most(figures)                        # the table with the amounts comes before the page that describes the policy
+        found = most(lambda x: x[:2])
+        best = (min if "standalone" in low else max)(found, key=lambda x: x[2])      # a report prints most notes twice: first standalone, then consolidated
+        return best[2], best[3], best[4], [x[2] for x in found if x[5] == best[5] and x is not best]
+
+    def until_next_heading(self, start):
+        """The piece with a heading and the pieces that belong to it: at most twelve, on at most five pages."""
+        out, page = [start], self.pieces[start]["metadata"].get("page", 0)
+        for i in range(start + 1, min(start + 12, len(self.pieces))):
+            if self.pieces[i]["metadata"].get("page", 0) > page + 4:
+                break
+            stop = re.search(r"(?m)^\s*\d{1,2}\. ?[A-Z][A-Za-z]+", self.pieces[i]["text"])
+            if stop and stop.start() < 300:
+                break
+            out.append(i)
+            if stop:
+                break
+        return out
+
     def pick(self, ranked, words, room, question=""):
         """The best five, each finished if it was cut, then every other mention of the rare words, then up to three pieces with the exact words."""
         rare, take = self.rare(words), []
@@ -262,11 +348,39 @@ class Source:
         if near == 1 and re.match(r"(?:[^•●▪]{0,60}?)[•●▪]", text) and not re.match(r"[^•●▪]{0,60}?:\s*[•●▪]", text):
             heads = re.findall(r"(?:[A-Z][A-Za-z]+(?: [a-z]+){0,3}: )?[A-Z][^.:;•●▪]{12,200}:(?=\s|$)", before[-1100:])
             return f'(This list goes on from the page before, where its heading is: "{heads[-1]}") ' if heads else ""
+        table = self.table_above(i)
+        if table:
+            return f'(This table goes on. Its heading, printed above: "{table[0]}". The rows just before: "{table[1]}") '
         if near == 0 and re.match(r"[(\d]", text):      # the lower half of a table
             page = [p for p in self.pieces[:i] if p["metadata"].get("page") == now["metadata"].get("page")]
             title = re.search(r"\b(?:Condensed |Unaudited |Audited )?(?:Consolidated |Standalone )?(?:Statement|Balance Sheet)\b.{0,30}?.{20,220}?(?=\bParticulars\b|\bNote No|\(in |\(Rs|\(₹|$)", flat(page[0]["text"])) if page else None
             return f'(The lower part of a table. The page is headed: "{flat(title[0])[:260]}") ' if title else ""
         return ""
+
+    def table_above(self, i):
+        """A table over several pages prints its columns only once: "For the year ended March 31, 2026 / 2025", "Rs. Lakhs". On the next page a row is only a name
+        and two numbers, and nobody can prove their year. -> (the heading of the columns, the rows just before), exact words from the PDF, or None"""
+        text = flat(self.pieces[i]["text"])
+        first = re.search(COLUMNS, text)
+        if not two_columns(text[:first.start()] if first else text):      # no rows before its own heading, or another kind of table: nothing goes on here
+            return None
+        page = self.pieces[i]["metadata"].get("page", 0)
+        for k in range(i - 1, max(-1, i - 9), -1):
+            above = flat(self.pieces[k]["text"])
+            if page - self.pieces[k]["metadata"].get("page", 0) > 3:
+                return None
+            heads = list(re.finditer(COLUMNS, above))
+            if heads:
+                last = heads[-1]
+                if re.search(DAY, above[last.end():last.end() + 60]) or len(CELLS.findall(above[last.end():])) > 3 and not two_columns(above[last.end():]):      # three columns or more
+                    return None
+                if re.search(r"(?<![\d.,])\d{1,2}\. [A-Z][a-z]+ [a-z]+", above[last.end():]):      # another note has begun since
+                    return None
+                title = re.search(r"((?:\([a-z0-9]{1,3}\)|\b\d{1,2}\.) ?[A-Z][^().]{4,90})?\s*(\([^()]*(?:Rs|₹|INR|amount|lakh|crore|million)[^()]*\))?\s*$", above[:last.start()], re.I)
+                return flat(((title[0] if title else "") + " " + last[0]))[-320:], flat(self.pieces[i - 1]["text"])[-260:].replace('"', "'")
+            if not two_columns(above) or re.search(r"(?<![\d.,])\d{1,2}\. [A-Z][a-z]+ [a-z]+", above):      # running text or another note in between
+                return None
+        return None
 
     def begins_inside(self, i):
         """The turn that was already running when this piece begins, so that nobody's words are given to the wrong side."""
@@ -277,8 +391,22 @@ class Source:
         return None if self.opens[n] == i and name + words in solid else self.turns[n]
 
 
+def without_table(text):
+    """The model sometimes puts a small Markdown table into one line of text, which nobody can read. "| Item | Amount | |---|---| | Costs | Rs. 5 |" -> "Costs: Rs. 5." """
+    rule = re.search(r"\|(?:\s*:?-{2,}:?\s*\|)+", text)
+    if not rule or "|" not in text[:rule.start()] and not text[rule.end():].count("|"):
+        return text
+    width, head, rest = rule[0].count("|") - 1, text[:rule.start()], text[rule.end():]
+    head = head[:head.index("|")] if "|" in head else head
+    parts = rest.split("|")
+    tail, cells = parts[-1], [c.strip() for c in parts[:-1] if c.strip()]
+    rows = [cells[n:n + width] for n in range(0, len(cells), width)]
+    return flat(head.rstrip() + " " + "; ".join(r[0] + (": " + ", ".join(r[1:]) if r[1:] else "") for r in rows) + ("." if rows else "") + " " + tail)
+
+
 def clean(text):
     """No talk about "the supplied response". The reader sees PDFs."""
+    text = without_table(flat(text))
     text = re.sub(r"\s*\[\s*E\d+(?:\s*,\s*E\d+)*\s*\]", "", flat(text))      # only [E3]. "E20 petrol" is a product
     text = LEAD.sub("", text)
     return text[:1].upper() + text[1:]
@@ -338,14 +466,14 @@ class ResearchAgent:
 
     def __init__(self, desk, prompts, interpret, choose):
         self.desk, self.prompts, self.interpret, self.choose = desk, prompts, interpret, choose
-        self.sources, self.others, self.how, self.whole, self.searched, self.rejected = [], [], {}, [], [], []
+        self.sources, self.others, self.how, self.whole, self.searched, self.rejected, self.section = [], [], {}, [], [], [], None
         self.graph = self.build()
 
     def build(self):
         from langgraph.graph import END, START, StateGraph
         g = StateGraph(State)
         for name in ("understand", "search", "write", "look_further", "check", "repair", "finish"):
-            g.add_node(name, getattr(self, name))
+            g.add_node(name, watch.node(name, getattr(self, name)))
         g.add_edge(START, "understand")
         to = lambda *names: {n: n for n in names}
         g.add_conditional_edges("understand", lambda s: "finish" if s.get("handoff") or s.get("message") else "search", to("search", "finish"))
@@ -385,7 +513,33 @@ class ResearchAgent:
         chosen += [(x, i) for x, i in self.how.get("also") or () if (x, i) not in chosen]      # the page that says who holds the post
         chosen += [(x, i) for x, i in self.later_mentions(words) + self.newer_word(words) if (x, i) not in chosen]
         self.searched = list(self.sources)
+        chosen += [c for c in self.whole_section(s["question"]) if c not in chosen]
         return dict(evidence=self.numbered(chosen), trace=["read_whole" if whole else "search"])
+
+    def whole_section(self, question):
+        """The section of a long report that the question names. Also of a report that is not open, if the open PDF does not speak about it at all."""
+        if self.how.get("pages"):
+            return []
+        for x in self.sources + ([] if self.how.get("named") else self.others):
+            here = any(x is y for y in self.sources)
+            best = x.heading(question)
+            if best and (here or not any(best[1] & y.pairs() for y in self.sources)):
+                self.section = dict(source=x, pieces=x.until_next_heading(best[0])[:12 if best[2][0].isdigit() else 8], title=best[2], twins=[i for t in best[3] for i in x.until_next_heading(t)])
+                if not here:
+                    self.searched.append(x)
+                return [(x, i) for i in self.section["pieces"]]
+        return []
+
+    def in_section(self, evidence):
+        """The ids of the passages that belong to that section."""
+        return [e["id"] for e in evidence if self.section and e["source"] is self.section["source"] and e["piece"] in self.section["pieces"]]
+
+    def fits_section(self, claims, evidence):
+        """Does a claim rest on that section, or on its twin? A report prints a note once for the standalone and once for the consolidated accounts."""
+        if not self.section:
+            return True
+        right = {e["id"] for e in evidence if e["source"] is self.section["source"] and e["piece"] in self.section["pieces"] + self.section["twins"]}
+        return any(i in right for c in claims for i in c["citations"])
 
     def later_mentions(self, words):
         """Asked about Q1? The Q2 call may correct the Q1 figure. If it talks about the same topic in Q1, read that too. Free."""
@@ -426,13 +580,20 @@ class ResearchAgent:
             prompt += LATEST if WHEN.search(s["question"]) else OPEN.replace("{open}", self.sources[0].label) if FIGURE.search(s["question"]) else ""
         if self.whole and all(any(x is w for w in self.whole) for x in docs):
             prompt += ALL.replace("{s}", "s" if len(docs) > 1 else "")
+        named = self.in_section(s["evidence"])
+        if named:
+            prompt += SECTION.replace("{ids}", ", ".join(named)).replace("{document}", self.section["source"].label).replace("{title}", self.section["title"])
         payload = dict(passages=[dict(id=e["id"], document=e["source"].label, **(dict(date=e["source"].day.isoformat()) if e["source"].day and len(docs) > 1 else {}), page=e["source"].pieces[e["piece"]]["metadata"].get("page"), text=e["source"].text(e["piece"])) for e in s["evidence"]], question=s["question"])
         if not payload["passages"]:
             return dict(draft=dict(claims=[], missing=[s["question"]], look_for=[], figures=[]), waiting=[], trace=["write"])
         raw = self.desk.ask(prompt, payload, "answer_generation", lambda d: isinstance(d.get("claims"), list), effort=ask_model.EFFORT)
         draft = self.tidy(raw, s["evidence"])
         missed = self.newer_unused(s["question"], s["evidence"], draft["claims"])
-        if draft["claims"] and missed:               # the rule in the prompt is not always followed, so code looks and asks once more
+        if named and draft["claims"] and not self.fits_section(draft["claims"], s["evidence"]):      # true sentences from the wrong place: not an answer
+            raw = self.desk.ask(prompt + UNUSED.replace("{ids}", ", ".join(named)), payload, "answer_generation", lambda d: isinstance(d.get("claims"), list), effort=ask_model.EFFORT)
+            again = self.tidy(raw, s["evidence"])
+            draft = again if self.fits_section(again["claims"], s["evidence"]) and again["claims"] else draft
+        elif draft["claims"] and missed:               # the rule in the prompt is not always followed, so code looks and asks once more
             raw = self.desk.ask(prompt + MISSED.replace("{ids}", ", ".join(e["id"] for e in missed)), payload, "answer_generation", lambda d: isinstance(d.get("claims"), list), effort=ask_model.EFFORT)
             again = self.tidy(raw, s["evidence"])
             draft = again if again["claims"] else draft
@@ -470,7 +631,7 @@ class ResearchAgent:
             if e and size and size[0] in text_tools.numbers(quote) and len(quote) > 8 and squash(quote) in squash(e["source"].pieces[e["piece"]]["text"]):
                 figures.append(dict(what=flat(f.get("what")), period=flat(f.get("period")).upper(), value=flat(f.get("value")), amount=size, quote=quote, id=e["id"]))
         n = self.how.get("count")
-        return dict(claims=claims[:n or 8], missing=[m for m in texts("missing") if not META.search(m)][:4], look_for=texts("look_for")[:2], figures=figures[:10])
+        return dict(claims=claims[:n or 8], missing=[m for m in texts("missing") if not META.search(m)][:4], look_for=texts("look_for")[:2], figures=figures[:10], left_out=[x for x in texts("left_out") if not META.search(x)][:4])
 
     def after_write(self, s):
         if (s["draft"]["missing"] or not s["draft"]["claims"]) and not s.get("looked_further") and self.can_look_further():
