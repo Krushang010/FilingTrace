@@ -27,7 +27,7 @@ OUTCOMES = {"answered": "Answered", "partial": "Answered in part", "not_found": 
 ROUTES = {"numbers": "Number engine", "langgraph": "Research agent", "summary": "Summary agent", "message": "Fixed message", "none": "Nobody, it broke"}
 SIGNALS = {"broken": "App: a step broke", "fallback": "Research: broke, the older agent answered", "reading": "Reading: a scan could not be used", "search": "Search: first search was not enough", "checker": "Checker: threw a sentence out", "partial": "Answer: only a part was found",
            "slow": "Speed: over 30 seconds", "expensive": "Cost: over 5 cents"}
-STEPS = {"read_pdf": "Open the PDFs", "understand": "Understand", "search": "Search", "look_further": "Search again", "write": "Write", "check": "Check", "repair": "Repair", "finish": "Finish", "numbers": "Number engine", "summary": "Summary agent"}
+STEPS = {"read_pdf": "Open the PDFs", "understand": "Understand", "search": "Search", "qdrant": "Order by meaning: Qdrant", "numpy": "Order by meaning: NumPy", "look_further": "Search again", "write": "Write", "check": "Check", "repair": "Repair", "finish": "Finish", "numbers": "Number engine", "summary": "Summary agent"}
 
 
 def rows(folder):

@@ -3,22 +3,25 @@
     understand -> search -> write -> look further? -> write -> check -> repair? -> check -> finish
 
 understand    A clear question goes straight on. Only an unclear one ("why did it fall?") costs a planner call.
-search        In every chosen PDF, by meaning (embeddings) and by words (BM25), joined with RRF. A passage that is cut in
+search        In every chosen PDF, by meaning (embeddings in Qdrant) and by words (BM25), joined with RRF. A passage that is cut in
               the middle is completed, and every mention of the question's rare words is read.
 write         One answer. If two PDFs give different numbers for the same quarter, it must say so.
 look further  Once, only if something is missing: a short PDF is read whole and the other PDFs of the chat are searched.
 check         The app's two audits, side by side: does each citation support its claim, and do they prove it together?
 repair        Once. What still cannot be proven is left out, and the reader is told.
 """
+import logging
 import operator
 import re
 from datetime import date
 from concurrent.futures import ThreadPoolExecutor
 from itertools import combinations
-from types import SimpleNamespace
 from typing import Annotated, TypedDict
 
+from research import vector_search
 from shared import ask_model, text_tools, watch
+
+LOG = logging.getLogger(__name__)
 
 WHOLE = 100_000                                      # characters. A call has about 40,000, so reading all of it costs about 1 cent
 ROLE = {"MGMT": "MANAGEMENT", "ANALYST": "ANALYST", "HOST": "MODERATOR"}
@@ -188,7 +191,8 @@ class Source:
             here = [i for i, p in enumerate(self.pieces) if p["metadata"].get("page") == t["page"]]
             self.where.append({i for i in here if any(m and m in solid[i] for m in marks)})
             self.opens.append(next((i for i in here if marks[0] and marks[0] in solid[i]), None))
-        self.service = self.joined = self.two = None
+        self.service = self.index = self.joined = self.two = None
+        self.broke, self.used = "", None
 
     def has(self, i, word):
         return any(w.startswith(word) for w in self.words[i])
@@ -198,20 +202,62 @@ class Source:
         limit = max(3, min(8, len(self.pieces) // 6))
         return [w for w in words if 0 < sum(self.has(i, w) for i in range(len(self.pieces))) <= limit]
 
+    def open_search(self, desk):
+        """The order by meaning comes from Qdrant. If its folder cannot be used, NumPy takes over, and the answer and the record say so."""
+        texts, unpaid = lambda some: desk.embed(some, "session_document_retrieval"), []
+
+        def embed(some):
+            try:
+                return texts(some)
+            except Exception as error:               # no calls left, no connection: that is not the fault of Qdrant
+                unpaid.append(error)
+                raise
+        if vector_search.ENGINE == "qdrant" and not self.broke:
+            try:
+                self.index = desk.index(self.package, self.pieces, embed)
+                return vector_search.HybridSearch(self.pieces, self.index)
+            except Exception as error:
+                if unpaid:
+                    raise
+                self.trouble(error)
+        return vector_search.with_numpy(self.pieces, texts)
+
+    def trouble(self, error):
+        self.broke = type(error).__name__
+        LOG.warning("Qdrant could not be used for one PDF (%s). NumPy answers instead.", self.broke)
+        self.close()
+
+    def close(self):
+        """After each question: another part of the app, or deleting the chat, needs the folder."""
+        if self.index is not None:
+            self.used = dict(pieces=len(self.pieces), added=self.index.added, reused=self.index.reused, searches=self.index.searches, ms=round(self.index.seconds * 1000, 1))
+            self.index.close()
+        self.service = self.index = None
+
     def rank(self, desk, phrases, basis=None):
         """The app's own hybrid search for every phrase, joined with RRF. Best piece first."""
-        import numpy as np
-        from app.retrieval.service import RetrievalService
         if self.service is None:
-            vectors = np.array(desk.embed([p["text"] for p in self.pieces], "session_document_retrieval"))
-            vectors.setflags(write=False)
-            self.service = RetrievalService(SimpleNamespace(corpus=self.pieces, vectors=vectors, index_by_id={p["chunk_id"]: i for i, p in enumerate(self.pieces)}))
+            self.service = self.open_search(desk)
+        asked = desk.embed(list(phrases), "retrieval")
+        try:
+            return self.ranked(phrases, asked, basis)
+        except Exception as error:
+            if self.index is None:
+                raise
+            self.trouble(error)
+            self.service = self.open_search(desk)
+            return self.ranked(phrases, asked, basis)
+
+    def ranked(self, phrases, asked, basis):
+        import numpy as np
         scope, score, number = dict(company=self.company, document_types=set(), accounting_basis=basis, explicit_source=None), {}, {p["chunk_id"]: i for i, p in enumerate(self.pieces)}
-        for phrase, v in zip(phrases, desk.embed(list(phrases), "retrieval")):
-            v = v / np.linalg.norm(v)
-            for n, p in enumerate(self.service.retrieve(phrase, v.astype("float32"), scope, k=20), 1):
-                i = number[p["chunk_id"]]
-                score[i] = score.get(i, 0) + 1 / (60 + n)
+        with watch.step("qdrant" if self.index is not None else "numpy", "retriever") as facts:
+            for phrase, v in zip(phrases, asked):
+                v = v / np.linalg.norm(v)
+                for n, p in enumerate(self.service.retrieve(phrase, v.astype("float32"), scope, k=20), 1):
+                    i = number[p["chunk_id"]]
+                    score[i] = score.get(i, 0) + 1 / (60 + n)
+            facts.update(pieces=len(self.pieces), searches=len(phrases), ranked=len(score))
         return sorted(score, key=score.get, reverse=True)
 
     def rest_of(self, i, words):

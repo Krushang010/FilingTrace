@@ -54,7 +54,11 @@ def real(root, chats, calls):
             api, gate, port, parts = build(root, chats, client)
         from start.connect import connect        # here, because it needs the app folder of the project
         connection = connect(parts, root)
+        from research import vector_search
         from shared import watch
+        if (settings(root).get("VECTOR_SEARCH") or "").strip().lower() == "numpy":      # the way back
+            vector_search.ENGINE = "numpy"
+        print("Search by meaning:", "Qdrant" if vector_search.ENGINE == "qdrant" else "NumPy (VECTOR_SEARCH=numpy in .env)")
         tracing = watch.switch_on(settings(root))
         server, thread = serve(api, port)
         if calls:

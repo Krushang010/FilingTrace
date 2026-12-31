@@ -17,6 +17,7 @@ from figures import number_engine as engine
 from figures.number_answers import Cites
 from reading import pdf_reader
 from research import research_graph as rg
+from research import vector_search
 from research.planner import AS_TABLE, choose, interpret, same_source
 from shared import checks, live, text_tools, watch
 from shared.budget import NeedCalls, PER_QUESTION, calls_left, patient
@@ -39,6 +40,7 @@ class Desk:
         self.provider, self.settings = self.app._provider_factory(), self.app.resources.settings
         self.transport = RequestRetryProvider(self.provider, wait=self.app._retry_wait)
         self.cached = CachedEmbeddingService(self.transport, self.settings, research._cache(chat))
+        self.root, self.chat = research.root, chat
         self.cached.batch_size = EMBED                # the API takes far more than 64 pieces at once: 10 calls become 3
 
     def embed(self, texts, stage):
@@ -48,6 +50,10 @@ class Desk:
         if new > EMBED and left < batches + 6:          # a long PDF is prepared for search once. Say so before anything is spent
             raise NeedCalls(f"This PDF is long. Preparing it for search takes {batches} small calls once (about 1 cent), and {left} calls are approved.")
         return self.cached.embed(texts, stage=stage)
+
+    def index(self, package, pieces, embed):
+        """The Qdrant index of one PDF of this chat."""
+        return vector_search.QdrantIndex(self.root, self.chat, package, self.cached.cache.configuration(), pieces, embed)
 
     def embedded(self, pieces):
         """Is this PDF ready to be searched, or small enough to be prepared with one cheap call?"""
@@ -227,7 +233,11 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
         return sources, others, dict(how, broad=how["broad"] or bool(found.get("broad")), also=found.get("also"))
     worker = rg.ResearchAgent(desk, research.app.resources.prompts, lambda asked: interpret(asked, plan.get("history") or (), chat, books, company, pkg, snapshot, desk, frame, found), pick)
     try:
-        state = worker.run(AS_TABLE.sub("", question))
+        try:
+            state = worker.run(AS_TABLE.sub("", question))
+        finally:
+            for x in books:                          # also after an error: the older agent and "Delete chat" need the folder
+                x.close()
     except NeedCalls:
         raise
     except Exception as error:
@@ -248,7 +258,8 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
         return r
     found["handoff"], plan["question"] = state.get("handoff"), state.get("question") or question
     about = dict(engine="research_graph_v1", trace=state["trace"], resolved_question=state.get("question"), planner_error=found.get("planner_error"), pieces=len(state.get("evidence") or []),
-                 read_whole=[x.label for x in worker.whole], searched=list(dict.fromkeys(x.label for x in worker.searched)), left_out=len(state["flagged"]), rejected=worker.rejected[:8])
+                 read_whole=[x.label for x in worker.whole], searched=list(dict.fromkeys(x.label for x in worker.searched)), left_out=len(state["flagged"]), rejected=worker.rejected[:8],
+                 vector_search=[dict(x.used or {}, document=x.label, engine="numpy" if x.broke or not x.used else "qdrant", error=x.broke) for x in books if x.used or x.broke])
     if state.get("message") or state.get("handoff"):
         r = core.cited_response(snapshot, question, [], [])
         r.update(desk.account(), final_action="clarification_response", answered_by="langgraph", message=state.get("message") or "", integration_diagnostics=about, **(dict(outcome="outside") if found.get("outside") else {}))
@@ -272,6 +283,9 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
     for g in gaps:
         for side in g["sides"]:
             side["id"] = mark(side["id"])
+    broke = [x.label for x in books if x.broke]
+    if broke:
+        dates.append(f"The search database (Qdrant) could not be used for {' and '.join(broke)}. The older search (NumPy) was used instead.")
     missing = state["draft"]["missing"] + (["One point is left out because I could not prove it."] if state["flagged"] and claims else [])
     r = core.cited_response(snapshot, question, cites.evidence, claims, missing, verification="synthesis_claims_verified")
     extra = [e for e in cites.evidence if e["evidence_id"] not in {x["evidence_id"] for x in r["evidence"]}] if claims else []

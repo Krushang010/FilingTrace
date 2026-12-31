@@ -19,11 +19,11 @@ Every change gets a line here before it is built. Status: **Approved**, **Waitin
 | 31 Dec 2026 | Unknown basis (consolidated or standalone) = "Not assessed" | Approved, built | same |
 | 31 Dec 2026 | Management: counts only, no grade | Approved, built | same |
 | 31 Dec 2026 | Result words Strong / Mixed / Weak | Words approved. **Rules deferred by Krushang**, so no grade is shown | section 1 |
-| 31 Dec 2026 | Bring Qdrant back | Design accepted in principle. **Building and the 1-cent test wait for his yes** | section 2 |
+| 31 Dec 2026 | Bring Qdrant back, and the test for about 1 cent | Approved, built. **Accepted only after the test on his PC** | `evaluation/qdrant_test.py`, section 2 |
 | 31 Dec 2026 | Milvus test | Deferred until after deployment and resume | |
 | 30 Dec 2026 | Online: Streamlit test, then S3, then AWS only if needed | Approved. Deploying waits | |
 | 30 Dec 2026 | Tailscale | Refused | |
-| Dec 2026 | Search agent stopped using Qdrant | **Made by Claude without asking.** To be reversed | section 2 |
+| Dec 2026 | Search agent stopped using Qdrant | **Made by Claude without asking.** Reversed on 31 December, waiting for the test | section 2 |
 | Dec 2026 | Scanned tables read as pictures, number engine, code router, new LangGraph agent, heading search, summaries for more documents | Not confirmed | locked and repair runs; summaries have no old against new test |
 
 ## 1. Deferred: rules for the result rating
@@ -52,7 +52,7 @@ Every change gets a line here before it is built. Status: **Approved**, **Waitin
 - Weak point: +3% and +60% growth both count as improved. So the figures always stand next to the word.
 - Example, Subros Q2 FY27: revenue +36.3%, profit +9.6%, margin -2.4 points = **Mixed**, once the margin is proven on the same consolidated basis. Until then Not assessed.
 
-## 2. Accepted in principle, not started: Qdrant
+## 2. Built, waiting for the test on real vectors: Qdrant
 
 **What changes**
 
@@ -68,22 +68,28 @@ The existing class `app/storage/session_vector_store_v2.py` is used. One index f
 | At home | a folder next to the chat, free |
 | Online | Qdrant Cloud, decided in the online phase |
 
-**Good to know:** in its folder mode Qdrant also compares every vector, like NumPy, and is slower: about 46 ms against 0.3 ms for 1,000 pieces with made-up vectors. The folder can be open in one program at a time.
+**How it is built** (`Application/research/vector_search.py`)
+- `QdrantIndex` opens the index of one PDF, adds only what is missing, asks Qdrant for the 20 nearest pieces, and is closed after each question.
+- `HybridSearch` joins this order with BM25 by the same RRF as before. It holds no vectors, so NumPy cannot answer in its place.
+- The record of each question and the dashboard name the engine: `qdrant` or `numpy`.
+
+**Good to know:** in its folder mode Qdrant also compares every vector, like NumPy. It is a little slower. There is no HNSW index in this mode: that comes with a Qdrant server or Qdrant Cloud. The folder can be open in one program at a time.
 
 **Recovery**
-1. Vectors are also kept in the saved embeddings file of each chat. Qdrant can be filled again from it without paying.
-2. If Qdrant cannot be opened, the app says so in the record and under the answer. It does not switch silently.
-3. Way back: the Git commit before the change.
+1. Vectors are also kept in the saved embeddings of each chat. Qdrant is filled again from there without paying.
+2. If Qdrant cannot be used, NumPy answers. The record says so, and so does a note under the answer. It does not switch silently.
+3. Way back: `VECTOR_SEARCH=numpy` in `.env` and a new start, or the Git commit before the change.
 
 **Tests before it is accepted**
 
 | Test | Passes when | Cost |
 |---|---|---|
-| 82 search questions, real documents, Qdrant against NumPy | same pieces for every question; every difference is explained; Recall@10 stays 87.8% | about 1 cent, needs approval |
+| 82 search questions, real documents, Qdrant against NumPy | exactly the 82 known questions; NumPy as on 28 December (80.5%, 87.8%, 20.5%, 0.595, 0.645); Qdrant not below it in any of the five; every difference is a proven tie. **If the agent would read other pieces, a person decides**, also after a tie | at most 1 cent: missing embeddings are counted before the first call, and no call is sent that could pass it |
+| Rules of the older search | wrong page limits, vectors and k are refused as before (`evaluation/qdrant_rules_test.py`) | 0 |
 | Real use | the record of each question names Qdrant as the engine | 0 |
 | Restart | same results, 0 new embeddings | 0 |
 | New PDF added | only its pieces are added | 0 |
-| Chat deleted | its vectors are gone | 0 |
+| Chat deleted (one PDF alone cannot be deleted in the app) | its vectors are gone | 0 |
 | Company and chat kept apart | no piece of another company, PDF or chat | 0 |
 | Speed and memory | measured on the long annual report, before and after | 0 |
 | All free regression tests | no answer changes without a reason | 0 |

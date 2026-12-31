@@ -46,7 +46,7 @@ def orders(source, desk, question):
     phrase = " ".join(engine.tidy(THIS_ONE.sub(" ", per_call_question(question)[1].replace("in this call", " "))).split()) or question      # as in planner.interpret
     both = source.rank(desk, [phrase, *filing_words(question)])
     v = np.asarray(desk.embed([phrase], "retrieval")[0], dtype="float32")
-    word, meaning = source.service._bm25.get_scores(financial_tokenize(phrase)), source.service._vectors @ (v / np.linalg.norm(v))
+    word, meaning = source.service._bm25.get_scores(financial_tokenize(phrase)), np.asarray(desk.embed([p["text"] for p in source.pieces], "session_document_retrieval")) @ (v / np.linalg.norm(v))
     read = source.pick(both, rg.topic(" ".join([question, *filing_words(question)])), 10, question)
     return dict(words=[int(i) for i in np.argsort(-word, kind="stable")], meaning=[int(i) for i in np.argsort(-meaning, kind="stable")], both=both), read
 
@@ -67,6 +67,8 @@ def measure(questions, app):
                    top={name: order[:10] for name, order in ranked.items()}, read=read, scores={name: {k: metrics.search_scores(order, needs, k) for k in DEPTHS} for name, order in ranked.items()})
         row["agent"] = dict(recall=sum(bool(n & set(read)) for n in needs) / len(needs), complete=float(all(n & set(read) for n in needs)), pieces=len(read))
         rows.append(row)
+    for source, _ in books.values():
+        source.close()
     return rows
 
 
