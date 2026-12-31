@@ -50,7 +50,7 @@ def numbers_of(b, passages, quarter):
     """The verified figures of one PDF: from its saved summary, plus total revenue as spoken in the call. (figures, period, name)"""
     if passages is not None:
         metrics = list((b or {}).get("metrics") or [])
-        metrics = [dict(m) for m in metrics + call_summary.spoken_revenue(passages, engine.label(quarter), metrics)]
+        metrics = [dict(m) for m in text_tools.settled(metrics + call_summary.spoken_revenue(passages, engine.label(quarter), metrics))]
         for m in metrics:                # a second growth rate next to the same figure must never stay hidden
             m["rates"] = [] if m.get("calculated") or m.get("unit") == "%" else engine.other_rates(m["metric"], m["value"], m.get("yoy_pct"), m.get("prior"), passages, m["pages"])
         return metrics
@@ -58,7 +58,7 @@ def numbers_of(b, passages, quarter):
         return []
     if b.get("kind") == "annual_report":
         return annual_report.statement_metrics(b)
-    return scanned_results.add_eps(b) if b.get("kind") == "results" else b.get("metrics") and "net_sales" in {m["metric"] for m in b["metrics"]} and b["metrics"] or document_summary.table_metrics(b.get("tables") or [])
+    return scanned_results.add_eps(b) if b.get("kind") == "results" else b.get("metrics") and "net_sales" in {m["metric"] for m in b["metrics"]} and text_tools.settled(b["metrics"]) or document_summary.table_metrics(b.get("tables") or [])
 
 
 def fair_calls(briefs, known):
@@ -78,12 +78,14 @@ def fair_calls(briefs, known):
                 old = next((e[2] for e in proof if m["metric"] == "ebitda" and e[0] == f["basis"] and e[1] == (f["period"][0], f["period"][1] - 1)), None)
                 old = old or next((x["prior"] for s in sheets for x in scanned_results.add_eps(s) if (x["metric"], engine.period(x["period"]), x["basis"]) == (m["metric"], f["period"], f["basis"])), None)
                 said = text_tools.growth(m)
-                if old and said is not None and abs((m["value"] / old - 1) * 100 - said) >= .05:
+                if old and said is None and m.get("priors"):      # the call gives two figures for last year, the results PDF settles it
+                    m["fair"], found = dict(prior=old, note=f"Like for like ({f['basis']}, from the results PDF): against {old:,.2f}."), True
+                elif old and said is not None and abs((m["value"] / old - 1) * 100 - said) >= .05:
                     m["fair"], found = dict(prior=old, note=f"Like for like ({f['basis']}, from the results PDF): against {old:,.2f}. In the call it is {said:+.1f}%, because last year's {m['prior']:,.2f} is on another basis." if m.get("prior") else f"Like for like ({f['basis']}, from the results PDF): against {old:,.2f}. The call says {said:+.1f}%."), True
             elif f["conflict"]:
                 m["fair"] = dict(note=f["conflict"] + ".")
         if found:                                # the quality label must use the fair growth too
-            copy = [dict(m, prior=(m.get("fair") or {}).get("prior") or m.get("prior"), yoy_pct=None if (m.get("fair") or {}).get("prior") else m.get("yoy_pct")) for m in b["metrics"] if not m.get("calculated")]
+            copy = [dict(m, prior=(m.get("fair") or {}).get("prior") or m.get("prior"), yoy_pct=None if (m.get("fair") or {}).get("prior") else m.get("yoy_pct"), priors=None if (m.get("fair") or {}).get("prior") else m.get("priors")) for m in b["metrics"] if not m.get("calculated")]
             call_summary.add_margins(copy)
             for m in b["metrics"]:
                 new = next((x for x in copy if m.get("calculated") and (x["metric"], x["period"], x["basis"]) == (m["metric"], m["period"], m["basis"])), None)
@@ -91,7 +93,7 @@ def fair_calls(briefs, known):
                     m["fair"] = dict(gap=text_tools.growth(new))
             label = call_summary.result_quality(copy, b["quarter"])
             if label["label"] != "Not assessed":
-                b["result"] = dict(label, why=label["why"] + ". Profit and EBITDA are compared on the same basis, from the results PDF")
+                b["result"] = dict(label, why=label["why"].rstrip(". ") + ". Profit and EBITDA are compared on the same basis, from the results PDF")
 
 
 def explain(facts, ebitda=()):
@@ -134,12 +136,12 @@ def swapped_headings(snapshot, m):
 def number_answer(research, store, chat, pkg, question, snapshot, asked, more=None):
     """Exact figures from every PDF of this company in the chat. Free when the PDFs were summarised before.
     more: summaries made a moment ago, not yet part of the chat. Then no call is ever paid here."""
-    from app.report_dialogue_final import company_key
     saved, snapshots = store.load(chat), {pkg: snapshot}
     documents = [d for d in saved["documents"] if d.get("research_ready") is True and d.get("package_sha256")]
     company = snapshot["document"].get("company")
-    calls, known = calls_here(research, chat, documents, snapshots, company), {**saved_summaries(saved["history"]), **(more or {})}
+    calls, known = calls_here(research, chat, documents, snapshots, company, pkg), {**saved_summaries(saved["history"]), **(more or {})}
     cites, facts = Cites(), []
+    ours = lambda p: bool(snapshots.get(p)) and (p == pkg or same_company(snapshots[p]["document"].get("company"), company))
 
     def add(p, metrics, quarter, source):
         start = len(facts)
@@ -173,7 +175,7 @@ def number_answer(research, store, chat, pkg, question, snapshot, asked, more=No
             add(p, numbers_of(b, passages, quarter), quarter, f"{engine.label(quarter)} call")
             if b is None and more is None:
                 unread[p] = quarter
-        elif b and snapshots.get(p) and company_key(snapshots[p]["document"].get("company")) == company_key(company):
+        elif b and ours(p):
             kind = "results PDF" if b.get("kind") == "results" else KINDS.get(snapshots[p]["document"].get("document_type"), "document")
             ebitda += [(e["basis"], engine.period(e["period"]), e["with"], e["without"], ebitda_proof(cites, snapshots[p], b, e["basis"])) for e in b.get("ebitda") or []]
             if b.get("ebitda"):                      # does the company print its EBITDA in the same PDF, and with or without other income?
@@ -189,7 +191,7 @@ def number_answer(research, store, chat, pkg, question, snapshot, asked, more=No
             code_read(p, engine.period(b.get("period")), f"{b.get('period') or ''} {kind}".strip())
         else:
             unseen = True
-            if snapshots.get(p) and company_key(snapshots[p]["document"].get("company")) == company_key(company):
+            if ours(p):
                 code_read(p, None, KINDS.get(snapshots[p]["document"].get("document_type"), "document"))
     own = engine.period((known.get(pkg) or {}).get("period") or "") if pkg not in calls else calls[pkg][0]
     active = own if own and own[0][0] == "Q" else None
@@ -282,13 +284,13 @@ def moved_numbers(b, kind, pkg, snapshot):
     if not when:
         return None
     cites, facts = Cites(), []
-    for m in b.get("metrics") or document_summary.table_metrics(b.get("tables") or []):
+    for m in text_tools.settled(b.get("metrics") or document_summary.table_metrics(b.get("tables") or [])):
         p = engine.period(m.get("period"))
         ids = cites.find(snapshot, m["pages"], m["value"], m.get("line")) if p and not m.get("calculated") else []
         if ids:
             old = cites.find(snapshot, m["pages"], m["prior"], m.get("line")) if m.get("prior") is not None else []
             facts.append(dict(metric=m["metric"], basis=m["basis"], period=p, value=m["value"], unit=m.get("unit") or "", prior=m["prior"] if old else None, prior_ids=old, stated=m.get("yoy_pct"), source="", quarter=when, ids=ids,
-                              special=engine.own_name(m["metric"], m["value"], next(e["text"] for e in cites.evidence if e["evidence_id"] == ids[0])), conflict=""))
+                              special=engine.own_name(m["metric"], m["value"], next(e["text"] for e in cites.evidence if e["evidence_id"] == ids[0])), conflict=(m.get("conflict") or "") if m.get("priors") else ""))
     out = engine.answer(dict(metrics=list(engine.KEY), basis=None, growth=False, headline=True, other_name="", periods=[when], prev=False, last_year=False, each=None), facts, when, [when])
     rows = [r for r in (out or {}).get("table", {}).get("rows", []) if r["change"] is not None]
     if not rows:
@@ -320,7 +322,8 @@ def all_numbers(to=None):
                 cites, kind = Cites(), KINDS.get(snap["document"].get("document_type"), "document")
                 if (known.get(p) or {}).get("kind") == "results":
                     kind = "results PDF"
-                ebitda.setdefault(snap["document"].get("company"), []).extend((e["basis"], engine.period(e["period"]), e["with"], e["without"], []) for e in (known.get(p) or {}).get("ebitda") or [])
+                company = snap["document"].get("company") or f"Unknown ({d.get('name') or p[:8]})"      # a missing name is never put together with another PDF
+                ebitda.setdefault(company, []).extend((e["basis"], engine.period(e["period"]), e["with"], e["without"], []) for e in (known.get(p) or {}).get("ebitda") or [])
                 for m in numbers_of(known.get(p), passages, quarter):
                     key = (snap["document"].get("source_sha256"), m["metric"], m["period"], m["basis"], round(m["value"], 4))
                     if key in seen or m.get("calculated"):
@@ -328,7 +331,7 @@ def all_numbers(to=None):
                     seen.add(key)
                     ids = cites.find(snap, m["pages"], m.get("seen", m["value"]), m.get("line"))
                     text = next((e["text"] for e in cites.evidence if ids and e["evidence_id"] == ids[0]), "")
-                    rows.append(dict(company=snap["document"].get("company"), document=f"{engine.label(quarter)} call" if quarter else kind, file=d.get("name") or snap["document"].get("source"), period=m["period"], metric=engine.NAMES.get(m["metric"], m["metric"]),
+                    rows.append(dict(company=company, document=f"{engine.label(quarter)} call" if quarter else kind, file=d.get("name") or snap["document"].get("source"), period=m["period"], metric=engine.NAMES.get(m["metric"], m["metric"]),
                                      qualifier=engine.own_name(m["metric"], m["value"], text) if text else "", basis="not stated" if m["basis"] == "unspecified" else m["basis"], value=round(m["value"], 4), unit=m.get("unit") or "", last_year="" if m.get("prior") is None else m["prior"],
                                      growth_said_by_company="" if m.get("yoy_pct") is None else m["yoy_pct"], page=" ".join(map(str, m["pages"])), printed_on_that_page="NO, so it is not used" if not ids else "no, calculated from rows printed on this page" if "seen" in m else "yes", conflict=m.get("conflict") or "", rates=[(a, b) for a, b in m.get("rates") or []], sheet=kind == "results PDF"))
             except Exception as error:

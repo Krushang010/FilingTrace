@@ -20,6 +20,7 @@ from reading import pdf_reader, scanned_results
 from shared import text_tools
 from shared.budget import Calls
 from shared.chat_pdfs import saved_summaries
+from shared.text_tools import same_company
 from summaries import call_summary, make_summary
 
 LOG = logging.getLogger(__name__)
@@ -95,6 +96,14 @@ def answer(research, store, chat, pkg, question, snapshot, mode, only=None):
         snapshots.setdefault(p, None)
         snap = snapshots[p] = snapshots[p] or research.evidence.load(chat, p)
         files.append((p, authorized_pdf(research, chat, snap)))
+
+    def owner(p):
+        """The company of a PDF as the app itself knows it. The model can write the name shorter, so its spelling never decides."""
+        try:
+            snapshots[p] = snapshots.get(p) or research.evidence.load(chat, p)
+            return snapshots[p]["document"].get("company")
+        except Exception:
+            return None                              # nobody's: it is then never mixed with another PDF
     quarter = {}
     if mode == "compare":
         calls = []
@@ -103,11 +112,10 @@ def answer(research, store, chat, pkg, question, snapshot, mode, only=None):
                 d = pdf_reader.read_doc(raw, names[p])
                 if d["kind"] == "call":
                     quarter[p] = pdf_reader.read_call(raw)["quarter"]
-                    calls.append((p, raw, d["company"]))
+                    calls.append((p, raw))
             except ValueError:
                 LOG.info("A document in this chat could not be read as a call")
-        mine = next((c for p, _, c in calls if p == pkg), calls[-1][2] if calls else None)
-        files = [(p, raw) for p, raw, c in calls if c == mine]
+        files = [(p, raw) for p, raw in calls if p == pkg or same_company(owner(p), owner(pkg))]
         if len(files) > 2:
             chosen = which_calls(question, {p: engine.period(quarter[p]) for p, _ in files}, pkg, store.load(chat)["history"])
             files = [f for f in files if f[0] in chosen]
@@ -138,7 +146,7 @@ def answer(research, store, chat, pkg, question, snapshot, mode, only=None):
                     shutil.copy2(f, cache / f.name)
     try:
         result = make_summary.analyse_upload([(label[p], raw) for p, raw in files], "compare the quarters" if mode == "compare" else "",
-                                      call=calls, max_calls=max(needed + 2, 8), cache=cache, each=mode == "several")
+                                      call=calls, max_calls=max(needed + 2, 8), cache=cache, each=mode == "several", one_company=mode == "compare")
     finally:
         if cache != keep:                              # finished parts replace the old ones, everything else stays
             for f in cache.glob("*.json"):
@@ -149,19 +157,26 @@ def answer(research, store, chat, pkg, question, snapshot, mode, only=None):
         if item["kind"] == "call" and len(owners) > 1:
             owners = [p for p in owners if (quarter.get(p) or pdf_reader.read_call(dict(files)[p])["quarter"]) == item["data"]["latest"]["quarter"]]
         item["package"] = owners[0] if owners else None
-    fresh = [x["data"]["latest"] for x in result["results"] if x["kind"] == "call" and x["data"]["latest"].get("new")]
+        if item["package"] and item["kind"] != "error":
+            for b in [item["data"]["latest"]] if item["kind"] == "call" else [item["data"]]:
+                if owner(item["package"]) and not same_company(b["company"], owner(item["package"])):
+                    b["company"] = owner(item["package"])
+    fresh = [x for x in result["results"] if x["kind"] == "call" and x["data"]["latest"].get("new")]
     if fresh:                                # was it already discussed in another call of this chat? Free, done by code
         older = []
         for p in names:
             try:
                 snapshots[p] = snapshots.get(p) or research.evidence.load(chat, p)
                 if snapshots[p]["document"].get("document_type") in (None, "earnings_transcript"):
-                    older.append(pdf_reader.read_call(authorized_pdf(research, chat, snapshots[p])))
+                    older.append(dict(pdf_reader.read_call(authorized_pdf(research, chat, snapshots[p])), owner=owner(p)))
             except Exception:                # a presentation or a scan is simply not a call
                 LOG.info("Not read as an earlier call")
-        for b in fresh:
-            call_summary.mark_earlier(b, [(o["quarter"], o["passages"]) for o in older if text_tools.squash(b["company"])[:8] in text_tools.squash(" ".join(x["text"] for x in list(o["passages"].values())[:3]))])
-    fair_calls([x["data"]["latest"] for x in result["results"] if x["kind"] == "call"], {**saved_summaries(store.load(chat)["history"]), **{x["package"]: x["data"] for x in result["results"] if x["kind"] == "results"}})
+        for x in fresh:
+            call_summary.mark_earlier(x["data"]["latest"], [(o["quarter"], o["passages"]) for o in older if same_company(o["owner"], owner(x["package"]))])
+    known = {**saved_summaries(store.load(chat)["history"]), **{x["package"]: x["data"] for x in result["results"] if x["kind"] == "results"}}
+    for x in result["results"]:
+        if x["kind"] == "call":
+            fair_calls([x["data"]["latest"]], {p: dict(b, company=x["data"]["latest"]["company"]) for p, b in known.items() if b.get("kind") == "results" and same_company(owner(p), owner(x["package"]))})
     usage = calls.account()
     good = [x for x in result["results"] if x["kind"] != "error"]
     if not good:

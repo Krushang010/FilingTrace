@@ -10,7 +10,7 @@ from reading.annual_report import exact_basis, full_statements, leftovers
 from reading.pdf_text import as_text, cell_value
 from reading.scanned_results import read_pictures
 from shared.checks import Checker, second_opinion
-from shared.text_tools import HISTORY, KINDS, MONEY, listed, period_index, plain, signed, squash
+from shared.text_tools import HISTORY, KINDS, MONEY, listed, period_index, plain, settled, signed, squash
 from summaries.call_summary import add_margins, new_claim, new_things, result_quality
 from summaries.prompts import DOC_RULES, FOCUS
 
@@ -249,8 +249,13 @@ def table_metrics(tables):
                 if p and v[i]:
                     j = next((j for j, q in enumerate(when) if q == p - 4 and t["columns"][j][:1] == t["columns"][i][:1]), None)
                     m = dict(metric=name, basis=t["basis"], period=t["columns"][i], value=v[i] * size, unit="INR billion" if kind == "INR billion" else "INR crore", prior=None if j is None or not v[j] else v[j] * size, yoy_pct=None, src=r["src"], pages=r["pages"])
-                    if not any((x["metric"], x["period"], x["basis"]) == (name, m["period"], m["basis"]) for x in out):
+                    first = next((x for x in out if (x["metric"], x["period"], x["basis"]) == (name, m["period"], m["basis"])), None)
+                    if not first:
                         out.append(m)
+                    elif first["value"] == m["value"] and m["prior"] is not None:      # another table repeats it: does it give the same figure for last year?
+                        given = {x for x in (*first.get("priors", ()), first["prior"], m["prior"]) if x is not None}
+                        first.update(priors=sorted(given), conflict="Last year's figure is given as " + " and ".join(f"{x:g}" for x in sorted(given)) + ", so no growth is shown") if len(given) > 1 else first.update(prior=m["prior"])
+    out = settled(out)
     add_margins(out)
     return out
 

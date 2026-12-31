@@ -9,7 +9,7 @@ import re
 from reading.pdf_reader import read_call
 from reading.pdf_text import as_text
 from shared.checks import Checker, number_passages, second_opinion, tidy_metrics
-from shared.text_tools import AREAS, CORE, MONEY, NEW, SENTIMENT, STAGE, growth, listed, number, numbers, period_index, plain, squash
+from shared.text_tools import AREAS, CORE, MONEY, NEW, SENTIMENT, STAGE, growth, listed, number, numbers, period_index, plain, settled, squash
 from summaries.prompts import RESULTS
 
 # ---- Rating rules. Change these numbers to change what the labels mean. ----
@@ -229,18 +229,19 @@ def merge_same(metrics):
                 first["prior"] = m.get("prior")
             elif m.get("prior") not in (None, first["prior"]):
                 first["priors"] = sorted({*first.get("priors", [first["prior"]]), m["prior"]})
-    for m in out.values():
-        rates = m.pop("rates")
+    done = settled(out.values())
+    for m in done:
+        rates, torn = m.pop("rates"), bool(m.get("priors")) and m["prior"] is None
         real = growth(m) if m["unit"] != "%" and m.get("prior") and m["prior"] > 0 else None
         clash = rates and m["unit"] != "%" and (max(rates) - min(rates) >= .5 or real is not None and any(abs(r - real) >= .5 for r in rates))
         m["conflict"] = ""
         if clash:
-            m["conflict"] = "The document says " + " and ".join(f"{r:g}%" for r in rates) + (f", its own figures give {real:.1f}%" if real is not None else ", so it is not used for the rating")
+            m["conflict"] = "The document says " + " and ".join(f"{r:g}%" for r in (sorted(rates) if torn else rates)) + (f", its own figures give {real:.1f}%" if real is not None else ", so it is not used for the rating")
             if real is None:
                 m["yoy_pct"] = None
-        if m.get("priors"):
-            m["conflict"] = (m["conflict"] + ". " if m["conflict"] else "") + "Last year's figure is given as " + " and ".join(f"{p:g}" for p in m["priors"])
-    return list(out.values())
+        if torn:
+            m["conflict"] = (m["conflict"] + ". " if m["conflict"] else "") + "Last year's figure is given as " + " and ".join(f"{p:g}" for p in m["priors"]) + ", so no growth is shown"
+    return done
 
 
 def add_margins(metrics):
@@ -271,30 +272,103 @@ def spoken_ebitda(passages):
     return None
 
 
+RATING_APPROVED = False                                # the owner has not approved the limits above. Until then: figures, no grade
+UNKNOWN_BASIS = "The document does not say if this is consolidated or standalone, so it is not rated."
+WAITING = "Shown without a rating: the rules for Strong, Mixed and Weak are not approved yet."
+
+
+def quarter_growth(metrics, basis, quarter):
+    """metric -> its growth in this quarter on this basis. Two different values, or no figure of last year: no growth."""
+    rows = {}
+    for m in settled(metrics):
+        if m["basis"] == basis and m["period"][:1].upper() == "Q" and period_index(m["period"]) == period_index(quarter):
+            rows.setdefault(m["metric"], []).append(m)
+    out = {}
+    for k, v in rows.items():
+        g = [x for x in map(growth, v) if x is not None]
+        if g and len({x["value"] for x in v}) == 1 and max(g) - min(g) < .05 and not any(x.get("priors") and x["prior"] is None for x in v):
+            out[k] = min(g)
+    return out
+
+
+def two_ways(metrics, basis, quarter, names):
+    """Says it when a growth is missing because the document gives last year's figure in two ways."""
+    m = next((m for k in names for m in metrics if m["metric"] == k and m["basis"] == basis and m["period"][:1].upper() == "Q" and period_index(m["period"]) == period_index(quarter)
+              and m.get("priors") and m["prior"] is None), None)
+    return "" if not m else f"Last year's {CORE[m['metric']][0].lower() + CORE[m['metric']][1:]} is given as " + " and ".join(f"{p:g}" for p in m["priors"]) + ", so its growth is not shown."
+
+
+def own_names(why, metrics, quarter):
+    """A saved line is shown only as far as the saved figures of the same quarter and basis carry it. Older ones wrote "profit" also when it was EBITDA, "Revenue" for
+    total income, and a growth although last year's figure was given in two ways. A figure without a match is left out. For the screen only."""
+    basis = re.search(r"\((consolidated|standalone|unspecified)\)", why)
+    if metrics is None or not re.match(r"(?:Revenue|Total income|Profit|EBITDA)\b[^.]*? [+-]\d", why, re.I):
+        return why
+    mine = [m for m in settled(metrics) if basis and m["basis"] == basis[1] and period_index(m["period"]) == period_index(quarter)]
+    fair = [dict(m, prior=m["fair"]["prior"], yoy_pct=None, priors=None) for m in metrics if (m.get("fair") or {}).get("prior")]      # against last year on the same basis, from the results PDF
+    gaps = {m["metric"]: m["fair"]["gap"] for m in mine if m["period"][:1].upper() == "Q" and "gap" in (m.get("fair") or {})}
+    known = [gaps, quarter_growth(fair, basis[1], quarter), quarter_growth(metrics, basis[1], quarter)] if basis else []
+    keys = {"revenue": ("revenue", "total_income"), "total income": ("total_income",), "profit": ("pat", "pbt"), "profit after tax": ("pat",), "profit before tax": ("pbt",), "ebitda": ("ebitda",), "ebitda margin": ("ebitda_margin",)}
+
+    def proven(part):
+        m = re.fullmatch(r"(.+?) ([+-][\d.]+)(%| pp)", part)
+        choices = keys.get(m[1].lower()) if m else None
+        if not choices:
+            return part
+        if choices[0].startswith("ebitda") and not any(x["metric"] == choices[0] for x in mine if x["period"][:1].upper() == "Q"):
+            return part                              # only said in the call as a percent: it was checked there, and its name was always right
+        found = next((k for k in choices for g in known if k in g and f"{g[k]:+.1f}" == m[2]), None)
+        return "" if not found else (CORE[found] if found.startswith("ebitda") else CORE[found][0].lower() + CORE[found][1:]) + f" {m[2]}{m[3]}"
+
+    def longer(m):
+        same = [x for x in mine if x["metric"] == "ebitda_margin" and x["period"][:1].upper() != "Q"]
+        return m[0] if not same or any(x is not None and f"{x:+.1f}" == m[1] for x in map(growth, same)) else ""
+    parts, end = re.match(r"(.*?)( vs last year.*|$)", why, re.S).groups()
+    out, tail = [proven(p) for p in parts.split(", ")], re.sub(r"\.? (?:H[12]|Full-year) EBITDA margin ([+-][\d.]+) pp, shown only, not counted for the quarter", longer, end)
+    text = ", ".join(p for p in out if p)
+    text = text[:1].upper() + text[1:]
+    if all(out) and tail == end:
+        return text + end
+    return (text + tail.rstrip(". ") + ". " if text else "") + "A saved figure is left out here, because the saved figures do not prove it."
+
+
+def shown_result(result, metrics=None, quarter=None):
+    """What the screen may say about a saved result. Older summaries still hold a grade from rules that nobody approved. The saved copy is not changed."""
+    result = result or dict(label="Not assessed", why="")
+    why = str(result.get("why") or "").replace(". The quarter's EBITDA is not given, so it is not called Strong", "")
+    why = own_names(why, metrics, quarter)
+    if "(unspecified)" in why:
+        return dict(label="Not assessed", why=why.replace(" (unspecified)", "").rstrip(". ") + ". " + UNKNOWN_BASIS)
+    if result.get("label") in ("Strong", "Average", "Mixed", "Weak") and not RATING_APPROVED:
+        return dict(label="Not rated", why=(why.rstrip(". ") + ". " if why else "") + WAITING)
+    return dict(result, why=why)
+
+
 def result_quality(metrics, quarter, ebitda_said=None):
-    best = None
+    """The figures of the quarter against last year. The grade is worked out only from a known basis, and shown only when its rules are approved."""
+    return shown_result(graded(metrics, quarter, ebitda_said))
+
+
+def graded(metrics, quarter, ebitda_said=None):
+    metrics, best = settled(metrics), None
     for basis in ("consolidated", "standalone", "unspecified"):
-        rows = {}
-        for m in metrics:
-            if m["basis"] == basis and m["period"][:1].upper() == "Q" and period_index(m["period"]) == period_index(quarter):
-                rows.setdefault(m["metric"], []).append(m)
-        g = {k: growth(v[0]) for k, v in rows.items() if len({x["value"] for x in v}) == 1}   # two values = do not judge
-        g = {k: v for k, v in g.items() if v is not None}
+        g = quarter_growth(metrics, basis, quarter)
         if best is None or len(g) > len(best[1]):
             best = (basis, g)
     basis, g = best
-    revenue = g.get("revenue", g.get("total_income"))
-    profit = g.get("pat", g.get("pbt", g.get("ebitda")))
+    sales = next((k for k in ("revenue", "total_income") if k in g), None)      # each figure keeps its own name: EBITDA is never shown as profit
+    earned = next((k for k in ("pat", "pbt") if k in g), None)
+    revenue, profit = g.get(sales), g.get(earned)
     if revenue is None or profit is None:
-        known = [f"{n} {x:+.1f}%" for n, x in (("Revenue", revenue), ("Profit", g.get("pat", g.get("pbt"))), ("EBITDA", g.get("ebitda"))) if x is not None]
-        return dict(label="Not assessed", why=(", ".join(known) + f" vs last year ({basis}). " if known else "") + ("Total revenue growth was not found." if revenue is None else "Profit growth was not found."))
+        known = [f"{n} {x:+.1f}%" for n, x in ((CORE.get(sales), revenue), (CORE.get(earned), profit), ("EBITDA", g.get("ebitda"))) if x is not None]
+        return dict(label="Not assessed", why=(", ".join(known) + f" vs last year ({basis}). " if known else "") + (two_ways(metrics, basis, quarter, ("revenue",) if revenue is None else ("pat", "pbt")) or ("Total revenue growth was not found." if revenue is None else "Profit after tax or before tax was not found.")))
     margin, ebitda, span = g.get("ebitda_margin"), g.get("ebitda", ebitda_said), ""
     own = margin
     if margin is None:                               # no quarterly EBITDA amount was given: use the half year or full year that ends with this quarter
         longer = [m for m in metrics if m["metric"] == "ebitda_margin" and m["basis"] == basis and m["period"][:1].upper() != "Q" and period_index(m["period"]) == period_index(quarter) and growth(m) is not None]
         if longer:
             margin, span = growth(longer[0]), longer[0]["period"].split()[0] + " " if longer[0]["period"][:1].upper() == "H" else "full-year "
-    why = f"Revenue {revenue:+.1f}%, profit {profit:+.1f}%" + (f", EBITDA {ebitda:+.1f}%" if ebitda is not None and own is None else "") + (f", EBITDA margin {own:+.1f} pp" if own is not None else "") + f" vs last year ({basis})"
+    why = f"{CORE[sales]} {revenue:+.1f}%, {CORE[earned][0].lower() + CORE[earned][1:]} {profit:+.1f}%" + (f", EBITDA {ebitda:+.1f}%" if ebitda is not None and own is None else "") + (f", EBITDA margin {own:+.1f} pp" if own is not None else "") + f" vs last year ({basis})"
     if own is None and margin is not None:
         why += f". {span.strip().capitalize() if span.startswith('full') else span.strip()} EBITDA margin {margin:+.1f} pp, shown only, not counted for the quarter"
     if ebitda is None and own is None and revenue >= STRONG["revenue"] and profit >= STRONG["profit"]:
@@ -304,5 +378,5 @@ def result_quality(metrics, quarter, ebitda_said=None):
     elif revenue >= STRONG["revenue"] and min(profit, ebitda if ebitda is not None else profit) >= STRONG["profit"] and (ebitda is not None or own is not None) and (own is None or own >= STRONG["margin_pp"]):
         label = "Strong"
     else:
-        label = "Average"
+        label = "Mixed"
     return dict(label=label, why=why)

@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 
 from reading.pdf_reader import read_call
+from summaries.promises import counts
 
 COMPANY, QUARTER, NEEDS = "tata power", "Q2 FY27", {"Q1 FY27", "Q2 FY27"}
 # seconds and dollars of your last runs with the older LangGraph, to compare
@@ -145,7 +146,7 @@ def report(r, kind):
     if kind == "promises":
         t = d.get("track") or {}
         rows = t.get("rows") or []
-        lines = [f"{t.get('rating')}: {t.get('why')}"] + [f"- {x['status'].replace('_', ' ').upper()} | {x['made']} p. {x['made_pages'][0]} | {x['topic']}: {x['promise']} | by: {x['timeline']}" + (f" | depends on: {x['condition']}" if x.get("condition") else "") + f" | {x['outcome']}" + "".join(f" ({a} p. {b})" for a, b in x["where"][:2]) for x in rows]
+        lines = [", ".join(f"{n} {k.lower()}" for k, n in counts(rows).items() if n)] + [f"- {x['status'].replace('_', ' ').upper()} | {x['made']} p. {x['made_pages'][0]} | {x['topic']}: {x['promise']} | by: {x['timeline']}" + (f" | depends on: {x['condition']}" if x.get("condition") else "") + f" | {x['outcome']}" + "".join(f" ({a} p. {b})" for a, b in x["where"][:2]) for x in rows]
         return "CHECK" if len(rows) >= 3 and all(x["made_pages"] for x in rows) else "FAIL", "\n".join(lines), sorted({p for x in rows for p in x["made_pages"]})
     if any(t.get("gap") for t in d.get("tables") or []):
         return "FAIL", "; ".join(t["gap"] for t in d["tables"] if t.get("gap")), d.get("used") or []

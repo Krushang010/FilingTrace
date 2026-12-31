@@ -134,7 +134,7 @@ def shelf(research, chat, company, pkg, snapshot):
         try:
             snap = snapshot if p == pkg else research.evidence.load(chat, p)
             other, kind = company_key(snap["document"].get("company")), snap["document"].get("document_type")
-            if not same_company(other, mine) or not snap["chunks"]:
+            if p != pkg and not same_company(other, mine) or not snap["chunks"]:
                 continue
             call, b = None, saved_summaries(saved["history"]).get(p) or {}
             if b.get("read_texts"):              # a scan that was read from its pictures: search that, never the machine text
@@ -257,9 +257,14 @@ def ask_research(research, chat, pkg, question, plan, snapshot, frame, found):
     mark = lambda i: cites.add(at[i]["source"].pieces[at[i]["piece"]], at[i]["source"].package)
     dates = []
     for c in state["proven"]:
+        checked, before = c["claim"], len(dates)
         c = dict(c, claim=only_printed_years(c["claim"], [at[i]["source"].pieces[at[i]["piece"]] for i in c["citations"]], at[c["citations"][0]]["source"], dates))
-        c["claim"] = as_points(c["claim"], [at[i]["source"].pieces[at[i]["piece"]] for i in c["citations"]], dates)
         c["claim"] = with_month(c["claim"], [at[i]["source"] for i in c["citations"]])
+        if not unchanged(checked, c["claim"]):       # code may only touch dates here. All the rest was checked
+            LOG.warning("A code edit would have changed more than a date. The checked sentence is shown.")
+            c["claim"] = checked
+            del dates[before:]
+        unclear_percent(c["claim"], [at[i]["source"].pieces[at[i]["piece"]] for i in c["citations"]], dates)
         claims.append(dict(claim=c["claim"], citations=[mark(i) for i in c["citations"]], category="other"))
     with_period(claims, state["proven"], at)
     dates += other_way([c["claim"] for c in claims])
@@ -319,18 +324,33 @@ def with_period(claims, proven, at):
 PROFIT = re.compile(r"\b(?:EBITDA|EBIT|PBT|PAT|profits?)\b", re.I)
 
 
-def as_points(claim, pieces, notes):
-    """The call says "EBITDA rose in absolute terms, in percentage terms there is a dip of 2.38%". The amount went up, so the 2.38 can only be the
-    share of sales, the margin, and that falls in percentage points. Without this a reader thinks that the profit fell by 2.38%."""
-    text = " ".join(" ".join(p["text"].split()) for p in pieces)
+MONTH = "|".join(text_tools.MONTHS) + "|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec"
+# After a year comes the end, a mark or a small word. "In March, 2025 crore" and "In May, 2026 units" are amounts, not years. When in doubt it is an amount.
+YEAR_ENDS = (r"(?![\d,.]*\d)(?=\s*(?:$|[.,;:)\]\u2013\u2014-]|(?:and|or|but|to|in|on|at|by|for|from|with|without|as|if|when|which|while|where|until|till|after|before|during|through|because|due|subject|"
+             r"the|a|an|this|that|it|its|they|their|we|our|is|was|are|were|be|has|have|had|will|would|should|may|might|can|could|onwards?|quarter|call|results?)\b))")
 
-    def fix(m):
-        there = re.search(rf"\babsolute (?:terms?|numbers?)\b.{{0,60}}?\b(?:improve|increase|growth|grew|rise|rose|higher|up)\w*.{{0,90}}?\bpercentage terms?\b.{{0,60}}?\b(?:dip|declin|decreas|drop|fall|fell|lower|down|reduc)\w*[^.%]{{0,40}}?\b{re.escape(m['x'])} ?(?:%|per ?cent)", text, re.I)
-        if not there or not re.search(PROFIT.pattern + r"|\bmargin", claim, re.I) or not PROFIT.search(text[max(0, there.start() - 300):there.end()]):
-            return m[0]
-        notes.append(f"The PDF says \"{m['x']}%\". The amount itself went up, so this is the fall of the margin, in percentage points.")
-        return f"{m['x']} percentage points" + ("" if re.search(r"\bmargin", claim, re.I) else " as a share of sales")
-    return re.sub(r"(?P<x>\d+(?:\.\d+)?) ?(?:%|per ?cent)(?: (?:in|on) percentage (?:terms|basis))?", fix, claim)
+
+def without_dates(text):
+    """The sentence without its dates and without the day that code adds in brackets. Everything else stays, word for word."""
+    text = re.sub(r" \(said on \d{1,2} \w+ 20\d\d\)", "", text)
+    day = r"\d{1,2}(?:st|nd|rd|th)?"
+    text = re.sub(rf"\b20\d\d-\d\d-\d\d\b|\b\d{{1,2}}[/.-]\d{{1,2}}[/.-]20\d\d\b|\b(?:{day}(?: of)? )?(?:{MONTH})\b(?:\.(?= \d))?(?: {day}\b(?! ?%))?(?:,? 20\d\d\b{YEAR_ENDS})?", " ", text, flags=re.I)
+    return re.sub(r"[\s,]+(?=[.;:)]|$)|(?<!\d),(?!\d)|\s+", " ", text).split()
+
+
+def unchanged(checked, shown):
+    """Code may take out a year that is not printed, spell a date or add the day of the call. Nothing else: no figure, sign, currency, unit or name."""
+    return without_dates(checked) == without_dates(shown)
+
+
+def unclear_percent(claim, pieces, notes):
+    """The call says "EBITDA rose in absolute terms, in percentage terms there is a dip of 2.38%". That can be a percent, or percentage points of the
+    margin, and the PDF does not say which. The checked sentence stays as it is. The reader gets a note. Code never turns one into the other."""
+    text = " ".join(" ".join(p["text"].split()) for p in pieces)
+    for x in dict.fromkeys(re.findall(r"(\d+(?:\.\d+)?) ?(?:%|per ?cent(?!age))", claim)):
+        there = re.search(rf"\babsolute (?:terms?|numbers?)\b.{{0,60}}?\b(?:improve|increase|growth|grew|rise|rose|higher|up)\w*.{{0,90}}?\bpercentage terms?\b.{{0,60}}?\b(?:dip|declin|decreas|drop|fall|fell|lower|down|reduc)\w*[^.%]{{0,40}}?\b{re.escape(x)} ?(?:%|per ?cent)", text, re.I)
+        if there and re.search(PROFIT.pattern + r"|\bmargin", claim, re.I) and PROFIT.search(text[max(0, there.start() - 300):there.end()]):
+            notes.append(f"About the {x}%: the PDF says that the amount went up and that it fell \"in percentage terms\". It does not say if this is a percent or percentage points of the margin. Please compare the two margins.")
 
 
 def other_way(claims):
@@ -382,12 +402,15 @@ def only_printed_years(claim, pieces, source, notes):
         short = m["month"][:3]
         if re.search(rf"\b{short}[a-z]*\b\W+(?:\d{{1,2}}(?:st|nd|rd|th)?\W+)?{m['year']}\b", printed, re.I):      # a year in the page header proves nothing
             return m[0]
+        if re.search(rf"(?<!\d)(?<!\d[.,]){m['year'][0]}[,\s'\u2019]{{0,2}}{m['year'][1:]}(?:\.\d+)?(?!\d|,\d)", printed):      # it can be an amount, so it is never taken out
+            notes.append(f"\"{' '.join(m[0].split()).rstrip(', ')}\": the PDF prints {m['year']}, but not as the year of this date. Please check the page.")
+            return m[0]
         month, year = next(n for n, x in enumerate(text_tools.MONTHS, 1) if x.startswith(short.lower())), int(m["year"])
         sure = said and year == said.year + (month < said.month)
         notes.append(f"Management did not say the year for {m['date']}. " + (f"The call was in {text_tools.MONTHS[said.month - 1].capitalize()} {said.year}, so {year} is meant." if sure else "I left it out."))
         return m["date"]
     claim = re.sub(r"\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d\d)\b|\b(20\d\d)-(\d\d)-(\d\d)\b", spelled, claim)
-    return re.sub(rf"(?P<date>(?:\b\d{{1,2}}(?:st|nd|rd|th)? (?:of )?)?\b(?P<month>{'|'.join(text_tools.MONTHS)}|jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec)\b\.?(?: \d{{1,2}}(?:st|nd|rd|th)?\b)?),? (?P<year>20\d\d)\b,?", fix, claim, flags=re.I)
+    return re.sub(rf"(?P<date>(?:\b\d{{1,2}}(?:st|nd|rd|th)? (?:of )?)?\b(?P<month>{MONTH})\b\.?(?: \d{{1,2}}(?:st|nd|rd|th)?\b)?),? (?P<year>20\d\d)\b{YEAR_ENDS},?", fix, claim, flags=re.I)
 
 
 def nothing(state, worker, books):

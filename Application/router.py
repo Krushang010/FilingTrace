@@ -14,7 +14,7 @@ from research.planner import same_source
 from research.research_answers import ask_research
 from shared import live, watch
 from shared.budget import NeedCalls
-from shared.chat_pdfs import KINDS, NAMED, named_pdf, new_ones
+from shared.chat_pdfs import KINDS, NAMED, named_pdf, new_ones, not_used
 from summaries.company_report import company_view, whats_new
 from summaries.summary_answers import AGAIN, answer
 
@@ -118,6 +118,10 @@ def answered(research, store, chat, pkg, question, plan, view, snapshot, kind):
     except NeedCalls as error:
         r = core.cited_response(snapshot, question, [], [])
         r.update(final_action="execution_failed", verification_status="not_completed", failure_code="NeedApprovedCalls", message=f"{error} Type 60 in the black window of the app and press Enter, then ask again.")
+    if r.get("final_action") != "execution_failed":
+        left = not_used(research, chat, store.load(chat)["documents"], pkg, snapshot["document"].get("company"))
+        if left:                                     # never leave a PDF out silently
+            r["number_notes"] = [*(r.get("number_notes") or []), *left]
     return ending(r, f"this {kind}")
 
 

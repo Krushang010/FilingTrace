@@ -13,10 +13,11 @@ from shared.checks import second_opinion
 from shared.text_tools import AREAS, CORE, MONTHS, month_end, number, numbers, period_index, plain, spoken_date, squash
 from summaries.prompts import TRACK
 
-MIN_PROMISES = 3                                       # settled promises needed for a rating
 SHOW = dict(achieved="Achieved", partly="Partly done", missed="Missed", delayed="Delayed", lowered="Target cut",
             on_track="On track, says management", at_risk="At risk", reaffirmed="Repeated, no result yet", not_due="Not due yet", silent="Deadline passed, no word", no_update="No update", open="Discussed, not settled")
-POINTS = dict(achieved=1, partly=.5, missed=0, delayed=0, lowered=0)
+SETTLED = ("achieved", "partly", "missed", "delayed", "lowered")
+GROUPS = {"Achieved": ("achieved",), "Partly done": ("partly",), "Missed or cut": ("missed", "lowered"), "Delayed": ("delayed",),
+          "Deadline passed, no word": ("silent",), "Pending": ("on_track", "at_risk", "reaffirmed", "not_due", "no_update", "open")}
 STEP_MISSED = re.compile(r"\b(?:miss(?:ed|ing)|behind (?:plan|schedule|target)|fell short|fallen short|shortfall|slipped)\b", re.I)
 RESULT = re.compile(r"\b(?:spent|added|commissioned|completed|achieved|installed|signed|grew|grown|reached|delivered|executed|incurred|invested|received|collected)\b[^.;]{0,80}?\d|\d[^.;]{0,60}?\b(?:spent|added|commissioned|completed|achieved|installed|signed|delivered|executed|incurred|invested)\b", re.I)
 NOT_YET = re.compile(r"\b(?:not|never|no|yet to|without|expect\w*|will|would|plan\w*|target\w*|aim\w*|hope\w*|intend\w*|likely|to be|should|may|might|could|going to|scheduled)\b", re.I)
@@ -157,7 +158,7 @@ def track_record(model, calls, briefs):
     promises = [dict(x, made=b["quarter"]) for b in briefs[:-1] for x in b["commitments"]]
     now = period_index(briefs[-1]["quarter"])
     if not promises:
-        return dict(rating="Not rated", why="No checkable promises were found in the earlier calls.", rows=[], areas=[])
+        return dict(rows=[])
     later = {f"{c['quarter']}:{i}": dict(p, quarter=c["quarter"]) for c in calls[1:] for i, p in c["passages"].items()}
     first = calls[0]["quarter"]
     everything = {**{f"{first}:{i}": dict(p, quarter=first) for i, p in calls[0]["passages"].items()}, **later}
@@ -174,7 +175,7 @@ def track_record(model, calls, briefs):
     rows, claims = [], []
     for n, x in enumerate(promises, 1):
         a = answers[n]
-        status = a.get("status") if a.get("status") in {*POINTS, "on_track", "open", "no_update", "not_a_promise"} else "no_update"
+        status = a.get("status") if a.get("status") in {*SETTLED, "on_track", "open", "no_update", "not_a_promise"} else "no_update"
         if status == "not_a_promise":
             continue
         src = [s for s in a.get("src") or [] if s in later and period_index(later[s]["quarter"]) > period_index(x["made"])] if isinstance(a.get("src"), list) else []
@@ -217,18 +218,15 @@ def track_record(model, calls, briefs):
             seen.add(key)
             unique.append(r)
     unique = one_promise(unique)
-    settled = [r for r in unique if r["status"] in POINTS]
-    quiet = sum(r["status"] == "silent" for r in unique)
-    quiet = f" {quiet} deadline{'s have' if quiet > 1 else ' has'} passed without a word in the later calls." if quiet else ""
-    areas = []
-    for a, name in AREAS.items():
-        mine = [r for r in settled if r["area"] == a]
-        if mine:
-            areas.append(dict(area=name, kept=sum(POINTS[r["status"]] for r in mine), total=len(mine)))
-    kept = sum(POINTS[r["status"]] for r in settled)
-    out = dict(rows=unique, areas=sorted(areas, key=lambda a: a["kept"] / a["total"]), kept=kept, total=len(settled))
-    if len(settled) < MIN_PROMISES:
-        return dict(out, rating="Not rated", why=f"Only {len(settled)} promise(s) can be judged so far. At least {MIN_PROMISES} are needed." + quiet)
-    share = kept / len(settled)
-    return dict(out, rating="Delivers" if share >= .75 else "Mixed" if share >= .4 else "Falls short",
-                why=f"Kept {kept:g} of {len(settled)} promises that can be judged." + quiet)
+    return dict(rows=unique)
+
+
+def counts(rows):
+    """How many commitments ended how. Only counts, no grade: how much a part delivery or a delay weighs is the reader's own judgement."""
+    return {name: sum(r["status"] in group for r in rows) for name, group in GROUPS.items()}
+
+
+def counted(rows):
+    """The same counts for each area, the most missed, delayed and silent ones first."""
+    out = [(name, counts([r for r in rows if r["area"] == a])) for a, name in AREAS.items() if any(r["area"] == a for r in rows)]
+    return sorted(out, key=lambda x: -(x[1]["Missed or cut"] + x[1]["Delayed"] + x[1]["Deadline passed, no word"]))

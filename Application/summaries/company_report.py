@@ -47,7 +47,7 @@ def company_view(research, store, chat, pkg, question, snapshot, task):
     full = lambda p: known.get(p) and "takeaways" in known[p]
     missing, spent, fresh, unread, older = [p for p in here if not full(p)], None, [], [], []
     if task == "new" and missing:                    # an older call that nobody has read is no news: do not pay for it, but say so
-        rank = {p: engine.order(c[0]) for p, c in calls_here(research, chat, [dict(package_sha256=p) for p in here], {pkg: snapshot}, company).items()}
+        rank = {p: engine.order(c[0]) for p, c in calls_here(research, chat, [dict(package_sha256=p) for p in here], {pkg: snapshot}, company, pkg).items()}
         older = [p for p in missing if p in rank and rank[p] < max(rank.values())]
         missing = [p for p in missing if p not in older]
         if len(here) - len(older) < 2:
@@ -66,7 +66,7 @@ def company_view(research, store, chat, pkg, question, snapshot, task):
         fresh = [x for x in (spent.get("summary_report") or {}).get("results", []) if x["kind"] != "error" and x.get("package")]
         known.update({x["package"]: x["data"]["latest"] if x["kind"] == "call" else x["data"] for x in fresh})
         unread = [p for p in missing if not full(p)]
-    for p, (when, passages, raw) in calls_here(research, chat, [dict(package_sha256=p) for p in here], {pkg: snapshot}, company).items():
+    for p, (when, passages, raw) in calls_here(research, chat, [dict(package_sha256=p) for p in here], {pkg: snapshot}, company, pkg).items():
         day = pdf_reader.call_day(passages, engine.label(when), pdf_reader.read_call(raw).get("front") or "") if when and full(p) else None
         if day:                                      # printed on page 1. Never the model's word for it, and never a guess if it is there
             known[p] = dict(known[p], call_date=day.isoformat())

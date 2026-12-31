@@ -188,14 +188,15 @@ def rehearse(root, chats, keep):
                 raise RuntimeError("files changed: " + ", ".join(sorted(k for k in set(now) | set(before) if now.get(k) != before.get(k))))
             return "all your app files are exactly as before"
         step("Your files", untouched)
+        missing = False
         try:
             paying_client(root)
             print("  OK    API key found for the real start (not used, not shown)")
         except (SystemExit, Exception) as error:
-            results.append(False)
-            print("  FAIL  API key:", str(error)[:150])
+            missing = True
+            print("  NOTE  API key:", str(error)[:150])
         passed = all(results)
-        print("\n" + ("REHEARSAL PASSED. The app can start." if passed else "REHEARSAL FAILED. Nothing of yours changed. Send this whole output to Claude."))
+        print("\n" + ("REHEARSAL PASSED. Put your API key into .env, then the app can start." if passed and missing else "REHEARSAL PASSED. The app can start." if passed else "REHEARSAL FAILED. Nothing of yours changed. Send this whole output to Claude."))
         print("Python:", sys.executable)
         if keep and good:
             input("\nThe rehearsal app is open in the browser address above. Press Enter to close it. ")

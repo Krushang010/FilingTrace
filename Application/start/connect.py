@@ -14,10 +14,13 @@ import time
 import urllib.request
 from pathlib import Path
 
+from fastapi import HTTPException, Request
+
 import router
 from figures.number_answers import all_numbers
 from research.planner import forgiving_planner, planner_globals
 from shared import live, watch
+from shared.budget import calls_left
 
 SCREEN = Path(__file__).resolve().parent.parent / "screen.py"
 
@@ -98,7 +101,17 @@ def connect(parts, project):
         def thumb(id: str, good: bool, why: str = ""):
             watch.rate(id, good, why)
             return dict(saved=True)
-        api.router.routes.insert(0, api.router.routes.pop())      # before the older app, which takes every other address
+        @api.get("/owner/calls")
+        @api.post("/owner/calls")
+        def calls(request: Request, number: int = 0):
+            """How many paid calls are left. With a number: allow that many."""
+            if request.headers.get("x-filingtrace") != "owner":      # another website open in the browser cannot send this
+                raise HTTPException(403, "Only the app itself may do this.")
+            if request.method == "POST":
+                allow_calls(min(max(number, 1), 60))
+            return dict(left=calls_left(q.research.app))
+        own = api.router.routes[-3:]
+        api.router.routes[:] = own + api.router.routes[:-3]      # before the older app, which takes every other address
 
         def open_again():
             if connection["screen"] is not None and connection["screen"].poll() is None:      # only a screen this tool started

@@ -11,7 +11,7 @@ from pathlib import Path
 from reading.pdf_reader import read_call, read_doc
 from reading.pdf_text import as_text, clean_title
 from shared.ask_model import CACHE, Model, openai_call
-from shared.text_tools import KINDS, period_index, squash
+from shared.text_tools import KINDS, period_index, same_company
 from summaries.call_summary import check_brief
 from summaries.document_summary import analyse_doc
 from summaries.promises import track_record
@@ -22,7 +22,7 @@ def wants_comparison(question):
                           r"fail(?:ed)? to|last quarter|previous quarter|rat(?:e|ing) (?:the |of )?management)", question, re.I))
 
 
-def analyse(files, compare=False, quarters=None, call=openai_call, max_calls=12, cache=CACHE):
+def analyse(files, compare=False, quarters=None, call=openai_call, max_calls=12, cache=CACHE, one_company=False):
     started = time.perf_counter()
     files = [files] if isinstance(files, (str, Path, bytes)) else list(files)
     calls = sorted((read_call(f, (quarters or {}).get(f)) for f in files), key=lambda c: period_index(c["quarter"]))
@@ -44,8 +44,7 @@ def analyse(files, compare=False, quarters=None, call=openai_call, max_calls=12,
         return check_brief(model.ask(long if full else RULES + FACTS, text, ok), c, model, full)
     with ThreadPoolExecutor(4) as pool:
         briefs = list(pool.map(read, calls))
-    company = lambda b: re.sub(r"(?:limited|ltd|india)", "", squash(b["company"]))
-    if len({company(b) for b in briefs}) > 1:
+    if not one_company and any(not same_company(b["company"], briefs[-1]["company"]) for b in briefs[:-1]):
         raise ValueError("These calls are from different companies: " + ", ".join(b["company"] for b in briefs))
     track = track_record(model, calls, briefs) if compare else None
     history = [dict(quarter=b["quarter"], result=b["result"]["label"], sentiment=(b["sentiment"] or {}).get("label", "Not assessed")) for b in reversed(briefs)]
@@ -63,10 +62,12 @@ def load(f):
     return path.name, path.read_bytes()
 
 
-def analyse_upload(files, question="", quarters=None, call=openai_call, max_calls=12, cache=CACHE, each=False):
+def analyse_upload(files, question="", quarters=None, call=openai_call, max_calls=12, cache=CACHE, each=False, one_company=False):
     """each=True: every call gets its own full summary, newest first. Otherwise calls of one company become one result.
+    one_company=True: the app has already made sure that all files are of one company.
     One file or many, any mix. Every document gets its own summary; only earnings calls are ever compared."""
     started, notes, docs, results = time.perf_counter(), [], [], []
+    owner = lambda d: "one" if one_company else d["company"] or d["name"]      # a call without a company name is never put together with another one
     for f in [files] if isinstance(files, (str, Path, tuple)) else list(files):
         name, data = load(f)
         if any(d["data"] == data for d in docs):
@@ -76,7 +77,7 @@ def analyse_upload(files, question="", quarters=None, call=openai_call, max_call
             d = read_doc(data, name)
             if d["kind"] == "call":
                 d["quarter"] = read_call(data, (quarters or {}).get(name))["quarter"]
-                twin = next((x for x in docs if x["kind"] == "call" and (x["company"], x["quarter"]) == (d["company"], d["quarter"])), None)
+                twin = next((x for x in docs if x["kind"] == "call" and (owner(x), x["quarter"]) == (owner(d), d["quarter"])), None)
                 if twin:
                     notes.append(f"{name} is the same quarter ({d['quarter']}) as {twin['name']}, so only the first one was used.")
                     continue
@@ -89,7 +90,7 @@ def analyse_upload(files, question="", quarters=None, call=openai_call, max_call
     calls, jobs = {}, []
     for d in docs:
         if d["kind"] == "call":
-            calls.setdefault(d["company"], []).append(d)
+            calls.setdefault(owner(d), []).append(d)
         else:
             jobs.append([d])
     compare = wants_comparison(question)
@@ -102,7 +103,7 @@ def analyse_upload(files, question="", quarters=None, call=openai_call, max_call
         d, model = group[0], Model(call, max_calls, cache)
         try:
             if d["kind"] == "call":
-                r = analyse([x["data"] for x in group], compare=compare and len(group) > 1, quarters={x["data"]: x["quarter"] for x in group}, call=call, max_calls=max_calls, cache=cache)
+                r = analyse([x["data"] for x in group], compare=compare and len(group) > 1, quarters={x["data"]: x["quarter"] for x in group}, call=call, max_calls=max_calls, cache=cache, one_company=one_company)
                 return dict(kind="call", title=f"Earnings call {r['latest']['quarter']}", files=[x["name"] for x in group], data=r, usage=r["usage"])
             b = analyse_doc(d, model)
             return dict(kind=d["kind"], title=f"{KINDS[d['kind']]} {b['period']}".strip(), files=[d["name"]], data=b, usage=model.usage)

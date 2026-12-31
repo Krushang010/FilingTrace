@@ -6,13 +6,20 @@ Out: the answer, drawn in the browser
 import hashlib
 import os
 import re
+import sys
 import threading
 import time
+import types
 from datetime import datetime
 from pathlib import PureWindowsPath
 
 import httpx
 import streamlit as st
+
+demo = sys.modules.get("demo.site")                  # only in the online demo, None in the normal app
+if not demo:
+    import away
+    away.install()                                   # before the links are used
 
 from app.frontend import render_response
 from app.report_dialogue_final import conversation_message
@@ -38,6 +45,8 @@ div:has(>.st-key-documents){position:sticky;top:0;z-index:60}
 </style>""".replace("BACKDROP", BACK), unsafe_allow_html=True)
 
 backend = BackendClient(int(os.environ.get("RAG_BACKEND_PORT", "8000")))
+if not demo:
+    away.show_page(backend.url)
 state = st.session_state
 KIND = {"earnings_transcript": "Earnings call", "investor_presentation": "Presentation", "annual_report": "Annual report",
         "quarterly_results": "Results", "rating_update": "Credit rating"}
@@ -62,7 +71,7 @@ def summaries(turn):
 
 @st.cache_data(show_spinner=False, max_entries=500)
 def quarter_inside(chat_id, package):
-    r = httpx.get(source_link(backend.url, chat_id, package), timeout=30, trust_env=False)
+    r = httpx.get(getattr(source_link, "inside", source_link)(backend.url, chat_id, package), timeout=30, trust_env=False)
     r.raise_for_status()                             # a failed read is not remembered, so the next refresh tries again
     try:
         return read_call(r.content)["quarter"]
@@ -141,8 +150,12 @@ def choose(question, docs, history, known=None):
 def show_ending(turn, r):
     """No answer is not one thing. Say which: a question back, not in the PDF, not provable, needs approval, or a fault."""
     text = turn.get("message") or r.get("message") or r.get("clarification") or "No sufficiently supported answer was found in this document."
+    if not demo and away.is_away():                  # nobody can type into the black window from there
+        text = re.sub(r"Type \d+ in the black window of the app and press Enter", "Press “Allow 30 paid calls” on the left", text)
     outcome = r.get("outcome")
-    if outcome == "not_found":
+    if demo and outcome in ("needs_approval", "technical"):
+        st.warning(demo.why_not(), icon=":material/hourglass_empty:")
+    elif outcome == "not_found":
         st.info(literal(text), icon=":material/search_off:")
     elif outcome == "not_proven":
         st.warning(literal(text), icon=":material/rule:")
@@ -354,17 +367,27 @@ def work(job, chat, files, question, known):
 
 
 def start(chat, files, question, known):
+    refused = demo.admit() if demo else None
+    if refused:
+        state.problems = [refused]
+        return
     job = dict(files=[f.name for f in files], question=question, note="Starting", problems=[], done=False, since=time.time())
     job_board()[chat] = job
     threading.Thread(target=work, args=(job, chat, files, question, known), daemon=True).start()
 
 
+def all_chats():
+    """The only place that lists chats. In the online demo a visitor gets only his own."""
+    found = backend.request("GET", "/research/chats")["chats"]
+    return demo.mine(found) if demo else found
+
+
 # ---------------------------------------------------------------- sidebar: chats
 try:
-    chats = backend.request("GET", "/research/chats")["chats"]
+    chats = all_chats()
     if state.get("chat") not in {c["chat_id"] for c in chats}:
         state.chat = chats[0]["chat_id"] if chats else backend.request("POST", "/sessions")["session_id"]
-        chats = backend.request("GET", "/research/chats")["chats"]
+        chats = all_chats()
     saved = backend.request("GET", f"/research/chats/{state.chat}")
 except UIError as error:
     st.error(f"The research backend is not answering. Keep the black window of the app open, then reconnect. ({error})")
@@ -387,11 +410,17 @@ def new_chat():
 
 facts = {c["chat_id"]: chat_facts(c["chat_id"], c["revision"]) for c in chats}
 with st.sidebar:
-    st.subheader("📊 Financial Research")
-    if st.button("New chat", icon=":material/add:", width="stretch"):
+    st.subheader("📊 FilingTrace" if demo else "📊 Financial Research")
+    if demo:
+        demo.about()
+    elif st.button("New chat", icon=":material/add:", width="stretch"):
         new_chat()
         st.rerun()
-    st.caption("Your chats")
+    if not demo:
+        away.money(backend.url)
+        if state.get("cloud"):
+            st.caption(state.cloud.replace("$", "\\$"))
+    st.caption("Sample companies" if demo else "Your chats")
     with st.container(key="chats"):
         for c in chats:
             key, fact = c["chat_id"], facts[c["chat_id"]]
@@ -402,6 +431,8 @@ with st.sidebar:
             if row[0].button(f"{literal(c['title'])}  \n:small[:gray[{literal(' · '.join(x for x in (fact['about'], when) if x))}]]", key="chat_" + key, type="secondary" if key == chat else "tertiary", width="stretch"):
                 state.chat = key
                 st.rerun()
+            if demo:
+                continue
             with row[1].popover("", icon=":material/more_vert:", type="tertiary", help="Delete this chat"):
                 st.write(f"Delete **{literal(c['title'])}** and its PDFs? This cannot be undone.")
                 if st.button("Delete", key="delete_" + key, type="primary", icon=":material/delete:"):
@@ -489,7 +520,17 @@ if job:
     with st.chat_message("assistant"):
         watch()
 
-entry = st.chat_input("Working on your last message..." if job else "Ask anything about your PDFs, or add one...", accept_file="multiple", file_type=["pdf"], max_chars=4000, key="composer_" + chat, disabled=bool(job))
+if demo and not job:
+    ideas = demo.ideas(company if documents else None, history)
+    if ideas:
+        st.caption("Questions to try")
+        for n, idea in enumerate(ideas):
+            if st.button(idea, key=f"idea_{chat}_{n}"):
+                start(chat, [], idea, known)
+                st.rerun()
+entry = st.chat_input("Working on your last message..." if job else "Ask anything about these filings..." if demo else "Ask anything about your PDFs, or add one...", accept_file=False if demo else "multiple", file_type=None if demo else ["pdf"], max_chars=500 if demo else 4000, key="composer_" + chat, disabled=bool(job))
+if isinstance(entry, str):                           # without uploads the box gives plain text
+    entry = types.SimpleNamespace(text=entry, files=[])
 if entry is not None and not job and (entry.text.strip() or entry.files):
     start(chat, list(entry.files), entry.text.strip() or None, known)
     st.rerun()

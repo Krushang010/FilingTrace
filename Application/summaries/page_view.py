@@ -8,10 +8,11 @@ from html import escape
 
 from reading.annual_report import KIND_OF, NAMES, all_inputs, input_pages, one_rule, same_ebitda
 from reading.pdf_text import cell_value, cells
-from shared.text_tools import CORE, KINDS, NEW, SPLIT, growth, period_index, plain
+from shared.text_tools import CORE, KINDS, NEW, SPLIT, growth, period_index, plain, settled
+from summaries.call_summary import UNKNOWN_BASIS, shown_result
 from summaries.company_brief import company_body, stage_name
 from summaries.document_summary import CHANGE, row_unit
-from summaries.promises import SHOW
+from summaries.promises import GROUPS, SHOW, counted, counts
 
 CSS = """
 .sa{--page:#fff;--tip:#fff6e5;--ink:#1d2733;--soft:#5c6878;--line:#e3e7ed;--wash:#f5f7fa;--good:#0b7a4b;--bad:#c0392b;--warn:#a85b00;--link:#2459b8;
@@ -32,8 +33,8 @@ font:15px/1.6 system-ui,'Segoe UI',sans-serif;color:var(--ink);background:var(--
 @media(max-width:800px){.sa .cols{grid-template-columns:minmax(0,1fr)}.sa .top{grid-template-columns:1fr 1fr}.sa .top>div:first-child{grid-column:1/-1}.sa .top>div:nth-child(2){border-left:0}.sa .top>div+div{border-top:1px solid var(--line)}}
 """
 DARK = "--page:#1e1f22;--tip:#3b3222;--ink:#e4e7eb;--soft:#a3acb8;--line:#3a3e45;--wash:#292c31;--good:#4cc38a;--bad:#ff8a7a;--warn:#f0b354;--link:#8ab4f8"
-TONE = {"Strong": "good", "Positive": "good", "Delivers": "good", "Achieved": "good", "On track, says management": "good", "Repeated, no result yet": "warn",
-        "Weak": "bad", "Negative": "bad", "Falls short": "bad", "Missed": "bad", "Target cut": "bad",
+TONE = {"Strong": "good", "Positive": "good", "Achieved": "good", "On track, says management": "good", "Repeated, no result yet": "warn",
+        "Weak": "bad", "Negative": "bad", "Missed": "bad", "Target cut": "bad",
         "Cautious": "warn", "Mixed": "warn", "Partly done": "warn", "Delayed": "warn", "At risk": "warn", "Deadline passed, no word": "warn", "Discussed, not settled": "warn"}
 
 
@@ -75,6 +76,7 @@ def call_body(r, pdf_url=None, note=""):
     b, tools = r["latest"], painter(pdf_url)
     e, pages, rich, bullets, part, table = tools
     tone = lambda s: f'<span class="{TONE.get(s, "")}">{e(s)}</span>'
+    grade = shown_result(b["result"], b["metrics"], b["quarter"])
     cg, s = b["congrats"], b["sentiment"] or dict(label="Not assessed", why="")
     out = [f"<h1>{e(b['company'])}</h1><div class='sub'>{e(b['quarter'])}{' compared with ' + e(', '.join(h['quarter'] for h in r['history'][1:])) if r.get('track') else ''}{' · ' + e(b['call_date']) if b['call_date'] else ''}</div>"]
     if note:
@@ -82,16 +84,18 @@ def call_body(r, pdf_url=None, note=""):
     news = "".join(f"<li class='{'good' if x.get('tone') == 'good' else 'bad'}'>{e(plain(x['text']))}</li>" for x in b["card"])
     out.append(f"<div class='top'><div><div class='k'>Highlights</div><ul>{news}</ul></div>"
                f"<div><div class='k'>Congrats index</div><div class='v'>{cg['count']} of {cg['analysts']}</div><div class='n'>analysts congratulated management</div></div>"
-               f"<div><div class='k'>Result quality</div><div class='v'>{tone(b['result']['label'])}</div><div class='n'>{e(b['result']['why'])}</div></div>"
+               f"<div><div class='k'>Result quality</div><div class='v'>{tone(grade['label'])}</div><div class='n'>{e(grade['why'])}</div></div>"
                f"<div><div class='k'>Management sentiment</div><div class='v'>{tone(s['label'])}</div><div class='n'>{e(s['why'])}</div></div></div>" + SPLIT)
 
     main = [part("Key takeaways", bullets(b["takeaways"]))] if b["takeaways"] else []
     main += new_section(b, tools)
     t = r.get("track")
     if t:
-        body = f"<p><b>{tone(t['rating'])}</b> · {e(t['why'])}</p>"
-        if t["areas"]:
-            body += table(["Area (weakest first)", "Promises kept"], [[e(a["area"]), f"{a['kept']:g} of {a['total']}"] for a in t["areas"]]) + "<br>"
+        body = "<p>No checkable promises were found in the earlier calls.</p>"
+        if t["rows"]:
+            total, areas, count = counts(t["rows"]), counted(t["rows"]), len(t["rows"])
+            body = f"<p><b>{count} commitment{'' if count == 1 else 's'} from the earlier calls:</b> " + ", ".join(f"{n} {e(k[:1].lower() + k[1:])}" for k, n in total.items() if n) + ". These are counts, not a rating.</p>"
+            body += table(["Area", *GROUPS], [[e(a)] + [str(n) if n else "–" for n in c.values()] for a, c in areas]) + "<br>"
         rank = {k: n for n, k in enumerate(("missed", "lowered", "delayed", "silent", "at_risk", "partly", "open", "achieved", "on_track", "reaffirmed", "not_due", "no_update"))}
         body += table(["What they said", "What happened", "Verdict"], [[
             f"<b>{e(x['topic'])}</b><br>{e(x['promise'])}<br><span class='n'>{e(x['made'])}, p. {x['made_pages'][0]} · {e(x['timeline'])}{' (until ' + e(x['by_date']) + ')' if x.get('by_date') else ''}{'<br>Depends on: ' + e(x['condition']) if x.get('condition') else ''}{''.join('<br>' + e(a) for a in x.get('again', []))}</span>",
@@ -107,7 +111,7 @@ def call_body(r, pdf_url=None, note=""):
 
     when = sorted({m["period"] for m in b["metrics"]}, key=lambda p: (p[:1].upper() != "Q", -period_index(p)))
     grid = {}
-    for m in b["metrics"]:
+    for m in settled(b["metrics"]):
         fair, g = m.get("fair") or {}, growth(m)
         if fair.get("prior") and m["unit"] != "%":
             g = (m["value"] / fair["prior"] - 1) * 100
@@ -121,7 +125,7 @@ def call_body(r, pdf_url=None, note=""):
         if fair.get("note"):
             cell += f"<br><span class='n'>{e(fair['note'])}</span>"
         if m.get("conflict"):
-            cell += f"<br><span class='n warn'>{e(m['conflict'])}</span>"
+            cell += f"<br><span class='n warn'>{e(m['conflict'].replace(', so no growth is shown', '') if fair.get('prior') else m['conflict'])}</span>"
         if m.get("calculated"):
             cell += "<br><span class='n'>calculated from EBITDA and revenue</span>"
         grid.setdefault((m["metric"], m["basis"]), {}).setdefault(m["period"], []).append(cell + pages(m))
@@ -143,7 +147,7 @@ def call_body(r, pdf_url=None, note=""):
         main.append(f"<details><summary>{len(b['said'])} more management sentences with numbers, copied from the call</summary><ul>" + "".join(f"<li><b>{e(w)}:</b> {e(t)}{pages(dict(pages=[n]))}</li>" for n, w, t in b["said"]) + "</ul></details>")
 
     side = "<div class='side'><h2>Quarter history</h2>" + table(["Quarter", "Result", "Sentiment"], [
-        [f"<span class='{'now' if n == 0 else ''}'>{e(h['quarter'])}</span>", tone(h["result"]), tone(h["sentiment"])] for n, h in enumerate(r["history"])]) + "</div>"
+        [f"<span class='{'now' if n == 0 else ''}'>{e(h['quarter'])}</span>", tone(shown_result(dict(label=h["result"], why=h.get("why")))["label"]), tone(h["sentiment"])] for n, h in enumerate(r["history"])]) + "</div>"
     out.append(f"<div class='cols'><main>{''.join(main)}</main><aside>{side}</aside></div>" if len(r["history"]) > 1 else f"<main>{''.join(main)}</main>")
     out.append("<p class='n'>Automated summary of the company's own call. It can miss or simplify details. Outlook is management's, not a forecast. Not investment advice.</p>")
     return "".join(out)
@@ -159,8 +163,9 @@ def doc_body(b, pdf_url=None, note=""):
     if note:
         out.append(f"<div class='sub warn'>{e(note)}</div>")
     tiles = [(owed(x["label"]), f"<span class='{x.get('tone') if x.get('tone') in ('good', 'bad') else ''}'>{e(x['value'])}</span>", e(x.get("note")) + pages(x)) for x in b["tiles"]]
-    if b["result"] and b["result"]["label"] != "Not assessed":
-        tiles = [("Result quality", f"<span class='{TONE.get(b['result']['label'], '')}'>{e(b['result']['label'])}</span>", e(b["result"]["why"]))] + tiles[:2]
+    grade = shown_result(b["result"], b.get("metrics") or [], b["period"]) if b["result"] else None
+    if grade and (grade["label"] != "Not assessed" or UNKNOWN_BASIS in grade["why"]):
+        tiles = [("Result quality", f"<span class='{TONE.get(grade['label'], '')}'>{e(grade['label'])}</span>", e(grade["why"]))] + tiles[:2]
     news = "".join(f"<li class='{'good' if x.get('tone') == 'good' else 'bad'}'>{e(plain(x['text']))}</li>" for x in b["card"])
     out.append(f"<div class='top'><div><div class='k'>Highlights</div><ul>{news}</ul></div>" + "".join(
         f"<div><div class='k'>{e(k)}</div><div class='v'>{v}</div><div class='n'>{n}</div></div>" for k, v, n in tiles) + "</div>" + SPLIT)
@@ -317,8 +322,8 @@ def quarter_rows(history, packages=()):
                 latest = item["data"]["latest"]
                 for h in item["data"]["history"]:
                     old = rows.get((latest["company"], h["quarter"]), {})
-                    why = latest["result"]["why"] if h["quarter"] == latest["quarter"] else old.get("why", "")
-                    rows[(latest["company"], h["quarter"])] = dict(h, why=why.replace(" vs last year", "").replace(" (unspecified)", "") if h["result"] != "Not assessed" else "")
+                    grade = shown_result(latest["result"], latest["metrics"], latest["quarter"]) if h["quarter"] == latest["quarter"] else shown_result(dict(label=h["result"], why=old.get("why", "")))
+                    rows[(latest["company"], h["quarter"])] = dict(h, result=grade["label"], why=grade["why"].replace(" vs last year", ""))
     return sorted(((c, h) for (c, _), h in rows.items()), key=lambda x: (x[0], -period_index(x[1]["quarter"])))
 
 

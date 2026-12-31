@@ -10,6 +10,8 @@ from app.research_report_backend_v2 import authorized_pdf
 
 from figures import number_engine as engine
 from reading import annual_report, pdf_reader
+from shared import text_tools
+from shared.text_tools import same_company
 
 LOG = logging.getLogger(__name__)
 KINDS = {"earnings_transcript": "call", "investor_presentation": "presentation", "annual_report": "annual report", "quarterly_results": "results PDF", "rating_update": "credit rating", "order_notice": "order notice"}
@@ -26,15 +28,30 @@ def new_ones(store, chat):
     return [d["package_sha256"] for d in saved["documents"] if d.get("research_ready") is True and d.get("package_sha256") and d["package_sha256"] not in used]
 
 
-def same_company(a, b):
-    """"Tata Power" and "The Tata Power Company Limited" are one company. "Tata Power Renewable Energy" is another one."""
-    short = lambda x: re.sub(r"[^a-z0-9]", "", re.sub(r"(?:\b(?:the|company|co|limited|ltd|india|private|pvt)\b|(?:company)?limited$|ltd$|^the(?=[a-z]{6}))", "", str(x or "").lower()))
-    a, b = short(a), short(b)
-    return not a or not b or a == b
+def not_used(research, chat, documents, pkg, company):
+    """PDFs of this chat that may be of the same company, but do not prove it: no name, or a name that differs only by "India" or "Private".
+    They are left out, and the reader is told."""
+    loose, out = lambda x: re.sub(r"india|private|pvt", "", text_tools.company_name(x)), []
+    for d in documents:
+        name = (d.get("identified_metadata") or {}).get("company") or d.get("company")
+        if d.get("package_sha256") in (None, pkg) or d.get("research_ready") is not True or same_company(name, company):
+            continue
+        try:
+            name = research.evidence.load(chat, d["package_sha256"])["document"].get("company")      # what the search itself goes by
+        except Exception:
+            continue                                 # a PDF that cannot be read is told elsewhere
+        if same_company(name, company):
+            continue
+        file = d.get("name") or "One PDF"
+        if not text_tools.company_name(name):
+            out.append(f"{file} was not used: its company name is not known.")
+        elif company and loose(name) == loose(company):
+            out.append(f"{file} was not used: it is from {name}, and I cannot be sure that this is {company}.")
+    return out if text_tools.company_name(company) or not documents[1:] else ["The company of the open PDF is not known, so only this PDF was used."]
 
 
-def calls_here(research, chat, documents, snapshots, company):
-    """Every readable earnings call of this company in the chat: package -> (quarter, passages, file). Free."""
+def calls_here(research, chat, documents, snapshots, company, opened):
+    """Every readable earnings call of this company in the chat: package -> (quarter, passages, file). Free. The opened PDF always counts."""
     from app.report_dialogue_final import company_key
     out, mine = {}, company_key(company)
     for d in documents:
@@ -42,7 +59,7 @@ def calls_here(research, chat, documents, snapshots, company):
         try:
             snapshots[p] = snapshots.get(p) or research.evidence.load(chat, p)
             other = company_key(snapshots[p]["document"].get("company"))
-            if not same_company(other, mine) or snapshots[p]["document"].get("document_type") not in (None, "earnings_transcript"):
+            if p != opened and not same_company(other, mine) or snapshots[p]["document"].get("document_type") not in (None, "earnings_transcript"):
                 continue
             raw = authorized_pdf(research, chat, snapshots[p])
             c = pdf_reader.read_call(raw)
@@ -83,7 +100,7 @@ def types_here(research, store, chat, pkg, snapshot):
             snap = snapshot if p == pkg else research.evidence.load(chat, p)
         except Exception:
             continue
-        if same_company(company_name(snap), company_name(snapshot)):
+        if p == pkg or same_company(company_name(snap), company_name(snapshot)):
             kind = "quarterly_results" if (known.get(p) or {}).get("kind") == "results" else snap["document"].get("document_type")
             out[p] = kind or (d.get("identified_metadata") or {}).get("document_type")
     return out
@@ -104,7 +121,7 @@ def named_pdf(research, store, chat, pkg, question, snapshot):
         return pkg
     when = engine.take_periods(engine.tidy(question))[1]["periods"]
     if kind == "earnings_transcript" and when:
-        have = calls_here(research, chat, [dict(package_sha256=p) for p in fits], {pkg: snapshot}, snapshot["document"].get("company"))
+        have = calls_here(research, chat, [dict(package_sha256=p) for p in fits], {pkg: snapshot}, snapshot["document"].get("company"), pkg)
         exact = [p for p, c in have.items() if any(c[0][0] == w[0] and w[1] in (None, c[0][1]) for w in when)]
         return exact[-1] if exact else pkg if pkg in fits else fits[-1]
     return pkg if pkg in fits else fits[-1]

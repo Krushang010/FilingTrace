@@ -10,6 +10,8 @@ words. So nothing is ever dropped from a question silently.
 import re
 from decimal import Decimal
 
+from shared.text_tools import one_figure
+
 NAMES = {"revenue": "Revenue", "total_income": "Total income", "gross_margin": "Gross margin", "ebitda": "EBITDA", "ebitda_margin": "EBITDA margin",
          "pbt": "Profit before tax", "pat": "Profit after tax", "pat_margin": "PAT margin", "eps": "EPS", "net_sales": "Net sales", "order_book": "Order book", "debt": "Debt", "capex": "Capex"}
 KEY = ["revenue", "ebitda", "ebitda_margin", "pbt", "pat"]
@@ -217,6 +219,14 @@ def at_page(f):
     return f" (p. {f['page']})" if f.get("page") else ""
 
 
+def two_figures(facts):
+    """"₹100 crore in the call but ₹110 crore in the presentation", or None if they all give the same figure for last year, exact or rounded."""
+    facts = sorted((x for x in facts if x["prior"] is not None), key=lambda x: (x["prior"], x["source"]))
+    if not facts or one_figure(x["prior"] for x in facts) is not None:
+        return None
+    return " but ".join(f"{show(x['prior'], x['unit'])} in the {x['source']}" for x in (facts[0], facts[-1]))
+
+
 def slip(a, b):
     """The same digits, but 10 or 100 times apart: "19.5 billion" said for a printed 195.1 billion."""
     if a["unit"] != b["unit"] or a["unit"] == "%" or not a["value"] or not b["value"]:
@@ -366,17 +376,32 @@ class Table:
         """A figure as printed or spoken: first from the PDF of that very period, else from the newest PDF that repeats it."""
         rows = [f for f in self.facts if f["metric"] == metric and f["period"] == when and f["basis"] == basis]
         rows = [f for f in rows if not f["special"]] or rows      # plain EBITDA before adjusted EBITDA
-        rows.sort(key=lambda f: (f["quarter"] is not None and order(f["quarter"])[0] == order(when)[0], bool(f.get("filed")), order(f["quarter"])[0] if f["quarter"] else 0), reverse=True)
+        rank = lambda f: (f["quarter"] is not None and order(f["quarter"])[0] == order(when)[0], bool(f.get("filed")), order(f["quarter"])[0] if f["quarter"] else 0)
+        rows.sort(key=rank, reverse=True)
         if rows:
             f = next((x for x in rows if not x.get("spoken") and slip(rows[0], x)), rows[0]) if rows[0].get("spoken") else rows[0]
             rows = [f] + [x for x in rows if x is not f]
             clash = [x for x in rows[1:] if x["unit"] == f["unit"] and x["special"] == f["special"] and not same(x["value"], f["value"])]
+            peers = [x for x in rows if rank(x) == rank(f) and x["unit"] == f["unit"] and x["special"] == f["special"] and x["prior"] is not None and same(x["value"], f["value"])]
+            two = two_figures(peers) if f["prior"] is not None else None
+            if peers and not two and f["prior"] is not None:      # the same figure, rounded in one of them: the longer one, whichever was uploaded first
+                exact_one = one_figure(x["prior"] for x in peers)
+                best = min((x for x in peers if x["prior"] == exact_one), key=lambda x: x["source"])
+                f = dict(f, prior=exact_one, prior_ids=f["prior_ids"] if f["prior"] == exact_one else best["prior_ids"])
+            if two:                                  # two PDFs of equal weight give last year in two ways: no growth, whichever was uploaded first
+                said = f"Last year's {NAMES[metric][0].lower() + NAMES[metric][1:] if metric in ('revenue', 'net_sales', 'total_income', 'pat', 'pbt') else NAMES[metric]} is {two}, so no growth is shown"
+                f = dict(f, prior=None, prior_ids=[], stated=None, conflict=". ".join(x for x in (f.get("conflict"), said) if x))
             return dict(value=f["value"], unit=f["unit"], special=f["special"], ids=list(f["ids"]), prior=f["prior"], prior_ids=list(f["prior_ids"]), stated=f["stated"], source=f["source"], how="",
                         note=f"{NAMES[metric]} for {label(when)} is {show(f['value'], f['unit'])} in the {f['source']} but {show(clash[0]['value'], clash[0]['unit'])} in the {clash[0]['source']}." if clash else f"{NAMES[metric]}, {label(when)}: {f['conflict']}." if f.get("conflict") else "")
         later = [f for f in self.facts if f["metric"] == metric and f["period"] == (when[0], when[1] + 1) and f["basis"] == basis and f["prior"] is not None]
         later = [f for f in later if not f["special"]] or later
         if later:
-            f = max(later, key=lambda f: order(f["quarter"])[0] if f["quarter"] else 0)
+            rank = lambda f: (order(f["quarter"])[0] if f["quarter"] else 0, bool(f.get("filed")))
+            peers = [x for x in later if rank(x) == max(map(rank, later))]
+            two = two_figures(peers)
+            f = min((x for x in peers if two or x["prior"] == one_figure(y["prior"] for y in peers)), key=lambda x: (x["prior"], x["source"]))
+            if two:
+                return dict(value=f["prior"], unit=f["unit"], special=f["special"], ids=list(f["prior_ids"]), prior=None, prior_ids=[], stated=None, source=f["source"], how="", torn=True, note=f"The {label(when)} figure is last year's number, and it is {two}. Please check the pages.")
             return dict(value=f["prior"], unit=f["unit"], special=f["special"], ids=list(f["prior_ids"]), prior=None, prior_ids=[], stated=None, source=f["source"], how="", note=f"The {label(when)} figure is last year's number as given in the {f['source']}.")
         return None
 
@@ -386,7 +411,7 @@ class Table:
         if f:
             if f["prior"] is None and f["stated"] is None and when[1]:
                 old = self.printed(metric, (when[0], when[1] - 1), basis)
-                if old and old["unit"] == f["unit"] and old["special"] == f["special"]:
+                if old and not old.get("torn") and old["unit"] == f["unit"] and old["special"] == f["special"]:
                     f.update(prior=old["value"], prior_ids=old["ids"])
             return f
         if metric in ("ebitda_margin", "pat_margin"):
