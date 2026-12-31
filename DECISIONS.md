@@ -7,6 +7,11 @@ Every change gets a line here before it is built. Status: **Approved**, **Waitin
 
 | Date | Decision | Status | Proof |
 |---|---|---|---|
+| 31 Dec 2026 | Qdrant is accepted after a live question: all five search steps used it. **The search is frozen**: no change without a new decision | Approved | record of the question, section 2 |
+| 31 Dec 2026 | A PDF is read as an earnings call only if it is one. A rating report that was saved as a call, or without a kind, gets its real kind in old chats too, also on the screen. The saved chat is not changed | Approved, built | `evaluation/kind_test.py` |
+| 31 Dec 2026 | Known limit, not repaired: a list that is cut between two pieces of 1,800 characters can lose its end (Subros annual report p. 80, the sensitivity analysis). The answer still says "answered" | Recorded | |
+| 31 Dec 2026 | Final test on four unseen companies, 70 questions | Design, rules and $3.00 for everything approved **for building and free tries**. **The first runner was refused**: its examiner accepted wrong answers. Corrected, waits for review. The companies are pending, and the paid run needs its own yes | `evaluation/FINAL_TEST_PLAN.md`, `evaluation/final_rules_test.py` |
+| 31 Dec 2026 | Final test: code takes only a first look, ChatGPT reads all 70 responses without seeing it, Krushang decides where they disagree. Name: AI-assisted evaluation with human adjudication | Approved, built | same |
 | 31 Dec 2026 | Code never changes a checked figure or its unit. An unclear percent gets a note | Approved, built | `evaluation/safety_test.py` |
 | 31 Dec 2026 | A missing company name matches nobody. "India" and "Private" are part of the name. PDFs left out for this reason are named under the answer | Approved, built | same |
 | 31 Dec 2026 | After the check, code may only touch dates. The rest must stay word for word: figures, signs, currency, units, names. A number after a month counts as a year only when it reads like one | Approved, built | same, cases from ChatGPT's second review |
@@ -19,11 +24,11 @@ Every change gets a line here before it is built. Status: **Approved**, **Waitin
 | 31 Dec 2026 | Unknown basis (consolidated or standalone) = "Not assessed" | Approved, built | same |
 | 31 Dec 2026 | Management: counts only, no grade | Approved, built | same |
 | 31 Dec 2026 | Result words Strong / Mixed / Weak | Words approved. **Rules deferred by Krushang**, so no grade is shown | section 1 |
-| 31 Dec 2026 | Bring Qdrant back, and the test for about 1 cent | Approved, built. **Accepted only after the test on his PC** | `evaluation/qdrant_test.py`, section 2 |
+| 31 Dec 2026 | Bring Qdrant back, and the test for about 1 cent | Approved, built, **test passed on his PC on 31 December**. Accepted by Krushang with the commit that holds this line | `evaluation/qdrant_test.py`, section 2 |
 | 31 Dec 2026 | Milvus test | Deferred until after deployment and resume | |
 | 30 Dec 2026 | Online: Streamlit test, then S3, then AWS only if needed | Approved. Deploying waits | |
 | 30 Dec 2026 | Tailscale | Refused | |
-| Dec 2026 | Search agent stopped using Qdrant | **Made by Claude without asking.** Reversed on 31 December, waiting for the test | section 2 |
+| Dec 2026 | Search agent stopped using Qdrant | **Made by Claude without asking.** Reversed on 31 December | section 2 |
 | Dec 2026 | Scanned tables read as pictures, number engine, code router, new LangGraph agent, heading search, summaries for more documents | Not confirmed | locked and repair runs; summaries have no old against new test |
 
 ## 1. Deferred: rules for the result rating
@@ -52,7 +57,7 @@ Every change gets a line here before it is built. Status: **Approved**, **Waitin
 - Weak point: +3% and +60% growth both count as improved. So the figures always stand next to the word.
 - Example, Subros Q2 FY27: revenue +36.3%, profit +9.6%, margin -2.4 points = **Mixed**, once the margin is proven on the same consolidated basis. Until then Not assessed.
 
-## 2. Built, waiting for the test on real vectors: Qdrant
+## 2. Built and tested: Qdrant, local mode
 
 **What changes**
 
@@ -79,6 +84,16 @@ The existing class `app/storage/session_vector_store_v2.py` is used. One index f
 1. Vectors are also kept in the saved embeddings of each chat. Qdrant is filled again from there without paying.
 2. If Qdrant cannot be used, NumPy answers. The record says so, and so does a note under the answer. It does not switch silently.
 3. Way back: `VECTOR_SEARCH=numpy` in `.env` and a new start, or the Git commit before the change.
+
+**Result on his PC, 31 December 2026, real embeddings, 82 questions, 6 PDFs**
+
+| | Recall@5 | Recall@10 | Precision@5 | MRR@10 | nDCG@10 | Whole search, middle | Memory, longest PDF |
+|---|---|---|---|---|---|---|---|
+| NumPy + BM25 + RRF | 80.5% | 87.8% | 20.5% | 0.595 | 0.645 | 2.43 ms | 10 MB |
+| Qdrant + BM25 + RRF | 80.5% | 87.8% | 20.5% | 0.595 | 0.645 | 4.14 ms | 15 MB |
+
+All 82 orders and all pieces the agent reads are the same. Restart, delete, isolation and the proof that Qdrant answers passed. Three embedding calls, under $0.00001.
+Opening an index took 0.15 to 4.75 s. This includes filling it for the first time. The time of a later opening on his PC was not measured alone.
 
 **Tests before it is accepted**
 

@@ -18,6 +18,26 @@ KINDS = {"earnings_transcript": "call", "investor_presentation": "presentation",
 NAMED = {"quarterly_results": "results PDF|financial results|results filing", "order_notice": "order notice|order announcement", "earnings_transcript": "transcript|earnings call|conference call|concall", "investor_presentation": "investor presentation|presentation|ppt", "annual_report": "annual report", "rating_update": "(?:credit )?rating (?:report|rationale|document|pdf)"}
 
 
+def true_kind(research, load):
+    """Loads a PDF of a chat as before, but a rating report that was saved as an earnings call, or without a kind, gets its real kind. In every old chat too:
+    the saved data is not changed, only what the app works with. All other saved kinds stay."""
+    def loaded(chat, package):
+        snap = load(chat, package)
+        saved = snap["document"].get("document_type")
+        if saved not in (None, "earnings_transcript"):
+            return snap
+        try:
+            kind = pdf_reader.TRUE_KIND.get(pdf_reader.other_kind(authorized_pdf(research, chat, snap)))
+        except Exception:                            # not readable: then nothing is known better
+            return snap
+        if not kind or saved is None and kind != "rating_update":
+            return snap
+        right = lambda x: dict(x, document_type=kind)
+        return dict(snap, document=right(snap["document"]), chunks=[dict(c, metadata=right(c["metadata"])) for c in snap["chunks"]])
+    loaded.first = load
+    return loaded
+
+
 def new_ones(store, chat):
     """PDFs not summarised yet. 'Summarise' right after adding three calls means all three."""
     saved, used = store.load(chat), set()

@@ -81,8 +81,25 @@ def read_call(path, quarter=None):
     return once(f"call {quarter}", data, lambda: _read_call(data, quarter))
 
 
+TRUE_KIND = {"rating": "rating_update", "presentation": "investor_presentation", "results": "quarterly_results", "annual_report": "annual_report", "order": "order_notice"}      # our word -> the word in the saved chats
+
+
+def other_kind(data):
+    """"rating", "presentation", ... if this PDF is surely no earnings call, else "". A quarter in the text is not enough: a rating report names one too.
+    A call can speak about audited results or show slides, so for those two it also counts whether a moderator leads the talk."""
+    def look():
+        with pymupdf.open(stream=data, filetype="pdf") as pdf:
+            texts, wide = [p.get_text() for p in pdf], sum(p.rect.width > p.rect.height * 1.15 for p in pdf) > len(pdf) / 2
+        kind = find_kind(texts, wide)
+        talk = len(re.findall(r"\b(?:Moderator|Operator)\b", " ".join(texts))) >= 2 or re.search(r"\btranscript\b", " ".join(texts[:3]), re.I)
+        return "" if kind in ("call", "other") or kind in ("results", "presentation") and talk else kind
+    return once("other kind", data, look)
+
+
 def _read_call(data, quarter=None):
     """PDF -> numbered passages that know their page, speaker and side (MGMT / ANALYST)."""
+    if other_kind(data):
+        raise ValueError("This PDF is not an earnings call.")
     with pymupdf.open(stream=data, filetype="pdf") as pdf:
         pages = [[" ".join(s.split()) for s in p.get_text().splitlines() if s.strip()] for p in pdf]
     if sum(len(s) for p in pages for s in p) < 1500:

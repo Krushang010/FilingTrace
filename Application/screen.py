@@ -27,7 +27,7 @@ from app.report_presentation_source_v3 import citation_links, literal, source_li
 from app.research_quality_presentation_v1 import show_comparison
 from app.ui_client_final import BackendClient, UIError
 
-from reading.pdf_reader import read_call
+from reading.pdf_reader import TRUE_KIND, other_kind, read_call
 from shared.text_tools import period_index
 from summaries.page_view import show_in_chat
 
@@ -76,7 +76,7 @@ def quarter_inside(chat_id, package):
     try:
         return read_call(r.content)["quarter"]
     except ValueError:
-        return ""
+        return "kind " + other_kind(r.content)       # saved as a call, but it is a rating report, a presentation ...
 
 
 def call_quarter(chat_id, package):
@@ -89,8 +89,20 @@ def call_quarter(chat_id, package):
 
 def quarters(history, chat_id=None, docs=()):
     """package -> quarter, from the calls themselves and from the summaries already made in this chat."""
-    inside = {d["package_sha256"]: call_quarter(chat_id, d["package_sha256"]) for d in docs if chat_id and ready(d) and (d.get("document_type") or info(d).get("document_type")) == "earnings_transcript"}
-    return {k: v for k, v in inside.items() if v} | {x["package"]: x["data"]["latest"]["quarter"] for _, t in history for x in summaries(t) if x["kind"] == "call" and x.get("package")}
+    inside, wrong = {}, set()
+    for d in docs:
+        saved = d.get("document_type") or info(d).get("document_type")
+        if not chat_id or not ready(d) or saved not in (None, "earnings_transcript"):
+            continue
+        said = call_quarter(chat_id, d["package_sha256"])
+        kind = TRUE_KIND.get(said.removeprefix("kind ")) if said.startswith("kind ") else None
+        if kind == "rating_update" or kind and saved:      # the same rule as in chat_pdfs.true_kind. The saved chat is not changed
+            d["document_type"] = kind
+            wrong.add(d["package_sha256"])
+        elif saved and said and not said.startswith("kind "):
+            inside[d["package_sha256"]] = said
+    made = {x["package"]: x["data"]["latest"]["quarter"] for _, t in history for x in summaries(t) if x["kind"] == "call" and x.get("package")}
+    return inside | {p: q for p, q in made.items() if p not in wrong}      # an old summary that took a rating report for a call gives it no quarter
 
 
 def doc_label(d, known):

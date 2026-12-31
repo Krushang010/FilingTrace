@@ -21,6 +21,7 @@ from figures.number_answers import all_numbers
 from research.planner import forgiving_planner, planner_globals
 from shared import live, watch
 from shared.budget import calls_left
+from shared.chat_pdfs import true_kind
 
 SCREEN = Path(__file__).resolve().parent.parent / "screen.py"
 
@@ -90,6 +91,8 @@ def connect(parts, project):
         if patient:
             _, live.planner_home["plan_q12"] = forgiving_planner(live.planner_home)
         q.dialogue.execute = q.new_execute = router.execute
+        if not hasattr(q.research.evidence.load, "first"):
+            q.research.evidence.load = true_kind(q.research, q.research.evidence.load)      # one place, so every part of the app sees the same kind
         q.dialogue.route_question = q.new_route = router.route
         q._check_live(installed=True)
         assert len(q.research.app._provider_factory().attempts) == attempts
