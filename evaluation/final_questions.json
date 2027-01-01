@@ -1,0 +1,2729 @@
+[
+  {
+    "id": "F001",
+    "group": "figure",
+    "open": "i_call1",
+    "question": "What was ICICI Bank’s consolidated profit after tax in Q1 FY27?",
+    "good": "Consolidated profit after tax in Q1 FY27 was ₹154.40 billion.",
+    "bad": "Standalone profit after tax in Q1 FY27 was ₹154.40 billion.",
+    "proof": [
+      {
+        "document": "i_call1",
+        "page": 9,
+        "words": "D. Consolidated results The consolidated profit after tax grew by 13.9% year-on-year to 154.40 billion"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pat",
+        "values": [
+          154.4
+        ],
+        "unit": "bn",
+        "period": "Q1 FY27",
+        "basis": "consolidated"
+      }
+    ]
+  },
+  {
+    "id": "F002",
+    "group": "figure",
+    "open": "i_deck",
+    "question": "What was the reported net interest margin for Q1 FY27?",
+    "good": "Net interest margin in Q1 FY27 was 4.36%.",
+    "bad": "Net interest margin in Q1 FY27 was 4.28%.",
+    "proof": [
+      {
+        "document": "i_deck",
+        "page": 17,
+        "words": "Q1-2027 Q1-2026 FY2026 FY2025 FY2024 Percent 4.36 4.34 4.32 4.32 4.53 Net interest margin 2.15"
+      },
+      {
+        "document": "i_call1",
+        "page": 7,
+        "words": "The net interest margin was 4.36% in this"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "nim",
+        "values": [
+          4.36
+        ],
+        "unit": "%",
+        "period": "Q1 FY27",
+        "basis": null
+      }
+    ]
+  },
+  {
+    "id": "F003",
+    "group": "figure",
+    "open": "i_deck",
+    "question": "How did the credit card portfolio change year on year in Q1 FY27, in percent?",
+    "good": "The credit card portfolio in Q1 FY27 fell 1.9% year on year.",
+    "bad": "The credit card portfolio in Q1 FY27 grew 1.9% year on year.",
+    "proof": [
+      {
+        "document": "i_call1",
+        "page": 5,
+        "words": "The credit card portfolio declined by 1.9% year-on-year and 1.7% sequentially. Within the corporate portfolio:"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "cards",
+        "values": [
+          1.9
+        ],
+        "unit": "%",
+        "period": "Q1 FY27",
+        "basis": null,
+        "names": [
+          "credit card portfolio",
+          "credit card loans",
+          "credit card book",
+          "credit cards"
+        ],
+        "direction": "down"
+      }
+    ]
+  },
+  {
+    "id": "F004",
+    "group": "figure",
+    "open": "i_call1",
+    "question": "What was the period-end CASA ratio at the end of Q1 FY27?",
+    "good": "The period-end CASA ratio for Q1 FY27 was 39.5%.",
+    "bad": "The period-end CASA ratio for Q1 FY26 was 39.5%.",
+    "proof": [
+      {
+        "document": "i_deck",
+        "page": 8,
+        "words": "• Period-end CASA ratio stood at 39.5% • Adequate liquidity with SLR investments of US$"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "casa",
+        "values": [
+          39.5
+        ],
+        "unit": "%",
+        "period": "Q1 FY27",
+        "basis": null,
+        "names": [
+          "CASA ratio",
+          "CASA",
+          "current and savings account ratio"
+        ],
+        "ratio": true
+      }
+    ]
+  },
+  {
+    "id": "F005",
+    "group": "figure",
+    "open": "i_deck",
+    "question": "What was fee income in Q1 FY27, in rupees?",
+    "good": "Fee income in Q1 FY27 was ₹72.86 billion.",
+    "bad": "Fee income in Q1 FY26 was ₹72.86 billion.",
+    "proof": [
+      {
+        "document": "i_call1",
+        "page": 8,
+        "words": "in Q1 of FY2027. • Fee income increased by 23.5% year-on-year to 72.86 billion Rupees"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "fee_income",
+        "values": [
+          72.86
+        ],
+        "unit": "bn",
+        "period": "Q1 FY27",
+        "basis": null,
+        "names": [
+          "fee income",
+          "fees",
+          "income from fees"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F006",
+    "group": "figure",
+    "open": "t_sheet",
+    "question": "What was TCS’s Q2 FY27 consolidated net profit after non-controlling interests under Ind AS?",
+    "good": "Consolidated net profit in Q2 FY27 was ₹13,884 crore.",
+    "bad": "Consolidated net profit in Q2 FY27 was ₹13,934 crore.",
+    "proof": [
+      {
+        "document": "t_sheet",
+        "page": 21,
+        "words": "71 50 0.1 0.1 0.1 Net Profit 12,904 13,849 13,884 19.6 19.2 19.0 Earnings per"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pat",
+        "values": [
+          13884
+        ],
+        "unit": "crore",
+        "period": "Q2 FY27",
+        "basis": "consolidated",
+        "names": [
+          "net profit",
+          "profit after tax",
+          "profit attributable to shareholders",
+          "profit attributable to owners",
+          "profit attributable to equity shareholders",
+          "PAT"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F007",
+    "group": "figure",
+    "open": "t_call2",
+    "question": "What was consolidated earnings per share under Ind AS in Q2 FY27?",
+    "good": "Consolidated EPS for Q2 FY27 was ₹38.37.",
+    "bad": "Consolidated EPS for Q2 FY26 was ₹38.37.",
+    "proof": [
+      {
+        "document": "t_sheet",
+        "page": 21,
+        "words": "13,884 19.6 19.2 19.0 Earnings per share in ₹ 35.67 38.28 38.37 Consolidated Ind AS"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "eps",
+        "values": [
+          38.37
+        ],
+        "unit": "₹",
+        "period": "Q2 FY27",
+        "basis": "consolidated"
+      }
+    ]
+  },
+  {
+    "id": "F008",
+    "group": "figure",
+    "open": "t_sheet",
+    "question": "How many people did TCS employ at the end of Q2 FY27?",
+    "good": "Total headcount in Q2 FY27 was 598,056.",
+    "bad": "Total headcount in Q2 FY26 was 598,056.",
+    "proof": [
+      {
+        "document": "t_sheet",
+        "page": 12,
+        "words": "Base 12 Q1-26 Q2-26 Q3-26 Q4-26 Q1-27 Q2-27 613,069 593,314 582,163 584,519 593,798 598,056 Voluntary"
+      },
+      {
+        "document": "t_sheet",
+        "page": 4,
+        "words": "Closing headcount: 598,056"
+      },
+      {
+        "document": "t_call2",
+        "page": 9,
+        "words": "workforce to 598,056 associates"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "headcount",
+        "values": [
+          598056
+        ],
+        "unit": "",
+        "period": "Q2 FY27",
+        "basis": null,
+        "names": [
+          "headcount",
+          "total employee base",
+          "employees",
+          "workforce",
+          "employee count",
+          "employee strength"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F009",
+    "group": "figure",
+    "open": "t_sheet",
+    "question": "How much was consolidated profit before tax in Q2 FY27 under Ind AS, including other income?",
+    "good": "Consolidated profit before tax in Q2 FY27 was ₹18,638 crore.",
+    "bad": "Consolidated profit before tax in Q2 FY27 was ₹17,553 crore.",
+    "proof": [
+      {
+        "document": "t_sheet",
+        "page": 21,
+        "words": "1,295 1,085 0.9 1.8 1.5 Profit Before Taxes 17,203 18,612 18,638 26.1 25.8 25.5 Provision"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pbt",
+        "values": [
+          18638
+        ],
+        "unit": "crore",
+        "period": "Q2 FY27",
+        "basis": "consolidated"
+      }
+    ]
+  },
+  {
+    "id": "F010",
+    "group": "figure",
+    "open": "t_icra",
+    "question": "How much did TCS revenue grow year on year in constant currency in Q2 FY27?",
+    "good": "Q2 FY27 revenue rose 2.8% year on year in constant currency.",
+    "bad": "Q2 FY27 revenue fell 2.8% year on year in constant currency.",
+    "proof": [
+      {
+        "document": "t_call2",
+        "page": 3,
+        "words": "quarter was ₹73,188 crore. In constant currency, revenue grew 0.5% sequentially and 2.8% year-on-year. International"
+      },
+      {
+        "document": "t_call2",
+        "page": 5,
+        "words": "our growth was 50 basis points QoQ and 2.8%"
+      },
+      {
+        "document": "t_sheet",
+        "page": 4,
+        "words": "Constant currency revenue up 0.5% QoQ | up 2.8% YoY"
+      },
+      {
+        "document": "t_sheet",
+        "page": 8,
+        "words": "Total 100.0 100.0 100.0 0.5 2.8 1.3 11.2"
+      },
+      {
+        "document": "t_sheet",
+        "page": 9,
+        "words": "Total 100.0 100.0 100.0 0.5 2.8 1.3 11.2"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "revenue",
+        "values": [
+          2.8
+        ],
+        "unit": "%",
+        "period": "Q2 FY27",
+        "basis": null,
+        "direction": "up"
+      }
+    ]
+  },
+  {
+    "id": "F011",
+    "group": "figure",
+    "open": "a_deck",
+    "question": "What were Asian Paints’ consolidated net sales in Q2 FY27?",
+    "good": "Consolidated net sales in Q2 FY27 were ₹9,954 crore.",
+    "bad": "Consolidated net sales in Q2 FY27 were ₹8,424 crore.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 41,
+        "words": "Net Sales growth of 16.9% to ₹9,954 cr due to elevated growth trajectory across all"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "revenue",
+        "values": [
+          9954
+        ],
+        "unit": "crore",
+        "period": "Q2 FY27",
+        "basis": "consolidated"
+      }
+    ]
+  },
+  {
+    "id": "F012",
+    "group": "figure",
+    "open": "a_annual",
+    "question": "What was the standalone gross margin for Q2 FY27?",
+    "good": "Standalone gross margin in Q2 FY27 was 40.3%.",
+    "bad": "Standalone PBDIT margin in Q2 FY27 was 40.3%.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 40,
+        "words": "pricing actions • Gross Margin at 40.3%, down 339 bps yoy. Impacted by steep inflation"
+      },
+      {
+        "document": "a_deck",
+        "page": 39,
+        "words": "Gross margin moderated to 40.3% as higher-cost inventory flowed through"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "gross_margin",
+        "values": [
+          40.3
+        ],
+        "unit": "%",
+        "period": "Q2 FY27",
+        "basis": "standalone"
+      }
+    ]
+  },
+  {
+    "id": "F013",
+    "group": "figure",
+    "open": "a_deck",
+    "question": "By what percentage did the international business’s profit before tax change year on year in Q2 FY27?",
+    "good": "International business PBT in Q2 FY27 fell 31% year on year.",
+    "bad": "International business PBT in Q2 FY27 rose 31% year on year.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 38,
+        "words": "UAE, Bangladesh and Egypt ❑Q2 PBT down 31% to ₹53 cr; Entire impact of steep"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pbt",
+        "values": [
+          31
+        ],
+        "unit": "%",
+        "period": "Q2 FY27",
+        "basis": null,
+        "direction": "down"
+      }
+    ]
+  },
+  {
+    "id": "F014",
+    "group": "figure",
+    "open": "a_call2",
+    "question": "How much standalone profit after tax did Asian Paints report for H1 FY27?",
+    "good": "Standalone profit after tax in H1 FY27 was ₹2,574 crore.",
+    "bad": "Consolidated profit after tax in H1 FY27 was ₹2,574 crore.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 40,
+        "words": "• PAT higher by 25.1% at ₹2,574 cr 15% 6% 6% 14% 15% 16% 13%"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pat",
+        "values": [
+          2574
+        ],
+        "unit": "crore",
+        "period": "H1 FY27",
+        "basis": "standalone"
+      }
+    ]
+  },
+  {
+    "id": "F015",
+    "group": "figure",
+    "open": "c_call2",
+    "question": "What was Cummins India’s FY26 consolidated profit before tax after including the share of joint venture and associate profit?",
+    "good": "Consolidated profit before tax in FY26 was ₹3,085.95 crore.",
+    "bad": "Consolidated profit before tax in FY26 was ₹2,819.67 crore.",
+    "proof": [
+      {
+        "document": "c_annual",
+        "page": 276,
+        "words": "associate after tax 266.28 266.77 Profit before tax 3,085.95 2,592.81 Tax expense Current tax 20"
+      },
+      {
+        "document": "c_annual",
+        "page": 29,
+        "words": "PROFIT: Profit before taxation 3,054.39 2,496.14 3,085.95 2,592.81 Net Profit for the year after tax"
+      },
+      {
+        "document": "c_annual",
+        "page": 278,
+        "words": "Profit before tax 3,085.95 2,592.81"
+      },
+      {
+        "document": "c_annual",
+        "page": 314,
+        "words": "Accounting profit before tax 3,085.95 2,592.81"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pbt",
+        "values": [
+          3085.95
+        ],
+        "unit": "crore",
+        "period": "FY26",
+        "basis": "consolidated"
+      }
+    ]
+  },
+  {
+    "id": "F016",
+    "group": "figure",
+    "open": "c_annual",
+    "question": "By what percentage did Cummins India’s profit before tax change year on year in Q2 FY27?",
+    "good": "Profit before tax in Q2 FY27 fell 28.4% year on year.",
+    "bad": "Profit before tax in Q2 FY27 rose 28.4% year on year.",
+    "proof": [
+      {
+        "document": "c_call2",
+        "page": 3,
+        "words": "by 2%. Profit before tax at INR601 crores is lower by 28.4%. For the quarter"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pbt",
+        "values": [
+          28.4
+        ],
+        "unit": "%",
+        "period": "Q2 FY27",
+        "basis": null,
+        "direction": "down"
+      }
+    ]
+  },
+  {
+    "id": "F017",
+    "group": "figure",
+    "open": "c_annual",
+    "question": "How much standalone profit after tax did Cummins India earn in FY26?",
+    "good": "Standalone profit after tax in FY26 was ₹2,330.18 crore.",
+    "bad": "Standalone profit after tax in FY26 was ₹2,361.75 crore.",
+    "proof": [
+      {
+        "document": "c_annual",
+        "page": 192,
+        "words": "Total tax expense 724.21 590.36 Profit after tax 2,330.18 1,905.78"
+      },
+      {
+        "document": "c_annual",
+        "page": 29,
+        "words": "Profit for the year after tax 2,330.18 1,905.78 2,361.75 1,999.94 Dividend 1,483.02 1,053.36 1,483.02 1,053.36"
+      },
+      {
+        "document": "c_annual",
+        "page": 197,
+        "words": "Add: Profit for the year 2,330.18"
+      },
+      {
+        "document": "c_annual",
+        "page": 224,
+        "words": "Add: Profit for the year 2,330.18 1,905.78"
+      },
+      {
+        "document": "c_annual",
+        "page": 235,
+        "words": "2,330.18 1,905.78"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pat",
+        "values": [
+          2330.18
+        ],
+        "unit": "crore",
+        "period": "FY26",
+        "basis": "standalone"
+      }
+    ]
+  },
+  {
+    "id": "F018",
+    "group": "figure",
+    "open": "c_call2",
+    "question": "How much did domestic power generation sales contribute in Q2 FY27?",
+    "good": "Domestic power generation sales in Q2 FY27 were ₹1,308 crore.",
+    "bad": "Domestic distribution sales in Q2 FY27 were ₹1,308 crore.",
+    "proof": [
+      {
+        "document": "c_call2",
+        "page": 3,
+        "words": "Power generation domestic sales are at INR1,308 crores, a 2% decrease over last year and"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "power_gen",
+        "values": [
+          1308
+        ],
+        "unit": "crore",
+        "period": "Q2 FY27",
+        "basis": null,
+        "names": [
+          "power generation domestic sales",
+          "domestic power generation sales",
+          "domestic power generation revenue",
+          "domestic power gen sales",
+          "power generation sales",
+          "power generation segment sales"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F019",
+    "group": "why",
+    "open": "i_call1",
+    "question": "What did management credit for holding up the net interest margin in Q1 FY27?",
+    "good": "It credited a healthy funding franchise, disciplined pricing of deposits and loans, and management of the government securities portfolio.",
+    "bad": "It credited a one-off sale of branches and a decline in provisions.",
+    "proof": [
+      {
+        "document": "i_call1",
+        "page": 12,
+        "words": "Overall, the NIM reflects the healthy funding franchise, our disciplined approach consistently on both deposit"
+      },
+      {
+        "document": "i_call1",
+        "page": 12,
+        "words": "disciplined approach consistently on both deposit and loan pricing as well as our management of"
+      },
+      {
+        "document": "i_call1",
+        "page": 12,
+        "words": "as our management of the government securities book. That is what really held the NIM"
+      }
+    ],
+    "points": [
+      {
+        "text": "Strength of funding",
+        "words": [
+          "healthy funding franchise",
+          "funding franchise",
+          "strong deposit base",
+          "funding strength"
+        ]
+      },
+      {
+        "text": "Disciplined pricing of deposits and loans",
+        "words": [
+          "pricing of deposits and loans",
+          "deposit and loan pricing",
+          "pricing of loans and deposits",
+          "loan and deposit pricing"
+        ]
+      },
+      {
+        "text": "Management of government securities",
+        "words": [
+          "government securities",
+          "government bond portfolio",
+          "G-sec book",
+          "G-Secs"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F020",
+    "group": "why",
+    "open": "i_deck",
+    "question": "Apart from capital spending, what three possible drivers of corporate borrowing did management discuss on the Q1 FY27 call?",
+    "good": "A shift away from bond markets, greater working capital use and possible borrowing to build liquidity buffers.",
+    "bad": "Management attributed borrowing solely to fresh investment in factories.",
+    "proof": [
+      {
+        "document": "i_call1",
+        "page": 23,
+        "words": "part of it is a shift from bond markets, part of it is working capital"
+      },
+      {
+        "document": "i_call1",
+        "page": 23,
+        "words": "markets, part of it is working capital utilization, part of it may be corporates taking"
+      },
+      {
+        "document": "i_call1",
+        "page": 23,
+        "words": "some borrowings and just maintaining some liquidity buffers as they also want to be sort"
+      }
+    ],
+    "points": [
+      {
+        "text": "Shift from bond financing",
+        "words": [
+          "bond markets",
+          "bond market",
+          "bond financing",
+          "bonds"
+        ]
+      },
+      {
+        "text": "Working capital use",
+        "words": [
+          "working capital",
+          "working-capital"
+        ]
+      },
+      {
+        "text": "Possible liquidity buffers",
+        "words": [
+          "liquidity buffers",
+          "liquidity buffer",
+          "cash buffers",
+          "extra liquidity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F021",
+    "group": "why",
+    "open": "i_call1",
+    "question": "Why did employee expenses increase in Q1 FY27, and when do these changes normally happen?",
+    "good": "Annual increments and promotions normally take effect in the first quarter of each financial year.",
+    "bad": "Year-end bonuses and new hires accounted for the change in the fourth quarter.",
+    "proof": [
+      {
+        "document": "i_call1",
+        "page": 8,
+        "words": "reflecting mainly the impact of annual increments and promotions that take place during the first"
+      },
+      {
+        "document": "i_call1",
+        "page": 8,
+        "words": "that take place during the first quarter of every fiscal year. Non-employee expenses increased by"
+      }
+    ],
+    "points": [
+      {
+        "text": "Annual pay increments",
+        "words": [
+          "annual increments",
+          "salary increases",
+          "pay hikes",
+          "wage increases",
+          "salary revisions",
+          "pay raises"
+        ]
+      },
+      {
+        "text": "Promotions",
+        "words": [
+          "promotions",
+          "promotion cycle"
+        ]
+      },
+      {
+        "text": "First quarter each year",
+        "words": [
+          "first quarter",
+          "Q1 of each",
+          "first fiscal quarter",
+          "every Q1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F022",
+    "group": "why",
+    "open": "i_call1",
+    "question": "What was the customer issue in the December 2026 GST disclosure, and what did the authority decide about the demand?",
+    "good": "The dispute involved services to customers maintaining specified minimum balances. The authority upheld the GST demand under Section 73.",
+    "bad": "The authority withdrew the GST demand on credit card late fees.",
+    "proof": [
+      {
+        "document": "i_gst",
+        "page": 1,
+        "words": "the Bank to customers maintaining specified minimum balances in their accounts. Yesterday at 5:08 p.m.,"
+      },
+      {
+        "document": "i_gst",
+        "page": 1,
+        "words": "5:08 p.m., the Authority has upheld the demand as per SCN under Section 73 of"
+      }
+    ],
+    "points": [
+      {
+        "text": "Services linked to minimum balances",
+        "words": [
+          "minimum balances",
+          "minimum balance",
+          "minimum account balances"
+        ]
+      },
+      {
+        "text": "Demand upheld",
+        "words": [
+          "upheld",
+          "confirmed the demand",
+          "sustained the demand"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F023",
+    "group": "why",
+    "open": "i_gst",
+    "question": "Why did the bank disclose the GST order in December 2026 and how did it plan to challenge it?",
+    "good": "The cumulative amount crossed the materiality threshold. The bank planned to contest the order through a writ petition or appeal within the prescribed timelines.",
+    "bad": "It was reported because the bank had accepted the order and paid in full.",
+    "proof": [
+      {
+        "document": "i_gst",
+        "page": 1,
+        "words": "involved in the above crosses the materiality threshold, this matter is being reported. The Bank"
+      },
+      {
+        "document": "i_gst",
+        "page": 1,
+        "words": "including contesting the Order through a writ petition/appeal within prescribed timelines. Yours sincerely, For ICICI"
+      }
+    ],
+    "points": [
+      {
+        "text": "Cumulative materiality threshold",
+        "words": [
+          "materiality threshold",
+          "materiality limit",
+          "materiality level"
+        ]
+      },
+      {
+        "text": "Contest through writ or appeal",
+        "words": [
+          "writ petition",
+          "appeal",
+          "writ or appeal"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F024",
+    "group": "why",
+    "open": "t_call2",
+    "question": "Which two factors partly offset TCS’s investment-related margin pressures in Q2 FY27?",
+    "good": "Currency gains and operating leverage partly offset the pressure.",
+    "bad": "Lower tax rates and interest income offset the pressure.",
+    "proof": [
+      {
+        "document": "t_call2",
+        "page": 5,
+        "words": "to mitigate these headwinds partly by currency gains and operating leverage. Many of these investments"
+      }
+    ],
+    "points": [
+      {
+        "text": "Currency benefit",
+        "words": [
+          "currency gains",
+          "currency benefit",
+          "currency tailwind",
+          "forex gains",
+          "exchange rate gains",
+          "FX gains"
+        ]
+      },
+      {
+        "text": "Operating leverage",
+        "words": [
+          "operating leverage",
+          "operational leverage",
+          "scale efficiencies"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F025",
+    "group": "why",
+    "open": "t_sheet",
+    "question": "Why did TCS use more subcontractors in Q2 FY27, and which margin did management say this directly affected?",
+    "good": "Subcontractors met near-term skill needs and delivery requirements. Their cost directly affected gross margin.",
+    "bad": "They replaced all permanent employees and affected only the tax rate.",
+    "proof": [
+      {
+        "document": "t_call2",
+        "page": 5,
+        "words": "increased hiring of subcontractors to meet near-term skills and delivery requirements. This quarter, we were"
+      },
+      {
+        "document": "t_call2",
+        "page": 16,
+        "words": "the increase which is in subcontractors, third-party expenses, directly reﬂects on the gross margin. The"
+      }
+    ],
+    "points": [
+      {
+        "text": "Near-term skills",
+        "words": [
+          "near-term skill",
+          "skills needs",
+          "skills requirements",
+          "skills and delivery",
+          "skill gaps",
+          "skills gap",
+          "skill needs"
+        ]
+      },
+      {
+        "text": "Delivery requirements",
+        "words": [
+          "delivery requirements",
+          "delivery needs",
+          "delivery commitments",
+          "delivery demand"
+        ]
+      },
+      {
+        "text": "Gross margin",
+        "words": [
+          "gross margin",
+          "gross margins"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F026",
+    "group": "why",
+    "open": "t_icra",
+    "question": "Why did ICRA expect TCS’s credit profile to stay strong despite modest near-term growth? Give the four supports for the stable outlook.",
+    "good": "ICRA cited industry leadership, strong operating cash flow, a comfortable capital structure and robust liquidity.",
+    "bad": "ICRA cited higher leverage and a government guarantee.",
+    "proof": [
+      {
+        "document": "t_icra",
+        "page": 2,
+        "words": "strong, supported by its leadership position in the industry, strong cash flow generation from operations,"
+      },
+      {
+        "document": "t_icra",
+        "page": 2,
+        "words": "cash flow generation from operations, comfortable capital structure and robust liquidity position. Key rating drivers"
+      }
+    ],
+    "points": [
+      {
+        "text": "Market leadership",
+        "words": [
+          "industry leadership",
+          "leadership position",
+          "market leadership",
+          "leading position"
+        ]
+      },
+      {
+        "text": "Operating cash generation",
+        "words": [
+          "operating cash flow",
+          "cash flow generation",
+          "cash flows from operations",
+          "cash generation"
+        ]
+      },
+      {
+        "text": "Capital structure",
+        "words": [
+          "capital structure",
+          "low leverage",
+          "debt-free"
+        ]
+      },
+      {
+        "text": "Liquidity",
+        "words": [
+          "robust liquidity",
+          "strong liquidity",
+          "liquidity position",
+          "ample liquidity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F027",
+    "group": "why",
+    "open": "t_annual",
+    "question": "According to ICRA, how could generative AI hurt pricing in traditional services and where could it create new work for TCS? Give the mechanism and at least one opportunity.",
+    "good": "AI productivity gains could put pressure on pricing in traditional services. Opportunities include AI deployment, data modernisation, digital services and consulting.",
+    "bad": "AI will guarantee higher prices on existing work and remove all opportunities for new business.",
+    "proof": [
+      {
+        "document": "t_icra",
+        "page": 2,
+        "words": "for IT services companies. While AI-driven productivity gains may exert pressure on pricing in some"
+      },
+      {
+        "document": "t_icra",
+        "page": 2,
+        "words": "also expected to create opportunities in AI deployment, data modernisation, digital and consulting services. The"
+      }
+    ],
+    "points": [
+      {
+        "text": "Productivity or efficiency gains",
+        "words": [
+          "productivity gains",
+          "productivity improvements",
+          "higher productivity",
+          "efficiency gains",
+          "increased productivity",
+          "productivity benefits"
+        ]
+      },
+      {
+        "text": "Pressure on traditional service prices",
+        "words": [
+          "pressure on pricing",
+          "price pressure",
+          "pricing pressure",
+          "pricing pressures",
+          "lower prices",
+          "reduce prices",
+          "pressure on prices",
+          "drive down pricing"
+        ]
+      },
+      {
+        "text": "One new service opportunity",
+        "words": [
+          "AI deployment",
+          "AI implementation",
+          "data modernisation",
+          "data modernization",
+          "digital services",
+          "consulting",
+          "consultancy",
+          "digital and consulting"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F028",
+    "group": "why",
+    "open": "a_deck",
+    "question": "What happened to standalone gross margin in Q2 FY27, and how did higher inventory costs and price changes interact?",
+    "good": "Gross margin fell as higher-cost inventory from Q1 inflation flowed through. Pricing actions only partly offset the impact.",
+    "bad": "Gross margin rose as price hikes more than fully covered input inflation.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 39,
+        "words": "Gross margin moderated to 40.3% as higher-cost inventory flowed through after steep inflation in Q1"
+      },
+      {
+        "document": "a_deck",
+        "page": 39,
+        "words": "Q1 FY27 Calibrated pricing interventions (~12%) partially offset the impact; Continued efforts on driving sourcing"
+      },
+      {
+        "document": "a_deck",
+        "page": 40,
+        "words": "• Gross Margin at 40.3%, down 339 bps yoy. Impacted by steep inflation and lower"
+      }
+    ],
+    "points": [
+      {
+        "text": "Margin declined",
+        "words": [
+          "gross margin fell",
+          "margin declined",
+          "margin moderated",
+          "margin dropped",
+          "margin contracted",
+          "down 339",
+          "fell by 339"
+        ]
+      },
+      {
+        "text": "Earlier inflation fed through inventory",
+        "words": [
+          "higher-cost inventory",
+          "higher cost inventory",
+          "costlier inventory",
+          "expensive inventory",
+          "high-cost inventory"
+        ]
+      },
+      {
+        "text": "Partial price recovery",
+        "words": [
+          "partly offset",
+          "partially offset",
+          "partial pass-through",
+          "lower price pass-through",
+          "incomplete pass-through",
+          "partially compensated"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F029",
+    "group": "why",
+    "open": "a_call2",
+    "question": "Which markets led decorative demand in Q2 FY27, and where did management see particular strength in urban B2B sales?",
+    "good": "Rural markets led urban markets. Urban B2B was particularly strong in Tier 1 and Tier 2 cities.",
+    "bad": "Urban areas led overall and rural B2B accounted for all the growth.",
+    "proof": [
+      {
+        "document": "a_call2",
+        "page": 16,
+        "words": "clearly is that, the rural markets are still leading over the urban markets. The only"
+      },
+      {
+        "document": "a_call2",
+        "page": 16,
+        "words": "the urban markets, especially the T1, T2 cities. So that is something the way it"
+      },
+      {
+        "document": "a_deck",
+        "page": 35,
+        "words": "rural sustained its lead over urban this quarter"
+      },
+      {
+        "document": "a_deck",
+        "page": 35,
+        "words": "Strong performances across T1/T2 cities"
+      }
+    ],
+    "points": [
+      {
+        "text": "Rural ahead of urban",
+        "words": [
+          "rural markets led",
+          "rural markets are still leading",
+          "rural outpaced",
+          "rural led",
+          "rural ahead",
+          "rural markets outperformed",
+          "rural growth outpaced"
+        ]
+      },
+      {
+        "text": "Tier 1 cities",
+        "words": [
+          "Tier 1",
+          "Tier-1",
+          "T1, T2",
+          "T1/T2",
+          "Tier I"
+        ]
+      },
+      {
+        "text": "Tier 2 cities",
+        "words": [
+          "Tier 2",
+          "Tier-2",
+          "T1, T2",
+          "T1/T2",
+          "Tier II",
+          "1 and 2 cities"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F030",
+    "group": "why",
+    "open": "a_deck",
+    "question": "Which three countries led international growth in Q2 FY27, and why did international PBT decline despite stronger revenue?",
+    "good": "The UAE, Bangladesh and Egypt led growth. Steep inflation hit profitability during the quarter.",
+    "bad": "Sri Lanka, Nepal and Singapore led growth. Currency gains reduced profit.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 38,
+        "words": "Growth led by units in UAE, Bangladesh and Egypt ❑Q2 PBT down 31% to ₹53"
+      },
+      {
+        "document": "a_deck",
+        "page": 38,
+        "words": "to ₹53 cr; Entire impact of steep inflation felt during the quarter ❑PBT margin at"
+      }
+    ],
+    "points": [
+      {
+        "text": "United Arab Emirates",
+        "words": [
+          "UAE",
+          "United Arab Emirates",
+          "U.A.E."
+        ]
+      },
+      {
+        "text": "Bangladesh",
+        "words": [
+          "Bangladesh",
+          "Bangladeshi"
+        ]
+      },
+      {
+        "text": "Egypt",
+        "words": [
+          "Egypt",
+          "Egyptian"
+        ]
+      },
+      {
+        "text": "Impact of cost inflation",
+        "words": [
+          "inflation",
+          "inflationary pressures",
+          "rise in costs",
+          "rising costs"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F031",
+    "group": "why",
+    "open": "a_call2",
+    "question": "When was the Asian Paints board scheduled to consider the December 2026 quarter, and how did the audit status differ for standalone and consolidated results?",
+    "good": "The board meeting was scheduled for 19 January 2027 to consider audited standalone and unaudited consolidated results.",
+    "bad": "The meeting was set for 21 January 2027 to approve unaudited standalone and audited consolidated results.",
+    "proof": [
+      {
+        "document": "a_notice",
+        "page": 1,
+        "words": "Company will be held on Tuesday, 19th January 2027, inter alia, to consider the following:"
+      },
+      {
+        "document": "a_notice",
+        "page": 1,
+        "words": "the following: 1. Approval of audited standalone financial results of the Company for the quarter"
+      },
+      {
+        "document": "a_notice",
+        "page": 1,
+        "words": "2026; and 2. Approval of unaudited consolidated financial results of the Company for the quarter"
+      }
+    ],
+    "points": [
+      {
+        "text": "Meeting date",
+        "words": [
+          "19 January 2027",
+          "19th January 2027",
+          "January 19, 2027",
+          "19 Jan 2027",
+          "19 January, 2027"
+        ]
+      },
+      {
+        "text": "Standalone audited",
+        "words": [
+          "audited standalone",
+          "standalone results were audited",
+          "standalone audited",
+          "standalone financial results were audited"
+        ]
+      },
+      {
+        "text": "Consolidated unaudited",
+        "words": [
+          "unaudited consolidated",
+          "consolidated results were unaudited",
+          "consolidated unaudited",
+          "consolidated financial results were unaudited"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F032",
+    "group": "why",
+    "open": "c_call2",
+    "question": "What three actions did Cummins management identify on the Q2 call to counter material cost inflation?",
+    "good": "Management sought better price realization, cost reductions with suppliers and operational efficiencies.",
+    "bad": "It planned to cut dividends, issue debt and halt exports.",
+    "proof": [
+      {
+        "document": "c_call2",
+        "page": 4,
+        "words": "is on pricing and getting better price realization, so continue to take actions and see"
+      },
+      {
+        "document": "c_call2",
+        "page": 4,
+        "words": "adjusts to that. Second is working with our suppliers to figure out how we can"
+      },
+      {
+        "document": "c_call2",
+        "page": 4,
+        "words": "Then the third piece is just operational efficiencies. In terms of your second question, I"
+      }
+    ],
+    "points": [
+      {
+        "text": "Improve pricing",
+        "words": [
+          "price realization",
+          "pricing actions",
+          "better pricing",
+          "price realisation",
+          "price increases",
+          "price hikes"
+        ]
+      },
+      {
+        "text": "Work with suppliers",
+        "words": [
+          "with suppliers",
+          "with our suppliers",
+          "supplier partnerships",
+          "supplier collaboration",
+          "supplier engagement"
+        ]
+      },
+      {
+        "text": "Operational efficiencies",
+        "words": [
+          "operational efficiencies",
+          "operating efficiencies",
+          "operational efficiency",
+          "efficiency gains",
+          "operating efficiency"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F033",
+    "group": "why",
+    "open": "c_annual",
+    "question": "On the Q2 FY27 call, why did management say a price increase might take time to show up in sales?",
+    "good": "Existing orders were being executed at contracted prices, delaying the impact of higher pricing.",
+    "bad": "All contracts were immediately repriced and only currency translation delayed recognition.",
+    "proof": [
+      {
+        "document": "c_call2",
+        "page": 11,
+        "words": "to reflect because we have orders in hand that we are executing at contracted prices."
+      },
+      {
+        "document": "c_call2",
+        "page": 11,
+        "words": "hand that we are executing at contracted prices. Rahul Gajare: Okay. And how much time"
+      },
+      {
+        "document": "c_call2",
+        "page": 6,
+        "words": "we are executing orders today that we have had in the pipeline for a while"
+      }
+    ],
+    "points": [
+      {
+        "text": "Orders already on hand",
+        "words": [
+          "existing orders",
+          "order backlog",
+          "orders in hand",
+          "orders on hand",
+          "outstanding orders",
+          "prior orders"
+        ]
+      },
+      {
+        "text": "Old contracted pricing",
+        "words": [
+          "contracted prices",
+          "contracted rates",
+          "old prices",
+          "earlier prices",
+          "old pricing",
+          "previous prices",
+          "agreed prices"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F034",
+    "group": "why",
+    "open": "c_call2",
+    "question": "What one-off did the CFO identify in Q2 FY27, what activity drove it, and in which expense line did it appear?",
+    "good": "A true-up of corporate management cross charges reflected extra support for the growing data center business. It appeared in other expenses.",
+    "bad": "A one-off supplier rebate for mining was recorded in material costs.",
+    "proof": [
+      {
+        "document": "c_call2",
+        "page": 7,
+        "words": "one major one-off on the corporate cost allocations, the management cross charges that come. Primarily,"
+      },
+      {
+        "document": "c_call2",
+        "page": 7,
+        "words": "India, and that is the data centers for us. So, there has been a true-up"
+      },
+      {
+        "document": "c_call2",
+        "page": 7,
+        "words": "Ghosh: No, it is only in the other expenses. Mohit Pandey: Okay. Thank you so"
+      }
+    ],
+    "points": [
+      {
+        "text": "Corporate allocation adjustment",
+        "words": [
+          "management cross charges",
+          "corporate cost allocations",
+          "corporate cost allocation",
+          "management cross-charges",
+          "management charges"
+        ]
+      },
+      {
+        "text": "Data centre growth",
+        "words": [
+          "data center",
+          "data centers",
+          "data centre",
+          "data centres"
+        ]
+      },
+      {
+        "text": "Other expenses",
+        "words": [
+          "other expenses",
+          "other expenditure"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F035",
+    "group": "why",
+    "open": "c_call2",
+    "question": "What two initial leadership priorities did the new managing director describe on the Q2 FY27 call as supporting sustained profitable growth?",
+    "good": "He emphasised talent and leadership, alongside stronger partnerships with suppliers, customers, investors and community partners.",
+    "bad": "His priorities were closing overseas markets and cutting staff.",
+    "proof": [
+      {
+        "document": "c_call2",
+        "page": 5,
+        "words": "my priorities are, one, just talent and leadership. Always believe at Cummins that sustainable performance"
+      },
+      {
+        "document": "c_call2",
+        "page": 5,
+        "words": "to do that. The second is stronger partnerships across, whether it is with our suppliers,"
+      }
+    ],
+    "points": [
+      {
+        "text": "Talent and leadership",
+        "words": [
+          "talent and leadership",
+          "leadership and talent",
+          "people and leadership",
+          "leadership development"
+        ]
+      },
+      {
+        "text": "Stronger partnerships",
+        "words": [
+          "stronger partnerships",
+          "strengthen those partnerships",
+          "strengthening partnerships",
+          "deeper partnerships",
+          "stronger relationships",
+          "stakeholder relationships"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F036",
+    "group": "why",
+    "open": "c_annual",
+    "question": "Why did the standalone auditor consider revenue recognition a key audit matter for FY26? Explain both the timing and pricing issues.",
+    "good": "Different shipment terms required judgement about when control transfers. Variable consideration such as discounts and incentives required estimates of the transaction price.",
+    "bad": "All revenue was cash-based and the auditor was concerned solely with foreign exchange rates.",
+    "proof": [
+      {
+        "document": "c_annual",
+        "page": 176,
+        "words": "addressed the key audit matter Revenue Recognition (Refer note 26 and 35 to the standalone"
+      },
+      {
+        "document": "c_annual",
+        "page": 177,
+        "words": "The Company uses a variety of shipment terms with customers, and this has an impact"
+      },
+      {
+        "document": "c_annual",
+        "page": 177,
+        "words": "often includes elements of variable consideration such as discounts and incentives which further impacts revenue"
+      }
+    ],
+    "points": [
+      {
+        "text": "Transfer of control under varying shipment terms",
+        "words": [
+          "control transfers",
+          "control is transferred",
+          "transfer of control",
+          "shipment terms",
+          "shipping terms"
+        ]
+      },
+      {
+        "text": "Variable consideration affects price",
+        "words": [
+          "variable consideration",
+          "discounts and incentives",
+          "discounts or incentives",
+          "variable pricing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F037",
+    "group": "calculation",
+    "open": "i_call1",
+    "question": "By how much did combined exposure to NBFCs and HFCs increase from March to June 2026? Give the change in ₹ billion.",
+    "good": "In Q1 FY27, exposure to NBFCs and HFCs rose by ₹61.48 billion.",
+    "bad": "In Q1 FY26, exposure to NBFCs and HFCs rose by ₹61.48 billion.",
+    "proof": [
+      {
+        "document": "i_call1",
+        "page": 5,
+        "words": "outstanding to NBFCs and HFCs was 920.52 billion Rupees at June 30, 2026 compared to"
+      },
+      {
+        "document": "i_call1",
+        "page": 5,
+        "words": "at June 30, 2026 compared to 859.04 billion Rupees at March 31, 2026. The total"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "nbfc_change",
+        "values": [
+          61.48
+        ],
+        "unit": "bn",
+        "period": "Q1 FY27",
+        "basis": null,
+        "names": [
+          "NBFCs and HFCs",
+          "NBFC and HFC exposure",
+          "NBFCs and HFCs combined",
+          "NBFC/HFC exposure"
+        ]
+      }
+    ],
+    "why": "June ₹920.52 billion minus March ₹859.04 billion equals ₹61.48 billion."
+  },
+  {
+    "id": "F038",
+    "group": "calculation",
+    "open": "i_deck",
+    "question": "What was the year-on-year increase in ICICI Bank’s Q1 FY27 net interest income in ₹ billion?",
+    "good": "Net interest income in Q1 FY27 increased by ₹27.49 billion year on year.",
+    "bad": "Net interest income in Q1 FY26 increased by ₹27.49 billion year on year.",
+    "proof": [
+      {
+        "document": "i_deck",
+        "page": 13,
+        "words": "FY2026 FY2025 FY2024 (₹ billion) 12.7% 243.84 216.35 880.75 811.65 743.06 Net interest income 0.8%"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "nii",
+        "values": [
+          27.49
+        ],
+        "unit": "bn",
+        "period": "Q1 FY27",
+        "basis": null
+      }
+    ],
+    "why": "₹243.84 billion minus ₹216.35 billion equals ₹27.49 billion."
+  },
+  {
+    "id": "F039",
+    "group": "calculation",
+    "open": "t_sheet",
+    "question": "How much did consolidated Ind AS revenue increase in rupees from Q1 to Q2 FY27?",
+    "good": "Consolidated revenue in Q2 FY27 increased by ₹913 crore sequentially.",
+    "bad": "Consolidated revenue in Q2 FY26 increased by ₹913 crore sequentially.",
+    "proof": [
+      {
+        "document": "t_sheet",
+        "page": 21,
+        "words": "AS Income Statement - Consolidated 21 Revenue 65,799 72,275 73,188 100.0 100.0 100.0 Expenditure a)"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "revenue",
+        "values": [
+          913
+        ],
+        "unit": "crore",
+        "period": "Q2 FY27",
+        "basis": "consolidated"
+      }
+    ],
+    "why": "₹73,188 crore minus ₹72,275 crore equals ₹913 crore."
+  },
+  {
+    "id": "F040",
+    "group": "calculation",
+    "open": "t_call2",
+    "question": "Using the IFRS cash flow summary, how much free cash flow remained in Q2 FY27 after deducting dividends paid? Give ₹ million.",
+    "good": "In Q2 FY27, free cash flow after dividends was ₹83,260 million.",
+    "bad": "In Q2 FY26, free cash flow after dividends was ₹83,260 million.",
+    "proof": [
+      {
+        "document": "t_sheet",
+        "page": 16,
+        "words": "Capital Expenditure 12,010 7,500 14,590 Free Cash Flow 120,920 116,620 127,310 Dividends Paid 40,210 115,230"
+      },
+      {
+        "document": "t_sheet",
+        "page": 16,
+        "words": "Free Cash Flow 120,920 116,620 127,310 Dividends Paid 40,210 115,230 44,050 Operating Cash Flow to"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "after_payout",
+        "values": [
+          83260
+        ],
+        "unit": "million",
+        "period": "Q2 FY27",
+        "basis": null,
+        "names": [
+          "free cash flow after dividends",
+          "free cash flow left after dividends",
+          "cash remaining after dividends",
+          "FCF after dividends",
+          "free cash flow less dividends paid"
+        ]
+      }
+    ],
+    "why": "Free cash flow of ₹127,310 million less dividends paid of ₹44,050 million equals ₹83,260 million. Do not deduct capex twice."
+  },
+  {
+    "id": "F041",
+    "group": "calculation",
+    "open": "a_deck",
+    "question": "Using the rounded H1 and Q2 totals in the corporate presentation, what consolidated net sales does that imply for Q1 FY27?",
+    "good": "Implied consolidated net sales for Q1 FY27 were ₹10,521 crore.",
+    "bad": "Implied consolidated net sales for Q1 FY26 were ₹10,521 crore.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 41,
+        "words": "Net Sales growth of 17.4% to ₹20,475 cr • Gross Margin at 41.6%; lower by"
+      },
+      {
+        "document": "a_deck",
+        "page": 41,
+        "words": "Net Sales growth of 16.9% to ₹9,954 cr due to elevated growth trajectory across all"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "revenue",
+        "values": [
+          10521
+        ],
+        "unit": "crore",
+        "period": "Q1 FY27",
+        "basis": "consolidated"
+      }
+    ],
+    "why": "H1 consolidated net sales of ₹20,475 crore less Q2 sales of ₹9,954 crore equals ₹10,521 crore."
+  },
+  {
+    "id": "F042",
+    "group": "calculation",
+    "open": "a_annual",
+    "question": "From the corporate presentation, how much higher was standalone PBDIT in Q1 FY27 than in Q2 FY27? Use the rounded H1 and Q2 amounts.",
+    "good": "Standalone PBDIT in Q1 FY27 exceeded the next quarter by ₹572 crore.",
+    "bad": "Standalone PBDIT in Q1 FY26 exceeded the next quarter by ₹572 crore.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 40,
+        "words": "• PBDIT growth of 19.8% to ₹3,452 cr • PBDIT margin at 19.6%; Higher by"
+      },
+      {
+        "document": "a_deck",
+        "page": 40,
+        "words": "• PBDIT growth of 5.9% to ₹1,440 cr • PBDIT margin at 17.1%; Lower by"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pbdit",
+        "values": [
+          572
+        ],
+        "unit": "crore",
+        "period": "Q1 FY27",
+        "basis": "standalone",
+        "names": [
+          "PBDIT",
+          "profit before depreciation, interest and tax",
+          "profit before depreciation interest and tax"
+        ]
+      }
+    ],
+    "why": "Q1 PBDIT equals ₹3,452 crore minus ₹1,440 crore, or ₹2,012 crore. Subtract Q2 ₹1,440 crore again for the gap of ₹572 crore."
+  },
+  {
+    "id": "F043",
+    "group": "calculation",
+    "open": "c_call2",
+    "question": "Using the rounded sales quoted on the call, what percentage of Q2 FY27 sales came from exports? Round to two decimals.",
+    "good": "The export share in Q2 FY27 was 17.09%.",
+    "bad": "The domestic sales share in Q2 FY27 was 17.09%.",
+    "proof": [
+      {
+        "document": "c_call2",
+        "page": 3,
+        "words": "quarter last year, our sales at INR3,247 crores are higher by 4% compared to INR3,122"
+      },
+      {
+        "document": "c_call2",
+        "page": 3,
+        "words": "are higher by 5%. Exports at INR555 crores are higher by 2%. Profit before tax"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "export_share",
+        "values": [
+          17.09
+        ],
+        "unit": "%",
+        "period": "Q2 FY27",
+        "basis": null,
+        "names": [
+          "export share",
+          "exports as a share of sales",
+          "exports accounted for",
+          "exports represented",
+          "export contribution",
+          "exports made up"
+        ],
+        "ratio": true
+      }
+    ],
+    "why": "₹555 crore divided by ₹3,247 crore multiplied by 100 gives approximately 17.0927%, or 17.09% to two decimal places."
+  },
+  {
+    "id": "F044",
+    "group": "calculation",
+    "open": "c_call2",
+    "question": "By how much did standalone revenue from operations increase in FY26 over FY25? Give the absolute change in ₹ crore.",
+    "good": "Standalone revenue from operations in FY26 rose by ₹1,803.79 crore year on year.",
+    "bad": "Standalone revenue from operations in FY25 rose by ₹1,803.79 crore year on year.",
+    "proof": [
+      {
+        "document": "c_annual",
+        "page": 192,
+        "words": "2026 2025 Revenue from operations 26 12,143.19 10,339.40 Other income 27 720.50 626.13 Total income"
+      },
+      {
+        "document": "c_annual",
+        "page": 29,
+        "words": "operations was H 12,143.19 Crores as compared to"
+      },
+      {
+        "document": "c_annual",
+        "page": 230,
+        "words": "12,143.19 10,339.40"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "revenue",
+        "values": [
+          1803.79
+        ],
+        "unit": "crore",
+        "period": "FY26",
+        "basis": "standalone"
+      }
+    ],
+    "why": "Standalone revenue of ₹12,143.19 crore less ₹10,339.40 crore equals ₹1,803.79 crore."
+  },
+  {
+    "id": "F045",
+    "group": "follow_up",
+    "open": "i_call1",
+    "question": "And how much was it for the bank on a standalone basis?",
+    "good": "Standalone profit after tax in Q1 FY27 was ₹148.05 billion.",
+    "bad": "Standalone profit after tax in Q1 FY26 was ₹148.05 billion.",
+    "proof": [
+      {
+        "document": "i_call1",
+        "page": 9,
+        "words": "to favourable tax orders. The profit after tax grew by 15.9% year-on-year to 148.05 billion"
+      },
+      {
+        "document": "i_deck",
+        "page": 13,
+        "words": "41.63 160.72 153.89 136.00 Tax 15.9% 148.05 127.68 501.47 472.27 408.88 Proﬁt after tax 12"
+      },
+      {
+        "document": "i_call1",
+        "page": 3,
+        "words": "The profit after tax grew by 15.9% year-on-year to 148.05 billion"
+      },
+      {
+        "document": "i_deck",
+        "page": 7,
+        "words": "PAT of US$ 1.56 bn (₹ 148.05 bn) in Q1-2027"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pat",
+        "values": [
+          148.05
+        ],
+        "unit": "bn",
+        "period": "Q1 FY27",
+        "basis": "standalone"
+      }
+    ],
+    "after": "F001"
+  },
+  {
+    "id": "F046",
+    "group": "follow_up",
+    "open": "i_deck",
+    "question": "And what would it have been excluding interest on the tax refund?",
+    "good": "Excluding interest on the tax refund, net interest margin in Q1 FY27 was 4.28%.",
+    "bad": "Excluding interest on the tax refund, net interest margin in Q1 FY26 was 4.28%.",
+    "proof": [
+      {
+        "document": "i_call1",
+        "page": 8,
+        "words": "net interest margin would have been 4.28% in this quarter, 4.27% in previous quarter and"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "nim",
+        "values": [
+          4.28
+        ],
+        "unit": "%",
+        "period": "Q1 FY27",
+        "basis": null
+      }
+    ],
+    "after": "F002"
+  },
+  {
+    "id": "F047",
+    "group": "follow_up",
+    "open": "t_call2",
+    "question": "And what was it in Q1 FY27 on the same basis?",
+    "good": "Consolidated EPS in Q1 FY27 was ₹38.28.",
+    "bad": "Consolidated EPS in Q1 FY26 was ₹38.28.",
+    "proof": [
+      {
+        "document": "t_sheet",
+        "page": 21,
+        "words": "Earnings per share in ₹ 35.67 38.28 38.37 Consolidated Ind AS ₹ Crore % of"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "eps",
+        "values": [
+          38.28
+        ],
+        "unit": "₹",
+        "period": "Q1 FY27",
+        "basis": "consolidated"
+      }
+    ],
+    "after": "F007"
+  },
+  {
+    "id": "F048",
+    "group": "follow_up",
+    "open": "t_sheet",
+    "question": "And at the end of the previous quarter?",
+    "good": "Total headcount in Q1 FY27 was 593,798.",
+    "bad": "Total headcount in Q1 FY26 was 593,798.",
+    "proof": [
+      {
+        "document": "t_sheet",
+        "page": 12,
+        "words": "Q1-27 Q2-27 613,069 593,314 582,163 584,519 593,798 598,056 Voluntary Attrition*: • 13.3% (LTM), IT Services"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "headcount",
+        "values": [
+          593798
+        ],
+        "unit": "",
+        "period": "Q1 FY27",
+        "basis": null,
+        "names": [
+          "headcount",
+          "total employee base",
+          "employees",
+          "workforce",
+          "employee count",
+          "employee strength"
+        ]
+      }
+    ],
+    "after": "F008"
+  },
+  {
+    "id": "F049",
+    "group": "follow_up",
+    "open": "a_deck",
+    "question": "How much were they on a standalone basis for that quarter?",
+    "good": "Standalone net sales in Q2 FY27 were ₹8,424 crore.",
+    "bad": "Standalone net sales in Q2 FY26 were ₹8,424 crore.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 40,
+        "words": "Net Sales growth of 14.8% to ₹8,424 cr led by volume and aided by pricing"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "revenue",
+        "values": [
+          8424
+        ],
+        "unit": "crore",
+        "period": "Q2 FY27",
+        "basis": "standalone"
+      }
+    ],
+    "after": "F011"
+  },
+  {
+    "id": "F050",
+    "group": "follow_up",
+    "open": "a_annual",
+    "question": "What was the corresponding consolidated margin?",
+    "good": "Consolidated gross margin in Q2 FY27 was 39.6%.",
+    "bad": "Consolidated gross margin in Q2 FY26 was 39.6%.",
+    "proof": [
+      {
+        "document": "a_deck",
+        "page": 41,
+        "words": "all businesses • Gross Margin at 39.6%; lower by 349 bps yoy • PBDIT growth"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "gross_margin",
+        "values": [
+          39.6
+        ],
+        "unit": "%",
+        "period": "Q2 FY27",
+        "basis": "consolidated"
+      }
+    ],
+    "after": "F012"
+  },
+  {
+    "id": "F051",
+    "group": "follow_up",
+    "open": "c_call2",
+    "question": "And what was the standalone amount after exceptional items?",
+    "good": "Standalone profit before tax in FY26 was ₹3,054.39 crore.",
+    "bad": "Standalone profit before tax in FY26 was ₹3,104.44 crore.",
+    "proof": [
+      {
+        "document": "c_annual",
+        "page": 192,
+        "words": "(expense)/income (50.05) – Profit before tax 3,054.39 2,496.14 Tax expense Current tax 20 706.37 594.34"
+      },
+      {
+        "document": "c_annual",
+        "page": 29,
+        "words": "APPROPRIATION OF PROFIT: Profit before taxation 3,054.39 2,496.14 3,085.95 2,592.81 Net Profit for the year"
+      },
+      {
+        "document": "c_annual",
+        "page": 194,
+        "words": "Profit before tax 3,054.39 2,496.14"
+      },
+      {
+        "document": "c_annual",
+        "page": 228,
+        "words": "Accounting profit before tax 3,054.39 2,496.14"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pbt",
+        "values": [
+          3054.39
+        ],
+        "unit": "crore",
+        "period": "FY26",
+        "basis": "standalone"
+      }
+    ],
+    "after": "F015"
+  },
+  {
+    "id": "F052",
+    "group": "follow_up",
+    "open": "c_annual",
+    "question": "What was the percentage change compared with the immediately preceding quarter?",
+    "good": "Profit before tax in Q2 FY27 fell 16.6% sequentially.",
+    "bad": "Profit before tax in Q2 FY27 fell 28.4% sequentially.",
+    "proof": [
+      {
+        "document": "c_call2",
+        "page": 3,
+        "words": "by 6%. Profit before tax at INR601 crores is lower by 16.6%. Segment-wise breakups for"
+      }
+    ],
+    "facts": [
+      {
+        "metric": "pbt",
+        "values": [
+          16.6
+        ],
+        "unit": "%",
+        "period": "Q2 FY27",
+        "basis": null,
+        "direction": "down"
+      }
+    ],
+    "after": "F016"
+  },
+  {
+    "id": "F053",
+    "group": "several_pdfs",
+    "open": "i_deck",
+    "question": "How many branches did the bank have in March 2026 according to its debt presentation, and how many did the call say it added in the next quarter?",
+    "good": "It had 7,511 branches in March and added 97 branches in Q1 FY27.",
+    "bad": "It had 7,608 branches in March and added 528 in the next quarter.",
+    "proof": [
+      {
+        "document": "i_deck",
+        "page": 11,
+        "words": "urban 22.5% 1,692 1,577 Rural 100.0% 7,511 6,983 Total branches 12,087 16,285 Total ATMs and"
+      },
+      {
+        "document": "i_call1",
+        "page": 8,
+        "words": "quarter. Our branch count has increased by 97 in the first quarter. We had 7,608"
+      }
+    ],
+    "points": [
+      {
+        "text": "March 2026 branch count",
+        "words": [
+          "7,511",
+          "7511"
+        ]
+      },
+      {
+        "text": "Q1 FY27 additions",
+        "words": [
+          "97 branches",
+          "added 97",
+          "by 97",
+          "97 new",
+          "increase of 97",
+          "addition of 97"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F054",
+    "group": "several_pdfs",
+    "open": "i_call1",
+    "question": "For Q1 FY27, reconcile the PBT in the debt presentation with the PBT excluding treasury on the call. What treasury item explains the difference?",
+    "good": "Reported PBT was ₹191.26 billion. PBT excluding treasury was ₹189.75 billion. A treasury gain of ₹1.51 billion explains the difference.",
+    "bad": "Reported PBT was ₹189.75 billion and a treasury loss of ₹1.51 billion reduced it.",
+    "proof": [
+      {
+        "document": "i_deck",
+        "page": 13,
+        "words": "46.83 36.43 Provisions and contingencies 13.0% 191.26 169.31 662.19 626.16 544.88 Proﬁt before tax 3.8%"
+      },
+      {
+        "document": "i_call1",
+        "page": 9,
+        "words": "treasury grew by 20.9% year-on-year to 189.75 billion Rupees in Q1 of this year. There"
+      },
+      {
+        "document": "i_call1",
+        "page": 9,
+        "words": "There was a treasury gain of 1.51 billion Rupees in this quarter as compared to"
+      }
+    ],
+    "points": [
+      {
+        "text": "Reported PBT ₹191.26bn",
+        "words": [
+          "191.26",
+          "19,126",
+          "19126"
+        ]
+      },
+      {
+        "text": "Ex-treasury PBT ₹189.75bn",
+        "words": [
+          "189.75",
+          "18,975",
+          "18975"
+        ]
+      },
+      {
+        "text": "Treasury gain ₹1.51bn",
+        "words": [
+          "1.51",
+          "151 crore"
+        ]
+      },
+      {
+        "text": "Positive treasury contribution",
+        "words": [
+          "treasury gain",
+          "treasury income",
+          "gain on treasury",
+          "treasury profit",
+          "gains on treasury"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F055",
+    "group": "several_pdfs",
+    "open": "t_call2",
+    "question": "How many US$100 million-plus clients did the Q2 FY27 fact sheet report, and which two deals did management exclude from that quarter’s TCV on the call?",
+    "good": "The fact sheet showed 65 clients. TCV excluded Porsche and Best Buy.",
+    "bad": "It had 66 clients and excluded only Porsche.",
+    "proof": [
+      {
+        "document": "t_sheet",
+        "page": 10,
+        "words": "139 137 US$ 100m+ Clients 60 66 65 Clients Contribution Q2 FY26 Q1 FY27 Q2"
+      },
+      {
+        "document": "t_call2",
+        "page": 3,
+        "words": "quarter was US$9.6 billion. This excludes the Porsche and Best Buy deals. The quality of"
+      }
+    ],
+    "points": [
+      {
+        "text": "65 clients at the threshold",
+        "words": [
+          "65 clients",
+          "65 such",
+          "was 65",
+          "had 65",
+          "of 65",
+          "showed 65",
+          "stood at 65"
+        ]
+      },
+      {
+        "text": "Porsche deal",
+        "words": [
+          "Porsche",
+          "MHP deal"
+        ]
+      },
+      {
+        "text": "Best Buy deal",
+        "words": [
+          "Best Buy",
+          "BestBuy"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F056",
+    "group": "several_pdfs",
+    "open": "t_annual",
+    "question": "For HyperVault, who did the FY26 annual report name as the first phase’s anchor customer, how much capacity was planned initially, and what two factors did ICRA say would mitigate credit risk?",
+    "good": "The first 100 MW was planned for OpenAI. ICRA highlighted phased implementation and expected long-term customer contracts.",
+    "bad": "OpenAI was to take 1 GW immediately. ICRA relied on government guarantees and short-term sales.",
+    "proof": [
+      {
+        "document": "t_annual",
+        "page": 57,
+        "words": "public sector clients. The first phase of 100 MW will be built for OpenAI as"
+      },
+      {
+        "document": "t_icra",
+        "page": 2,
+        "words": "monitorable given its long-term investment nature, phased implementation and expected long-term customer contracts mitigate risks"
+      }
+    ],
+    "points": [
+      {
+        "text": "Anchor customer",
+        "words": [
+          "OpenAI",
+          "Open AI"
+        ]
+      },
+      {
+        "text": "Initial capacity",
+        "words": [
+          "100 MW",
+          "100MW",
+          "100 megawatts",
+          "0.1 GW"
+        ]
+      },
+      {
+        "text": "Phased rollout",
+        "words": [
+          "phased implementation",
+          "phased rollout",
+          "phased roll-out",
+          "phased build",
+          "in phases",
+          "staged deployment"
+        ]
+      },
+      {
+        "text": "Expected long contracts",
+        "words": [
+          "long-term customer contracts",
+          "long-term contracts",
+          "long term contracts",
+          "long-term customer agreements",
+          "long term customer contracts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F057",
+    "group": "several_pdfs",
+    "open": "a_call2",
+    "question": "What interim dividend and approximate first-half payout ratio did management announce on the Q2 FY27 call, and when did the December notice schedule the next investor conference?",
+    "good": "The interim dividend was ₹5.75 with an approximate payout ratio of 21.4%. The investor conference was set for 19 January 2027 at 5 p.m. IST.",
+    "bad": "The interim dividend was ₹5.75 with a 25% payout. The call was scheduled for 21 January 2027 at noon.",
+    "proof": [
+      {
+        "document": "a_call2",
+        "page": 24,
+        "words": "announced an interim dividend of Rs. 5.75. We've broadly looked at the same payout ratio"
+      },
+      {
+        "document": "a_call2",
+        "page": 24,
+        "words": "the same payout ratio of about 21.4% in H1 FY27 as compared to what it"
+      },
+      {
+        "document": "a_notice",
+        "page": 1,
+        "words": "Tuesday, 19th January 2027 at 5 p.m. IST. During such conference, the management will brief"
+      }
+    ],
+    "points": [
+      {
+        "text": "Interim dividend ₹5.75",
+        "words": [
+          "5.75",
+          "5 rupees and 75 paise"
+        ]
+      },
+      {
+        "text": "Payout around 21.4%",
+        "words": [
+          "21.4%",
+          "21.4 percent",
+          "21.4 per cent"
+        ]
+      },
+      {
+        "text": "Conference date",
+        "words": [
+          "19 January 2027",
+          "19th January 2027",
+          "January 19, 2027",
+          "19 Jan 2027"
+        ]
+      },
+      {
+        "text": "Start time 5 pm IST",
+        "words": [
+          "5 p.m",
+          "5 pm",
+          "5:00 pm",
+          "17:00",
+          "5.00 pm",
+          "5 PM IST"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F058",
+    "group": "several_pdfs",
+    "open": "c_annual",
+    "question": "What export sales did the FY26 annual highlights show for the full year, and what amount and year-on-year change did the Q2 FY27 call report for that quarter alone?",
+    "good": "FY26 export sales were ₹1,989 crore. Q2 FY27 exports were ₹555 crore, up 2% year on year.",
+    "bad": "FY26 exports were ₹1,771 crore. Q2 FY27 exports were ₹555 crore, up 6% year on year.",
+    "proof": [
+      {
+        "document": "c_annual",
+        "page": 13,
+        "words": "FY25 2,496 % Var 12% Export sales Rs Crore 1,989 FY26 1,989 FY25 1,771 %"
+      },
+      {
+        "document": "c_call2",
+        "page": 3,
+        "words": "by 5%. Exports at INR555 crores are higher by 2%. Profit before tax at INR601"
+      }
+    ],
+    "points": [
+      {
+        "text": "FY26 annual exports ₹1,989 crore",
+        "words": [
+          "1,989",
+          "1989",
+          "19.89 billion"
+        ]
+      },
+      {
+        "text": "Q2 exports ₹555 crore",
+        "words": [
+          "555 crore",
+          "555 cr",
+          "555 crores",
+          "5.55 billion"
+        ]
+      },
+      {
+        "text": "Year-on-year increase of 2%",
+        "words": [
+          "up 2%",
+          "higher by 2%",
+          "rose 2%",
+          "increased by 2%",
+          "grew 2%",
+          "growth of 2%",
+          "2% increase",
+          "2% growth"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F059",
+    "group": "not_there",
+    "open": "i_gst",
+    "question": "What exact rupee amount of interest did the authority quantify on the December 2026 GST demand?",
+    "good": "The supplied documents do not disclose this information.",
+    "bad": "The interest was ₹22,91,43,540.",
+    "proof": [],
+    "why": "Checked interest, penalty and GST in all three documents. The notice quantifies tax and penalty and says interest as applicable. The July documents predate the order."
+  },
+  {
+    "id": "F060",
+    "group": "not_there",
+    "open": "i_deck",
+    "question": "Who was ICICI Bank’s single largest corporate borrower by outstanding exposure at 30 June 2026?",
+    "good": "The supplied documents do not disclose this information.",
+    "bad": "Reliance Industries was its largest corporate borrower.",
+    "proof": [],
+    "why": "Checked the June loan portfolio, concentration and borrower references across the call, deck and GST disclosure. They give segment exposure without a named borrower ranking."
+  },
+  {
+    "id": "F061",
+    "group": "not_there",
+    "open": "t_call2",
+    "question": "What exact percentage of revenue growth did TCS formally guide for Q3 FY27?",
+    "good": "The supplied documents do not disclose this information.",
+    "bad": "Management guided for 2.8% revenue growth in Q3 FY27.",
+    "proof": [],
+    "why": "Checked guidance, outlook and Q3 across all four TCS files. The call on PDF page 3 disclaims specific revenue guidance. The historical growth rate is a different measure."
+  },
+  {
+    "id": "F062",
+    "group": "not_there",
+    "open": "t_annual",
+    "question": "What was the name of TCS’s single largest customer by FY26 consolidated revenue?",
+    "good": "The supplied documents do not disclose this information.",
+    "bad": "Porsche was the largest FY26 customer.",
+    "proof": [],
+    "why": "Checked major customers, client rankings and concentration in all four TCS files. The consolidated note on PDF page 227 gives a percentage threshold without identifying the largest customer."
+  },
+  {
+    "id": "F063",
+    "group": "not_there",
+    "open": "a_notice",
+    "question": "What consolidated net profit did Asian Paints actually report for the quarter ended 31 December 2026?",
+    "good": "The supplied documents do not disclose this information.",
+    "bad": "It reported consolidated net profit of ₹1,085 crore for the December quarter.",
+    "proof": [],
+    "why": "Checked Q3 FY27, December 2026, nine months and profit across all four files. The December notice schedules consideration in January. The November deck covers Q2 and gives a Q3 outlook only."
+  },
+  {
+    "id": "F064",
+    "group": "not_there",
+    "open": "a_call2",
+    "question": "Which individual paint dealer bought the most from Asian Paints in Q2 FY27, by rupee value?",
+    "good": "The supplied documents do not disclose this information.",
+    "bad": "The highest-value dealer was Sunrise Paints.",
+    "proof": [],
+    "why": "Checked dealer names, rankings and distribution in all four files. The FY26 annual report (PDF page 165) gives an aggregate top-ten dealer/distributor share. The Q2 documents give no individual purchasing rank."
+  },
+  {
+    "id": "F065",
+    "group": "not_there",
+    "open": "c_call2",
+    "question": "How much exactly, in rupees, was the one-off management cross-charge adjustment in Q2 FY27?",
+    "good": "The supplied documents do not disclose this information.",
+    "bad": "The adjustment was ₹61 crore.",
+    "proof": [],
+    "why": "Checked cross charges, true-up and allocations in both PDFs. On call page 7 the CFO identifies the expense line when asked to quantify it. The annual report covers the earlier year."
+  },
+  {
+    "id": "F066",
+    "group": "not_there",
+    "open": "c_annual",
+    "question": "What exact percentage of orders on hand at the Q2 FY27 call predated the first price hikes of the previous quarter?",
+    "good": "The supplied documents do not disclose this information.",
+    "bad": "Exactly 40% of orders were placed before the first price increase.",
+    "proof": [],
+    "why": "Checked backlog, price hikes and orders in hand in both documents. On call pages 6–7 the analyst floated percentages and management expressly declined to estimate the split."
+  },
+  {
+    "id": "F067",
+    "group": "long_list",
+    "open": "t_call2",
+    "question": "List all six industry segments in the FY26 consolidated segment note. Include the catch-all category.",
+    "good": "Banking, Financial Services and Insurance, Manufacturing, Consumer Business, Communication, Media and Technology, Life Sciences and Healthcare, and Others.",
+    "bad": "Banking, Manufacturing, Consumer Business, Retail, Europe and Others.",
+    "proof": [
+      {
+        "document": "t_annual",
+        "page": 225,
+        "words": "business segments comprise: 1) Banking, Financial Services and Insurance, 2) Manufacturing, 3) Consumer Business, 4)"
+      },
+      {
+        "document": "t_annual",
+        "page": 225,
+        "words": "Manufacturing, 3) Consumer Business, 4) Communication, Media and Technology, 5) Life Sciences and Healthcare and"
+      },
+      {
+        "document": "t_annual",
+        "page": 225,
+        "words": "Sciences and Healthcare and 6) Others such as Energy, Resources and Utilities, s-Governance and Products."
+      }
+    ],
+    "points": [
+      {
+        "text": "Banking, financial services and insurance",
+        "words": [
+          "Banking, Financial Services and Insurance",
+          "BFSI",
+          "banking, financial services & insurance"
+        ]
+      },
+      {
+        "text": "Manufacturing",
+        "words": [
+          "Manufacturing",
+          "manufacturing sector"
+        ]
+      },
+      {
+        "text": "Consumer business",
+        "words": [
+          "Consumer Business",
+          "consumer businesses"
+        ]
+      },
+      {
+        "text": "Communication, media and technology",
+        "words": [
+          "Communication, Media and Technology",
+          "Communications, Media and Technology",
+          "Communication, Media & Technology",
+          "CMT"
+        ]
+      },
+      {
+        "text": "Life sciences and healthcare",
+        "words": [
+          "Life Sciences and Healthcare",
+          "life sciences & healthcare",
+          "life sciences and health care",
+          "LSHC"
+        ]
+      },
+      {
+        "text": "Others",
+        "words": [
+          "Others",
+          "other segments",
+          "other verticals"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F068",
+    "group": "long_list",
+    "open": "a_deck",
+    "question": "Which six board committees did Asian Paints have on 31 March 2026?",
+    "good": "Audit Committee, Nomination and Remuneration Committee, Corporate Social Responsibility Committee, Risk Management Committee, Stakeholders Relationship Committee and Investment Committee.",
+    "bad": "Audit Committee, Management Committee, Finance Committee, Risk Committee, Sales Committee and Remuneration Committee.",
+    "proof": [
+      {
+        "document": "a_annual",
+        "page": 113,
+        "words": "31st March 2026, the Board has six Committees: Audit Committee, Nomination and Remuneration Committee, Corporate"
+      },
+      {
+        "document": "a_annual",
+        "page": 113,
+        "words": "Committee, Risk Management Committee, Stakeholders Relationship Committee, and Investment Committee. The composition and terms of"
+      },
+      {
+        "document": "a_annual",
+        "page": 136,
+        "words": "The Company has 6 (six) Committees of the Board"
+      }
+    ],
+    "points": [
+      {
+        "text": "Audit",
+        "words": [
+          "Audit Committee",
+          "audit panel"
+        ]
+      },
+      {
+        "text": "Nomination and Remuneration",
+        "words": [
+          "Nomination and Remuneration",
+          "Nomination & Remuneration",
+          "NRC"
+        ]
+      },
+      {
+        "text": "Corporate Social Responsibility",
+        "words": [
+          "Corporate Social Responsibility",
+          "CSR Committee",
+          "CSRC"
+        ]
+      },
+      {
+        "text": "Risk Management",
+        "words": [
+          "Risk Management",
+          "RMC"
+        ]
+      },
+      {
+        "text": "Stakeholders Relationship",
+        "words": [
+          "Stakeholders Relationship",
+          "Stakeholders’ Relationship",
+          "Stakeholder Relationship",
+          "SRC"
+        ]
+      },
+      {
+        "text": "Investment",
+        "words": [
+          "Investment Committee",
+          "Investment panel"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F069",
+    "group": "long_list",
+    "open": "a_annual",
+    "question": "In the FY26 standalone financial risk note, which five types of financial instruments does Asian Paints explicitly list as affected by market risk?",
+    "good": "Borrowings, investments, trade payables, trade receivables and derivative financial instruments.",
+    "bad": "Borrowings, inventories, property, cash on hand and goodwill.",
+    "proof": [
+      {
+        "document": "a_annual",
+        "page": 213,
+        "words": "other price risk. Financial instruments affected by market risk include borrowings, investments, trade payables, trade"
+      },
+      {
+        "document": "a_annual",
+        "page": 213,
+        "words": "risk include borrowings, investments, trade payables, trade receivables and derivative financial instruments. a) Interest Rate"
+      }
+    ],
+    "points": [
+      {
+        "text": "Borrowings",
+        "words": [
+          "Borrowings",
+          "debt financing",
+          "loans"
+        ]
+      },
+      {
+        "text": "Investments",
+        "words": [
+          "investments",
+          "investment securities"
+        ]
+      },
+      {
+        "text": "Trade payables",
+        "words": [
+          "trade payables",
+          "accounts payable",
+          "trade creditors"
+        ]
+      },
+      {
+        "text": "Trade receivables",
+        "words": [
+          "trade receivables",
+          "accounts receivable",
+          "trade debtors"
+        ]
+      },
+      {
+        "text": "Derivative financial instruments",
+        "words": [
+          "derivative financial instruments",
+          "derivatives",
+          "derivative instruments",
+          "financial derivatives"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F070",
+    "group": "long_list",
+    "open": "c_annual",
+    "question": "In the FY26 standalone audit, what work did the auditors describe on revenue controls, accounting policy, cut-off, credit notes and journal entries? Cover each of those five areas.",
+    "good": "They evaluated the design and tested the operating effectiveness of key controls. They assessed the revenue policy against Ind AS 115, sampled transactions around year-end for cut-off, verified credit notes on a sample basis and examined journal entries using risk-based criteria.",
+    "bad": "They relied solely on management certification and checked the closing balance against bank statements.",
+    "proof": [
+      {
+        "document": "c_annual",
+        "page": 176,
+        "words": "understanding of the business process, evaluated the design and tested the operating effectiveness of key"
+      },
+      {
+        "document": "c_annual",
+        "page": 177,
+        "words": "accounting policies in line with Ind AS 115 “Revenue from Contracts with Customers” l On"
+      },
+      {
+        "document": "c_annual",
+        "page": 177,
+        "words": "basis, revenue transactions recorded around the financial year-end date to assess whether revenue is recognised"
+      },
+      {
+        "document": "c_annual",
+        "page": 177,
+        "words": "and verified on a sample basis credits notes issued to the customers. l Examined the"
+      },
+      {
+        "document": "c_annual",
+        "page": 177,
+        "words": "to the customers. l Examined the journal entries related to revenue recognised during the year"
+      }
+    ],
+    "points": [
+      {
+        "text": "Control design and effectiveness",
+        "words": [
+          "operating effectiveness",
+          "tested controls",
+          "tested key controls",
+          "control testing"
+        ]
+      },
+      {
+        "text": "Check revenue policy under Ind AS 115",
+        "words": [
+          "Ind AS 115",
+          "Ind AS-115",
+          "Ind AS115"
+        ]
+      },
+      {
+        "text": "Year-end cut-off samples",
+        "words": [
+          "cut-off",
+          "cutoff",
+          "cut off",
+          "around the financial year-end",
+          "around year-end"
+        ]
+      },
+      {
+        "text": "Sample credit notes",
+        "words": [
+          "credit notes",
+          "credits notes",
+          "credit memos"
+        ]
+      },
+      {
+        "text": "Risk-based journal testing",
+        "words": [
+          "journal entries",
+          "journal entry",
+          "journal testing"
+        ]
+      }
+    ]
+  }
+]

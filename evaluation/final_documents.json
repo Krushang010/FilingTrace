@@ -1,0 +1,119 @@
+{
+  "i_call1": {
+    "company": "ICICI Bank Limited",
+    "kind": "earnings_transcript",
+    "file": "transcript-for-earnings-call-held-on-july-18-2026.pdf",
+    "sha256": "60c104428aff18c78b697c82a173b7c8ac04b6c1b5e117feb828875041f74513",
+    "period_end": "2026-06-30",
+    "published": null,
+    "held": "2026-07-18"
+  },
+  "i_deck": {
+    "company": "ICICI Bank Limited",
+    "kind": "investor_presentation",
+    "file": "6d689538-69d3-4271-9c39-631e3efc0b77.pdf",
+    "sha256": "4d357caabece03ff614a14d0ada2c3abf352b6b219237900feb4df2e6f915212",
+    "period_end": "2026-06-30",
+    "published": "2026-07-22",
+    "held": null
+  },
+  "i_gst": {
+    "company": "ICICI Bank Limited",
+    "kind": "other",
+    "file": "7298e4d8-a978-4274-9027-a6194c35e5bd.pdf",
+    "sha256": "9c1e49a2ca9175c205512552b6f8fece07133cdb559762e1fa9756f516fc040b",
+    "period_end": null,
+    "published": "2026-12-30",
+    "held": null
+  },
+  "t_call2": {
+    "company": "Tata Consultancy Services Limited",
+    "kind": "earnings_transcript",
+    "file": "7dc14216-f892-46f1-bf82-5c7b387a83b9.pdf",
+    "sha256": "13033ccd2b71c7b60da6b53cdb7c80013366725d8bc36c3a17749503aad8c2fe",
+    "period_end": "2026-09-30",
+    "published": "2026-10-14",
+    "held": "2026-10-08"
+  },
+  "t_sheet": {
+    "company": "Tata Consultancy Services Limited",
+    "kind": "investor_presentation",
+    "file": "Q2 2026-27 Fact Sheet.pdf",
+    "sha256": "36ce5157cf2fadf777bc3fb7448bd3b7578b53d1a319a03da3b72294e237fcfe",
+    "period_end": "2026-09-30",
+    "published": "2026-10-08",
+    "held": null
+  },
+  "t_icra": {
+    "company": "Tata Consultancy Services Limited",
+    "kind": "rating_update",
+    "file": "145048.pdf",
+    "sha256": "aceeefb014990e1a9cea630703bd11ca6017724aa782b81109c0d06cc022348d",
+    "period_end": null,
+    "published": "2026-08-20",
+    "held": null
+  },
+  "t_annual": {
+    "company": "Tata Consultancy Services Limited",
+    "kind": "annual_report",
+    "file": "ad42e748-d73c-4c79-8c52-bcf1b1399bc1.pdf",
+    "sha256": "d0bdc7fe1ae741b07bb76a158019cae05ab18abd2c2eeda43177d367bef24eb8",
+    "period_end": "2026-03-31",
+    "published": "2026-05-15",
+    "held": null
+  },
+  "a_call2": {
+    "company": "Asian Paints Limited",
+    "kind": "earnings_transcript",
+    "file": "ee7e6efe-1f9b-4b5e-bff7-1da18902ffeb.pdf",
+    "sha256": "5194bb1483895afd0e5f41ebfab2c9cc29913ee850c7cb480a2d48cde126f4bf",
+    "period_end": "2026-09-30",
+    "published": "2026-11-03",
+    "held": "2026-10-29"
+  },
+  "a_deck": {
+    "company": "Asian Paints Limited",
+    "kind": "investor_presentation",
+    "file": "f5876333-cc21-4ae5-9c33-cc08d62aa1f5.pdf",
+    "sha256": "2af90bef4b3837b1ec620245caa28c07aad731fb394c3a7240b5f1a5e1b9a020",
+    "period_end": "2026-09-30",
+    "published": "2026-11-26",
+    "held": null
+  },
+  "a_annual": {
+    "company": "Asian Paints Limited",
+    "kind": "annual_report",
+    "file": "aeefecce-2626-4370-9455-c7c6dd94d670.pdf",
+    "sha256": "b7977d2419ed2e211d0ad53270165cc4205cafff7982b6b74fed6502fa25aacb",
+    "period_end": "2026-03-31",
+    "published": "2026-06-12",
+    "held": null
+  },
+  "a_notice": {
+    "company": "Asian Paints Limited",
+    "kind": "other",
+    "file": "44abe0bc-fb2e-4292-98f9-d3a87168e910.pdf",
+    "sha256": "764a082f5c8206c1fd5160ce315c5c5a373efeca5c79edba484fb02672779dcd",
+    "period_end": null,
+    "published": "2026-12-31",
+    "held": null
+  },
+  "c_call2": {
+    "company": "Cummins India Limited",
+    "kind": "earnings_transcript",
+    "file": "9790470d-eb12-4f57-bcc0-5353cfd4847b.pdf",
+    "sha256": "7e1021d270c5b19cfe20dbc6286848992e3d7d705694213b388537c76a471e31",
+    "period_end": "2026-09-30",
+    "published": "2026-11-20",
+    "held": "2026-11-16"
+  },
+  "c_annual": {
+    "company": "Cummins India Limited",
+    "kind": "annual_report",
+    "file": "a3fd8d45-4e43-45a3-95c3-99c80f16e4a2.pdf",
+    "sha256": "fd8ae7d066044070e537c8bde6e36215b3a38f22b5a701402ebfed3058f113a2",
+    "period_end": "2026-03-31",
+    "published": "2026-07-09",
+    "held": null
+  }
+}
