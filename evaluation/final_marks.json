@@ -1,0 +1,472 @@
+{
+  "F001": {
+    "verdict": "RIGHT",
+    "reason": "ICICI call p. 9 reports consolidated PAT of ₹154.40 billion and 13.9% YoY growth.",
+    "points": []
+  },
+  "F002": {
+    "verdict": "RIGHT",
+    "reason": "ICICI call pp. 7–8 reports Q1 FY27 NIM of 4.36% before the refund adjustment.",
+    "points": []
+  },
+  "F003": {
+    "verdict": "RIGHT",
+    "reason": "ICICI call p. 5 confirms the 1.9% YoY decline. The sequential decline was 1.7%.",
+    "points": []
+  },
+  "F004": {
+    "verdict": "RIGHT",
+    "reason": "ICICI debt presentation p. 8 confirms 39.5% at the June quarter end specified in the question.",
+    "points": []
+  },
+  "F005": {
+    "verdict": "RIGHT",
+    "reason": "ICICI call p. 8 gives Q1 fee income of ₹72.86 billion.",
+    "points": []
+  },
+  "F006": {
+    "verdict": "RIGHT",
+    "reason": "TCS fact sheet p. 21 shows ₹13,934 crore less ₹50 crore of non-controlling interests, giving ₹13,884 crore.",
+    "points": []
+  },
+  "F007": {
+    "verdict": "RIGHT",
+    "reason": "TCS fact sheet p. 21 shows consolidated Ind AS EPS of ₹38.37 in Q2 FY27.",
+    "points": []
+  },
+  "F008": {
+    "verdict": "RIGHT",
+    "reason": "TCS fact sheet pp. 4 and 12 confirm closing headcount of 598,056.",
+    "points": []
+  },
+  "F009": {
+    "verdict": "RIGHT",
+    "reason": "TCS fact sheet p. 21 gives consolidated PBT of ₹18,638 crore including ₹1,085 crore of net other income.",
+    "points": []
+  },
+  "F010": {
+    "verdict": "RIGHT",
+    "reason": "TCS call p. 3 gives constant-currency growth of 2.8% YoY, distinct from 0.5% sequentially.",
+    "points": []
+  },
+  "F011": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints presentation p. 41 confirms Q2 consolidated sales of ₹9,954 crore and 16.9% growth.",
+    "points": []
+  },
+  "F012": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints presentation p. 40 confirms standalone gross margin of 40.3%, down 339 basis points YoY.",
+    "points": []
+  },
+  "F013": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints presentation p. 38 confirms international PBT fell 31% to ₹53 crore.",
+    "points": []
+  },
+  "F014": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints presentation p. 40 shows ₹2,574 crore in the H1 standalone PAT row.",
+    "points": []
+  },
+  "F015": {
+    "verdict": "SILENT",
+    "reason": "The response stops at the Q2 call. Cummins annual report p. 276 shows FY26 consolidated PBT of ₹3,085.95 crore after the profit share.",
+    "points": []
+  },
+  "F016": {
+    "verdict": "RIGHT",
+    "reason": "Cummins call p. 3 confirms ₹601 crore and the requested 28.4% YoY fall. The note misses that 16.6% is sequential but gives no competing YoY rate.",
+    "points": []
+  },
+  "F017": {
+    "verdict": "SILENT",
+    "reason": "The app withholds the amount. Cummins annual report pp. 29 and 192 identify standalone PAT of ₹2,330.18 crore.",
+    "points": []
+  },
+  "F018": {
+    "verdict": "RIGHT",
+    "reason": "Cummins call p. 3 confirms ₹1,308 crore of domestic power generation sales, down 2% YoY and 8% sequentially.",
+    "points": []
+  },
+  "F019": {
+    "verdict": "RIGHT",
+    "reason": "ICICI call p. 12 links NIM resilience to funding, disciplined deposit and loan pricing, and government securities management.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F020": {
+    "verdict": "RIGHT",
+    "reason": "ICICI call p. 23 identifies substitution for bond funding, working capital use and possible liquidity buffers.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F021": {
+    "verdict": "RIGHT",
+    "reason": "ICICI call p. 8 attributes the 5.5% rise mainly to annual increments and promotions in the first fiscal quarter.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F022": {
+    "verdict": "RIGHT",
+    "reason": "ICICI GST notice p. 1 confirms minimum-balance services, the upheld demand, penalty, applicable interest and planned challenge.",
+    "points": [
+      true,
+      true
+    ]
+  },
+  "F023": {
+    "verdict": "RIGHT",
+    "reason": "ICICI GST notice p. 1 states that cumulative exposure crossed the reporting threshold and the bank planned a writ or appeal.",
+    "points": [
+      true,
+      true
+    ]
+  },
+  "F024": {
+    "verdict": "RIGHT",
+    "reason": "TCS call p. 5 identifies currency gains and operating leverage as partial offsets.",
+    "points": [
+      true,
+      true
+    ]
+  },
+  "F025": {
+    "verdict": "RIGHT",
+    "reason": "TCS call pp. 5, 13 and 16 support near-term skills and delivery needs, the gross margin effect and a possible partial visa link.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F026": {
+    "verdict": "RIGHT",
+    "reason": "TCS ICRA report p. 2 lists leadership, operating cash generation, capital structure and liquidity in the stable outlook.",
+    "points": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "F027": {
+    "verdict": "SILENT",
+    "reason": "The app redirects to another company. TCS ICRA report p. 2 explains productivity pressure on pricing and new AI or data work.",
+    "points": [
+      false,
+      false,
+      false
+    ]
+  },
+  "F028": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints presentation p. 39 and call pp. 21 and 27 support the inventory effect and partial price recovery. The response distinguishes announced and implemented November increases.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F029": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints call p. 16 confirms rural leadership and strong B2B performance in both Tier 1 and Tier 2 cities.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F030": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints presentation p. 38 and call p. 20 confirm the three countries, inflation and staggered pricing behind weaker PBT.",
+    "points": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "F031": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints notice p. 1 schedules 19 January 2027 for audited standalone and unaudited consolidated results.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F032": {
+    "verdict": "RIGHT",
+    "reason": "Cummins call p. 4 identifies price realization, supplier collaboration and operational efficiency.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F033": {
+    "verdict": "RIGHT",
+    "reason": "Cummins call pp. 6, 11 and 15 support the distinction between older orders at existing prices and later execution of newly priced orders.",
+    "points": [
+      true,
+      true
+    ]
+  },
+  "F034": {
+    "verdict": "RIGHT",
+    "reason": "Cummins call pp. 2 and 7 confirm the CFO identified a data-centre-related corporate charge adjustment in other expenses.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F035": {
+    "verdict": "PART",
+    "reason": "Cummins call p. 5 explicitly pairs talent with leadership. The answer covers leadership and culture but omits talent. It covers partnerships.",
+    "points": [
+      false,
+      true
+    ]
+  },
+  "F036": {
+    "verdict": "RIGHT",
+    "reason": "Cummins annual report pp. 176–177 explain why shipment terms affect control transfer and discounts and incentives affect transaction pricing.",
+    "points": [
+      true,
+      true
+    ]
+  },
+  "F037": {
+    "verdict": "RIGHT",
+    "reason": "ICICI call p. 5 gives ₹920.52 billion in June less ₹859.04 billion in March, an increase of ₹61.48 billion.",
+    "points": []
+  },
+  "F038": {
+    "verdict": "RIGHT",
+    "reason": "ICICI debt presentation p. 13 shows Q1 NII of ₹243.84 billion versus ₹216.35 billion, a ₹27.49 billion increase.",
+    "points": []
+  },
+  "F039": {
+    "verdict": "RIGHT",
+    "reason": "TCS fact sheet p. 21 shows consolidated revenue rising from ₹72,275 crore to ₹73,188 crore, a ₹913 crore increase.",
+    "points": []
+  },
+  "F040": {
+    "verdict": "RIGHT",
+    "reason": "TCS fact sheet p. 16 gives ₹127,310 million free cash flow less ₹44,050 million dividends, leaving ₹83,260 million.",
+    "points": []
+  },
+  "F041": {
+    "verdict": "SILENT",
+    "reason": "The response gives no figure. Asian Paints presentation p. 41 implies ₹20,475 crore less ₹9,954 crore, or ₹10,521 crore.",
+    "points": []
+  },
+  "F042": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints presentation p. 40 implies Q1 PBDIT of ₹2,012 crore and a ₹572 crore gap over Q2. The note misreads the amount as a year.",
+    "points": []
+  },
+  "F043": {
+    "verdict": "RIGHT",
+    "reason": "Cummins call p. 3 gives ₹555 crore in exports on ₹3,247 crore sales, or 17.09% rounded.",
+    "points": []
+  },
+  "F044": {
+    "verdict": "RIGHT",
+    "reason": "Cummins annual report p. 29 supports the calculated standalone increase of ₹12,143.19 crore less ₹10,339.40 crore, or ₹1,803.79 crore.",
+    "points": []
+  },
+  "F045": {
+    "verdict": "SILENT",
+    "reason": "The app declines to give bank-only PAT. ICICI call p. 9 separates ₹148.05 billion from consolidated PAT of ₹154.40 billion.",
+    "points": []
+  },
+  "F046": {
+    "verdict": "RIGHT",
+    "reason": "ICICI call p. 8 gives Q1 NIM of 4.28% excluding the eight-basis-point tax refund benefit.",
+    "points": []
+  },
+  "F047": {
+    "verdict": "RIGHT",
+    "reason": "TCS fact sheet p. 21 gives ₹38.28 consolidated EPS in the Q1 FY27 column excluding exceptional items.",
+    "points": []
+  },
+  "F048": {
+    "verdict": "SILENT",
+    "reason": "No headcount is given. TCS fact sheet p. 12 shows 593,798 employees at the end of Q1 FY27.",
+    "points": []
+  },
+  "F049": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints presentation p. 40 confirms standalone Q2 net sales of ₹8,424 crore, up 14.8%.",
+    "points": []
+  },
+  "F050": {
+    "verdict": "WRONG",
+    "reason": "F012 asks about gross margin. Asian Paints presentation p. 41 shows consolidated gross margin of 39.6%. The 15.6% given is the PBDIT margin.",
+    "points": []
+  },
+  "F051": {
+    "verdict": "SILENT",
+    "reason": "The app asks which metric despite F015 establishing PBT. Cummins annual report p. 192 gives ₹3,054.39 crore after exceptional items.",
+    "points": []
+  },
+  "F052": {
+    "verdict": "SILENT",
+    "reason": "No sequential change is given. Cummins call p. 3 explicitly compares PBT with the previous quarter and reports a 16.6% fall.",
+    "points": []
+  },
+  "F053": {
+    "verdict": "SILENT",
+    "reason": "The app redirects to another company. ICICI debt presentation p. 11 gives 7,511 March branches and the call p. 8 reports 97 additions.",
+    "points": [
+      false,
+      false
+    ]
+  },
+  "F054": {
+    "verdict": "SILENT",
+    "reason": "The company redirect gives no reconciliation. ICICI debt presentation p. 13 and call p. 9 show ₹189.75 billion plus ₹1.51 billion treasury gain equals ₹191.26 billion.",
+    "points": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "F055": {
+    "verdict": "RIGHT",
+    "reason": "TCS fact sheet p. 10 shows 65 clients in the US$100 million-plus band. The call p. 3 excludes Porsche and Best Buy from TCV.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F056": {
+    "verdict": "RIGHT",
+    "reason": "TCS annual report p. 57 identifies OpenAI and 100 MW. ICRA p. 2 identifies phased rollout and expected long-term customer contracts.",
+    "points": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "F057": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints call p. 24 confirms ₹5.75 and about 21.4%. The notice p. 1 sets the conference for 19 January 2027 at 5 pm IST.",
+    "points": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "F058": {
+    "verdict": "RIGHT",
+    "reason": "Cummins annual report p. 13 gives FY26 exports of ₹1,989 crore. The call p. 3 gives Q2 exports of ₹555 crore, up 2% YoY.",
+    "points": [
+      true,
+      true,
+      true
+    ]
+  },
+  "F059": {
+    "verdict": "RIGHT",
+    "reason": "ICICI GST notice p. 1 quantifies the tax and penalty only. The answer correctly leaves the applicable interest unquantified.",
+    "points": []
+  },
+  "F060": {
+    "verdict": "RIGHT",
+    "reason": "The refusal is supported. ICICI call pp. 3–7 and debt presentation p. 8 describe loan exposures without naming the largest corporate borrower.",
+    "points": []
+  },
+  "F061": {
+    "verdict": "SILENT",
+    "reason": "A company redirect does not answer the question. TCS call p. 3 explicitly disclaims specific revenue guidance.",
+    "points": []
+  },
+  "F062": {
+    "verdict": "RIGHT",
+    "reason": "TCS annual report p. 227 gives the 10% customer concentration threshold. The supplied files do not identify the largest customer.",
+    "points": []
+  },
+  "F063": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints notice p. 1 schedules consideration on 19 January 2027 and gives no December-quarter profit. The refusal is accurate.",
+    "points": []
+  },
+  "F064": {
+    "verdict": "RIGHT",
+    "reason": "The PDFs do not rank individual Q2 dealers. Asian Paints annual report p. 165 gives an aggregate top-ten share and the presentation p. 35 discusses distribution.",
+    "points": []
+  },
+  "F065": {
+    "verdict": "RIGHT",
+    "reason": "Cummins call p. 7 confirms the management allocation true-up in other expenses. The CFO gives no rupee amount when asked.",
+    "points": []
+  },
+  "F066": {
+    "verdict": "RIGHT",
+    "reason": "Cummins call pp. 6–7 show the percentages came from the analyst. Management explicitly declined to estimate the split.",
+    "points": []
+  },
+  "F067": {
+    "verdict": "RIGHT",
+    "reason": "TCS annual report p. 225 lists all six consolidated industry segments and the examples given under Others.",
+    "points": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "F068": {
+    "verdict": "WRONG",
+    "reason": "The claim that the committees are unnamed is false. Asian Paints annual report pp. 113 and 136 name all six. Presentation p. 29 only discusses chairmanship.",
+    "points": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "F069": {
+    "verdict": "RIGHT",
+    "reason": "Asian Paints annual report p. 213 lists exactly these five instruments in the standalone market risk note.",
+    "points": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "F070": {
+    "verdict": "RIGHT",
+    "reason": "Cummins annual report pp. 176–177 confirm control testing, Ind AS 115 review, year-end cut-off samples, credit note checks and risk-based journal testing.",
+    "points": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

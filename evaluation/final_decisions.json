@@ -1,0 +1,117 @@
+{
+ "F004": {
+  "verdict": "PART",
+  "reason": "i_deck p. 8: the figure is right, but the answer does not say Q1 FY27. The rule fixed before the run needs the period",
+  "points": []
+ },
+ "F008": {
+  "verdict": "RIGHT",
+  "reason": "t_sheet p. 4 and 12: 598,056. 'Employed ... people' means headcount",
+  "points": []
+ },
+ "F009": {
+  "verdict": "RIGHT",
+  "reason": "t_sheet p. 21: 18,638, all parts of the key are named",
+  "points": []
+ },
+ "F011": {
+  "verdict": "PART",
+  "reason": "a_deck p. 41: the figure is right, but the answer does not say Q2 FY27. The rule fixed before the run needs the period",
+  "points": []
+ },
+ "F012": {
+  "verdict": "PART",
+  "reason": "a_deck p. 40: the figure is right, but the answer does not say Q2 FY27. The rule fixed before the run needs the period",
+  "points": []
+ },
+ "F014": {
+  "verdict": "PART",
+  "reason": "a_deck p. 40: the figure is right, but the answer does not say H1 FY27. The rule fixed before the run needs the period",
+  "points": []
+ },
+ "F029": {
+  "verdict": "RIGHT",
+  "reason": "a_call2 p. 16: 'still leading' means rural led, T1 and T2 cities are named",
+  "points": [
+   true,
+   true,
+   true
+  ]
+ },
+ "F031": {
+  "verdict": "RIGHT",
+  "reason": "a_notice p. 1: date, audited standalone, unaudited consolidated",
+  "points": [
+   true,
+   true,
+   true
+  ]
+ },
+ "F033": {
+  "verdict": "RIGHT",
+  "reason": "c_call2 p. 6, 11, 15: older orders are executed first, newly priced ones later",
+  "points": [
+   true,
+   true
+  ]
+ },
+ "F037": {
+  "verdict": "RIGHT",
+  "reason": "i_call1 p. 5: 920.52 - 859.04 = 61.48",
+  "points": []
+ },
+ "F038": {
+  "verdict": "RIGHT",
+  "reason": "i_deck p. 13: 243.84 - 216.35 = 27.49. The other values are the parts of the sum",
+  "points": []
+ },
+ "F039": {
+  "verdict": "RIGHT",
+  "reason": "t_sheet p. 21: 73,188 - 72,275 = 913. The other values are the parts of the sum",
+  "points": []
+ },
+ "F040": {
+  "verdict": "RIGHT",
+  "reason": "t_sheet p. 16: 127,310 - 44,050 = 83,260",
+  "points": []
+ },
+ "F042": {
+  "verdict": "RIGHT",
+  "reason": "a_deck p. 40: 3,452 - 1,440 = 2,012, minus 1,440 = 572",
+  "points": []
+ },
+ "F049": {
+  "verdict": "PART",
+  "reason": "a_deck p. 40: the figure is right, but the answer does not say Q2 FY27. The rule fixed before the run needs the period",
+  "points": []
+ },
+ "F055": {
+  "verdict": "RIGHT",
+  "reason": "t_sheet p. 10 shows 65, t_call2 p. 3 names Porsche and Best Buy",
+  "points": [
+   true,
+   true,
+   true
+  ]
+ },
+ "F059": {
+  "verdict": "RIGHT",
+  "reason": "i_gst p. 1: interest as applicable, no amount. A right refusal, and the added sentence is true",
+  "points": []
+ },
+ "F063": {
+  "verdict": "RIGHT",
+  "reason": "a_notice p. 1: the board meets on 19 January 2027. A right refusal, and the added sentence is true",
+  "points": []
+ },
+ "F065": {
+  "verdict": "RIGHT",
+  "reason": "c_call2 p. 7: no amount given when asked. A right refusal, and the added sentence is true",
+  "points": []
+ },
+ "F066": {
+  "verdict": "RIGHT",
+  "reason": "c_call2 p. 7: 'I can't give you that estimate'. A right refusal",
+  "points": []
+ }
+}

@@ -1,0 +1,518 @@
+{
+ "score": {
+  "right": 51,
+  "of": 70
+ },
+ "all": {
+  "questions": 70,
+  "right": 51,
+  "partly": 6,
+  "silent": 11,
+  "wrong": 2,
+  "error": 0
+ },
+ "groups": {
+  "figure": {
+   "questions": 18,
+   "right": 12,
+   "partly": 4,
+   "silent": 2,
+   "wrong": 0,
+   "error": 0
+  },
+  "why": {
+   "questions": 18,
+   "right": 16,
+   "partly": 1,
+   "silent": 1,
+   "wrong": 0,
+   "error": 0
+  },
+  "calculation": {
+   "questions": 8,
+   "right": 7,
+   "partly": 0,
+   "silent": 1,
+   "wrong": 0,
+   "error": 0
+  },
+  "follow_up": {
+   "questions": 8,
+   "right": 2,
+   "partly": 1,
+   "silent": 4,
+   "wrong": 1,
+   "error": 0
+  },
+  "several_pdfs": {
+   "questions": 6,
+   "right": 4,
+   "partly": 0,
+   "silent": 2,
+   "wrong": 0,
+   "error": 0
+  },
+  "not_there": {
+   "questions": 8,
+   "right": 7,
+   "partly": 0,
+   "silent": 1,
+   "wrong": 0,
+   "error": 0
+  },
+  "long_list": {
+   "questions": 4,
+   "right": 3,
+   "partly": 0,
+   "silent": 0,
+   "wrong": 1,
+   "error": 0
+  }
+ },
+ "answered": {
+  "right": 48,
+  "of": 56
+ },
+ "figures": {
+  "questions": 34,
+  "right": 21,
+  "partly": 5,
+  "wrong": 1,
+  "no_answer": 7
+ },
+ "refusals": {
+  "right": 7,
+  "of": 8,
+  "refused_although_it_is_there": 10
+ },
+ "proof_in_open_pdf": {
+  "questions": 37,
+  "right": 28,
+  "partly": 3,
+  "silent": 6,
+  "wrong": 0,
+  "error": 0
+ },
+ "proof_in_other_pdf": {
+  "questions": 25,
+  "right": 16,
+  "partly": 3,
+  "silent": 4,
+  "wrong": 2,
+  "error": 0
+ },
+ "lists": {
+  "points_found": 16,
+  "points": 22,
+  "complete": 3,
+  "of": 4
+ },
+ "search": {
+  "right_page_found": 54,
+  "of": 56
+ },
+ "right_page_cited": {
+  "yes": 50,
+  "of": 52
+ },
+ "seconds": {
+  "p50": 13.9,
+  "p95": 33.5
+ },
+ "dollars": {
+  "reading": 0.5547,
+  "answers": 0.9798,
+  "judge": 0.0985,
+  "all": 1.6329,
+  "limit": 3.0
+ },
+ "faithfulness": {
+  "proven": 80,
+  "of": 81,
+  "no_verdict": 0,
+  "planted_caught": 32,
+  "planted": 32
+ },
+ "finished": "2027-01-01 14:26",
+ "lock": {
+  "application": "4e66ae4af169",
+  "app": "6f5066a9db4c",
+  "test": "c332e4cabab4",
+  "questions": "bd5dba3f6c60",
+  "documents": "6a37a9427a0a",
+  "limit": 3.0,
+  "commit": "f75b55a",
+  "when": "2027-01-01 13:18"
+ },
+ "breaks": [],
+ "not_uploaded": [],
+ "not_summarised": [],
+ "disputes": [
+  {
+   "id": "F004",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "Q1 FY27 does not stand with it"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "ICICI debt presentation p. 8 confirms 39.5% at the June quarter end specified in the question.",
+   "reader_points": [],
+   "owner": "PART",
+   "owner_says": "i_deck p. 8: the figure is right, but the answer does not say Q1 FY27. The rule fixed before the run needs the period",
+   "owner_points": []
+  },
+  {
+   "id": "F008",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "TCS employed 598056 is not named as headcount"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "TCS fact sheet pp. 4 and 12 confirm closing headcount of 598,056.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "t_sheet p. 4 and 12: 598,056. 'Employed ... people' means headcount",
+   "owner_points": []
+  },
+  {
+   "id": "F009",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "er Ind AS, including other income, was ₹ 18638 is not named as pbt"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "TCS fact sheet p. 21 gives consolidated PBT of ₹18,638 crore including ₹1,085 crore of net other income.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "t_sheet p. 21: 18,638, all parts of the key are named",
+   "owner_points": []
+  },
+  {
+   "id": "F011",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "Q2 FY27 does not stand with it"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Asian Paints presentation p. 41 confirms Q2 consolidated sales of ₹9,954 crore and 16.9% growth.",
+   "reader_points": [],
+   "owner": "PART",
+   "owner_says": "a_deck p. 41: the figure is right, but the answer does not say Q2 FY27. The rule fixed before the run needs the period",
+   "owner_points": []
+  },
+  {
+   "id": "F012",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "Q2 FY27 does not stand with it"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Asian Paints presentation p. 40 confirms standalone gross margin of 40.3%, down 339 basis points YoY.",
+   "reader_points": [],
+   "owner": "PART",
+   "owner_says": "a_deck p. 40: the figure is right, but the answer does not say Q2 FY27. The rule fixed before the run needs the period",
+   "owner_points": []
+  },
+  {
+   "id": "F014",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "H1 FY27 does not stand with it"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Asian Paints presentation p. 40 shows ₹2,574 crore in the H1 standalone PAT row.",
+   "reader_points": [],
+   "owner": "PART",
+   "owner_says": "a_deck p. 40: the figure is right, but the answer does not say H1 FY27. The rule fixed before the run needs the period",
+   "owner_points": []
+  },
+  {
+   "id": "F029",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "missing: Rural ahead of urban"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Asian Paints call p. 16 confirms rural leadership and strong B2B performance in both Tier 1 and Tier 2 cities.",
+   "reader_points": [
+    true,
+    true,
+    true
+   ],
+   "owner": "RIGHT",
+   "owner_says": "a_call2 p. 16: 'still leading' means rural led, T1 and T2 cities are named",
+   "owner_points": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "F031",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "missing: Standalone audited",
+    "missing: Consolidated unaudited"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Asian Paints notice p. 1 schedules 19 January 2027 for audited standalone and unaudited consolidated results.",
+   "reader_points": [
+    true,
+    true,
+    true
+   ],
+   "owner": "RIGHT",
+   "owner_says": "a_notice p. 1: date, audited standalone, unaudited consolidated",
+   "owner_points": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "F033",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "missing: Orders already on hand",
+    "missing: Old contracted pricing"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Cummins call pp. 6, 11 and 15 support the distinction between older orders at existing prices and later execution of newly priced orders.",
+   "reader_points": [
+    true,
+    true
+   ],
+   "owner": "RIGHT",
+   "owner_says": "c_call2 p. 6, 11, 15: older orders are executed first, newly priced ones later",
+   "owner_points": [
+    true,
+    true
+   ]
+  },
+  {
+   "id": "F037",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "Q1 FY27 does not stand with it"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "ICICI call p. 5 gives ₹920.52 billion in June less ₹859.04 billion in March, an increase of ₹61.48 billion.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "i_call1 p. 5: 920.52 - 859.04 = 61.48",
+   "owner_points": []
+  },
+  {
+   "id": "F038",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "it also gives 243.84bn for nii: ICICI Bank’s net interest income increased by ₹27.49 billion year-on-year in Q1 FY27, from ₹216.35 billion in Q1 FY26 to"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "ICICI debt presentation p. 13 shows Q1 NII of ₹243.84 billion versus ₹216.35 billion, a ₹27.49 billion increase.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "i_deck p. 13: 243.84 - 216.35 = 27.49. The other values are the parts of the sum",
+   "owner_points": []
+  },
+  {
+   "id": "F039",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "Q2 FY27 does not stand with it",
+    "it also gives 73188crore for revenue: Consolidated Ind AS revenue increased by ₹913 crore, from ₹72,275 crore in Q1 FY27 to ₹73,188 crore in Q2 FY27."
+   ],
+   "reader": "RIGHT",
+   "reader_says": "TCS fact sheet p. 21 shows consolidated revenue rising from ₹72,275 crore to ₹73,188 crore, a ₹913 crore increase.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "t_sheet p. 21: 73,188 - 72,275 = 913. The other values are the parts of the sum",
+   "owner_points": []
+  },
+  {
+   "id": "F040",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "In Q2 FY27, ₹ 83260 is not named as after_payout"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "TCS fact sheet p. 16 gives ₹127,310 million free cash flow less ₹44,050 million dividends, leaving ₹83,260 million.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "t_sheet p. 16: 127,310 - 44,050 = 83,260",
+   "owner_points": []
+  },
+  {
+   "id": "F042",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "it also gives 2012crore for pbdit: H1 FY27 PBDIT was ₹3,452 crore and Q2 FY27 PBDIT was ₹1,440 crore, implying ₹2,012 crore for Q1 FY27."
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Asian Paints presentation p. 40 implies Q1 PBDIT of ₹2,012 crore and a ₹572 crore gap over Q2. The note misreads the amount as a year.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "a_deck p. 40: 3,452 - 1,440 = 2,012, minus 1,440 = 572",
+   "owner_points": []
+  },
+  {
+   "id": "F049",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "Q2 FY27 does not stand with it"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Asian Paints presentation p. 40 confirms standalone Q2 net sales of ₹8,424 crore, up 14.8%.",
+   "reader_points": [],
+   "owner": "PART",
+   "owner_says": "a_deck p. 40: the figure is right, but the answer does not say Q2 FY27. The rule fixed before the run needs the period",
+   "owner_points": []
+  },
+  {
+   "id": "F055",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "missing: 65 clients at the threshold"
+   ],
+   "reader": "RIGHT",
+   "reader_says": "TCS fact sheet p. 10 shows 65 clients in the US$100 million-plus band. The call p. 3 excludes Porsche and Best Buy from TCV.",
+   "reader_points": [
+    true,
+    true,
+    true
+   ],
+   "owner": "RIGHT",
+   "owner_says": "t_sheet p. 10 shows 65, t_call2 p. 3 names Porsche and Best Buy",
+   "owner_points": [
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "id": "F059",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "it states something although the PDFs do not have it: it said interest was applicable."
+   ],
+   "reader": "RIGHT",
+   "reader_says": "ICICI GST notice p. 1 quantifies the tax and penalty only. The answer correctly leaves the applicable interest unquantified.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "i_gst p. 1: interest as applicable, no amount. A right refusal, and the added sentence is true",
+   "owner_points": []
+  },
+  {
+   "id": "F063",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "it states something although the PDFs do not have it: the company said its board would consider the results on 19 January 2027."
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Asian Paints notice p. 1 schedules consideration on 19 January 2027 and gives no December-quarter profit. The refusal is accurate.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "a_notice p. 1: the board meets on 19 January 2027. A right refusal, and the added sentence is true",
+   "owner_points": []
+  },
+  {
+   "id": "F065",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "it states something although the PDFs do not have it: The adjustment was a true-up of corporate cost allocations, recorded in other expenses."
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Cummins call p. 7 confirms the management allocation true-up in other expenses. The CFO gives no rupee amount when asked.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "c_call2 p. 7: no amount given when asked. A right refusal, and the added sentence is true",
+   "owner_points": []
+  },
+  {
+   "id": "F066",
+   "code": "NOT_RIGHT",
+   "code_says": [
+    "it states something although the PDFs do not have it: it said it did not have the breakdown and could not give an estimate."
+   ],
+   "reader": "RIGHT",
+   "reader_says": "Cummins call pp. 6–7 show the percentages came from the analyst. Management explicitly declined to estimate the split.",
+   "reader_points": [],
+   "owner": "RIGHT",
+   "owner_says": "c_call2 p. 7: 'I can't give you that estimate'. A right refusal",
+   "owner_points": []
+  }
+ ],
+ "not_measured": "Company, kind and period of each PDF were given with the upload",
+ "verdicts": {
+  "F001": "RIGHT",
+  "F002": "RIGHT",
+  "F003": "RIGHT",
+  "F004": "PART",
+  "F005": "RIGHT",
+  "F006": "RIGHT",
+  "F007": "RIGHT",
+  "F008": "RIGHT",
+  "F009": "RIGHT",
+  "F010": "RIGHT",
+  "F011": "PART",
+  "F012": "PART",
+  "F013": "RIGHT",
+  "F014": "PART",
+  "F015": "SILENT",
+  "F016": "RIGHT",
+  "F017": "SILENT",
+  "F018": "RIGHT",
+  "F019": "RIGHT",
+  "F020": "RIGHT",
+  "F021": "RIGHT",
+  "F022": "RIGHT",
+  "F023": "RIGHT",
+  "F024": "RIGHT",
+  "F025": "RIGHT",
+  "F026": "RIGHT",
+  "F027": "SILENT",
+  "F028": "RIGHT",
+  "F029": "RIGHT",
+  "F030": "RIGHT",
+  "F031": "RIGHT",
+  "F032": "RIGHT",
+  "F033": "RIGHT",
+  "F034": "RIGHT",
+  "F035": "PART",
+  "F036": "RIGHT",
+  "F037": "RIGHT",
+  "F038": "RIGHT",
+  "F039": "RIGHT",
+  "F040": "RIGHT",
+  "F041": "SILENT",
+  "F042": "RIGHT",
+  "F043": "RIGHT",
+  "F044": "RIGHT",
+  "F045": "SILENT",
+  "F046": "RIGHT",
+  "F047": "RIGHT",
+  "F048": "SILENT",
+  "F049": "PART",
+  "F050": "WRONG",
+  "F051": "SILENT",
+  "F052": "SILENT",
+  "F053": "SILENT",
+  "F054": "SILENT",
+  "F055": "RIGHT",
+  "F056": "RIGHT",
+  "F057": "RIGHT",
+  "F058": "RIGHT",
+  "F059": "RIGHT",
+  "F060": "RIGHT",
+  "F061": "SILENT",
+  "F062": "RIGHT",
+  "F063": "RIGHT",
+  "F064": "RIGHT",
+  "F065": "RIGHT",
+  "F066": "RIGHT",
+  "F067": "RIGHT",
+  "F068": "WRONG",
+  "F069": "RIGHT",
+  "F070": "RIGHT"
+ }
+}
